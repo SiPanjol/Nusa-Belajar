@@ -847,3 +847,55 @@ html, body {
     height: 175px;
   }
 }
+/* === Animasi Judul Hero Beranda Utama === */
+#heroTitleGuest {
+  animation: heroPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-accent {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    #16a34a 0%,
+    #0ea5e9 30%,
+    #f59e0b 60%,
+    #ec4899 85%,
+    #16a34a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: nusaShimmer 4s linear infinite, nusaBounce 2.6s ease-in-out infinite;
+}
+
+.hero-subline {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.76em;
+  color: #334155;
+}
+
+.hero-star-twinkle {
+  display: inline-block;
+  animation: starTwinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes heroPopIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes nusaShimmer {
+  to { background-position: 220% center; }
+}
+
+@keyframes nusaBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-3px) scale(1.04); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.22) rotate(12deg); }
+}
