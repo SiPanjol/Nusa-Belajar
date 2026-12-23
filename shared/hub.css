@@ -830,3 +830,20 @@ html, body {
     to   { transform: rotate(360deg) translateX(98px) rotate(-360deg); }
   }
 }
+/* Penyesuaian maskot GIF full-body di Hero */
+.mascot-ring {
+  width: 215px;
+  height: 215px;
+  animation: none;
+}
+
+.mascot-img {
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.16));
+}
+
+@media (max-width: 699px) {
+  .mascot-ring {
+    width: 175px;
+    height: 175px;
+  }
+}
