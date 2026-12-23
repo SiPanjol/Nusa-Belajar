@@ -1,3 +1,22 @@
+/* === Tema Ungu (selaras kartu Menggambar di Beranda Utama) === */
+:root {
+  --bg-top: #faf5ff;
+  --bg-mid: #fcfaff;
+  --bg-bot: #f5f3ff;
+  --primary: #a855f7;
+  --primary-dark: #7e22ce;
+  --primary-soft: #f3e8ff;
+}
+
+.topbar { background: rgba(250, 245, 255, 0.9); }
+.brand h1, .section-head h3, .step-item h4 { color: #6b21a8; }
+.hero-card { background: linear-gradient(135deg, #a855f7 0%, #9333ea 58%, #7e22ce 100%); border-bottom-color: #581c87; }
+.step-item { background: #faf5ff; border-color: #e9d5ff; }
+.prompt-banner { background: #faf5ff; border-color: #e9d5ff; }
+.canvas-wrap { border-color: #d8b4fe; }
+.stage-progress-fill { background: linear-gradient(90deg, #c084fc, #9333ea); }
+.toast { background: #581c87; }
+
 /* === Khusus Modul NUSA Ayo Menggambar === */
 .step-banner {
   margin: -4px 0 12px; background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 16px;
