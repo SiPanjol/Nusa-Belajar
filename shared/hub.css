@@ -795,3 +795,38 @@ html, body {
   .wc-icon { width: 62px; height: 62px; font-size: 2rem; }
   .trophy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Animasi orbit mengelilingi maskot */
+.hero-art {
+  overflow: visible;
+}
+
+.floating-chip {
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: -16px 0 0 -46px;
+  animation: chipOrbit 22s linear infinite;
+}
+
+.chip-1 { animation-delay: 0s; }
+.chip-2 { animation-delay: -2.75s; }
+.chip-3 { animation-delay: -5.5s; }
+.chip-4 { animation-delay: -8.25s; }
+.chip-5 { animation-delay: -11s; }
+.chip-6 { animation-delay: -13.75s; }
+.chip-7 { animation-delay: -16.5s; }
+.chip-8 { animation-delay: -19.25s; }
+
+@keyframes chipOrbit {
+  from { transform: rotate(0deg) translateX(125px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(125px) rotate(-360deg); }
+}
+
+/* Perkecil radius putaran di layar HP agar tidak kepotong */
+@media (max-width: 699px) {
+  @keyframes chipOrbit {
+    from { transform: rotate(0deg) translateX(98px) rotate(0deg); }
+    to   { transform: rotate(360deg) translateX(98px) rotate(-360deg); }
+  }
+}
