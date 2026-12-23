@@ -1170,6 +1170,3 @@
     }
   });
 })();
-```[cite: 3]
-
-Jangan lupa di `index.html` ubah `<script src="hub.js?v=19"></script>` jadi `<script src="hub.js?v=20"></script>` biar browser nggak pakai cache lama[cite: 4].
