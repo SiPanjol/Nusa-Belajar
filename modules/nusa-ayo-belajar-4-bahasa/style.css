@@ -297,3 +297,11 @@ html, body {
 .hero-name-pill { background: #e0e7ff; color: #4338ca; }
 .hero-progress-fill, .progress-bar-fill { background: linear-gradient(90deg, #6366f1, #4338ca); }
 .hero-mascot-ring { background: radial-gradient(circle, #fef3c7 0%, #e0e7ff 70%, transparent 72%); }
+html, body, .kid-world {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.26), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(74, 222, 128, 0.24), transparent 34%),
+    radial-gradient(circle at 80% 88%, rgba(251, 146, 60, 0.20), transparent 36%),
+    linear-gradient(180deg, #e8f8ff 0%, #f6fff7 52%, #fff8ed 100%) !important;
+  background-attachment: fixed;
+}
