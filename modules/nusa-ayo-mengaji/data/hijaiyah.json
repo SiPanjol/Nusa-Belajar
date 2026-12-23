@@ -1,0 +1,147 @@
+[
+  {
+    "huruf": "ا",
+    "nama": "Alif",
+    "audio": "audio/alif.mp3"
+  },
+  {
+    "huruf": "ب",
+    "nama": "Ba",
+    "audio": "audio/ba.mp3"
+  },
+  {
+    "huruf": "ت",
+    "nama": "Ta",
+    "audio": "audio/ta.mp3"
+  },
+  {
+    "huruf": "ث",
+    "nama": "Tsa",
+    "audio": "audio/tsa.mp3"
+  },
+  {
+    "huruf": "ج",
+    "nama": "Jim",
+    "audio": "audio/jim.mp3"
+  },
+  {
+    "huruf": "ح",
+    "nama": "Ha",
+    "audio": "audio/ha.mp3"
+  },
+  {
+    "huruf": "خ",
+    "nama": "Kho",
+    "audio": "audio/kho.mp3"
+  },
+  {
+    "huruf": "د",
+    "nama": "Dal",
+    "audio": "audio/dal.mp3"
+  },
+  {
+    "huruf": "ذ",
+    "nama": "Dza",
+    "audio": "audio/dza.mp3"
+  },
+  {
+    "huruf": "ر",
+    "nama": "Ro",
+    "audio": "audio/ro.mp3"
+  },
+  {
+    "huruf": "ز",
+    "nama": "Zay",
+    "audio": "audio/zay.mp3"
+  },
+  {
+    "huruf": "س",
+    "nama": "Sin",
+    "audio": "audio/sin.mp3"
+  },
+  {
+    "huruf": "ش",
+    "nama": "Syin",
+    "audio": "audio/syin.mp3"
+  },
+  {
+    "huruf": "ص",
+    "nama": "Shod",
+    "audio": "audio/shod.mp3"
+  },
+  {
+    "huruf": "ض",
+    "nama": "Dhod",
+    "audio": "audio/dhod.mp3"
+  },
+  {
+    "huruf": "ط",
+    "nama": "Tha",
+    "audio": "audio/tho.mp3"
+  },
+  {
+    "huruf": "ظ",
+    "nama": "Zha",
+    "audio": "audio/zha.mp3"
+  },
+  {
+    "huruf": "ع",
+    "nama": "'Ain",
+    "audio": "audio/ain.mp3"
+  },
+  {
+    "huruf": "غ",
+    "nama": "Ghoin",
+    "audio": "audio/ghoin.mp3"
+  },
+  {
+    "huruf": "ف",
+    "nama": "Fa",
+    "audio": "audio/fa.mp3"
+  },
+  {
+    "huruf": "ق",
+    "nama": "Qof",
+    "audio": "audio/qof.mp3"
+  },
+  {
+    "huruf": "ك",
+    "nama": "Kaf",
+    "audio": "audio/kaf.mp3"
+  },
+  {
+    "huruf": "ل",
+    "nama": "Lam",
+    "audio": "audio/lam.mp3"
+  },
+  {
+    "huruf": "م",
+    "nama": "Mim",
+    "audio": "audio/mim.mp3"
+  },
+  {
+    "huruf": "ن",
+    "nama": "Nun",
+    "audio": "audio/nun.mp3"
+  },
+  {
+    "huruf": "و",
+    "nama": "Waw",
+    "audio": "audio/waw.mp3"
+  },
+  {
+    "huruf": "ه",
+    "nama": "Ha (bulat)",
+    "audio": "audio/Ha (besar).mp3"
+  },
+  {
+    "huruf": "ء",
+    "nama": "Hamzah",
+    "audio": "audio/hamzah.mp3"
+  },
+  {
+    "huruf": "ي",
+    "nama": "Ya",
+    "audio": "audio/ya.mp3"
+  }
+]

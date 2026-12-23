@@ -1,0 +1,52 @@
+[
+  {
+    "arab": "اِ",
+    "latin": "I",
+    "catatan": "Kasrah di bawah berbunyi I"
+  },
+  {
+    "arab": "اُ",
+    "latin": "U",
+    "catatan": "Dhammah berbunyi U"
+  },
+  {
+    "arab": "بِ",
+    "latin": "Bi",
+    "catatan": "Ba kasrah"
+  },
+  {
+    "arab": "بُ",
+    "latin": "Bu",
+    "catatan": "Ba dhammah"
+  },
+  {
+    "arab": "تِ",
+    "latin": "Ti",
+    "catatan": "Ta kasrah"
+  },
+  {
+    "arab": "تُ",
+    "latin": "Tu",
+    "catatan": "Ta dhammah"
+  },
+  {
+    "arab": "جِ",
+    "latin": "Ji",
+    "catatan": "Jim kasrah"
+  },
+  {
+    "arab": "جُ",
+    "latin": "Ju",
+    "catatan": "Jim dhammah"
+  },
+  {
+    "arab": "مِ",
+    "latin": "Mi",
+    "catatan": "Mim kasrah"
+  },
+  {
+    "arab": "مُ",
+    "latin": "Mu",
+    "catatan": "Mim dhammah"
+  }
+]

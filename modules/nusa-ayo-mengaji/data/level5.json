@@ -1,0 +1,32 @@
+[
+  {
+    "arab": "اَبْ",
+    "latin": "Ab",
+    "catatan": "Sukun mematikan huruf Ba"
+  },
+  {
+    "arab": "مِنْ",
+    "latin": "Min",
+    "catatan": "Mim kasrah + Nun sukun"
+  },
+  {
+    "arab": "عَنْ",
+    "latin": "'An",
+    "catatan": "'Ain fathah + Nun sukun"
+  },
+  {
+    "arab": "قُلْ",
+    "latin": "Qul",
+    "catatan": "Qaf dhammah + Lam sukun"
+  },
+  {
+    "arab": "هَلْ",
+    "latin": "Hal",
+    "catatan": "Ha fathah + Lam sukun"
+  },
+  {
+    "arab": "بَلْ",
+    "latin": "Bal",
+    "catatan": "Ba fathah + Lam sukun"
+  }
+]

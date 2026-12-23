@@ -1,0 +1,42 @@
+[
+  {
+    "arab": "بًا",
+    "latin": "Ban",
+    "catatan": "Fathatain berbunyi -an"
+  },
+  {
+    "arab": "بٍ",
+    "latin": "Bin",
+    "catatan": "Kasratain berbunyi -in"
+  },
+  {
+    "arab": "بٌ",
+    "latin": "Bun",
+    "catatan": "Dhammatain berbunyi -un"
+  },
+  {
+    "arab": "تًا",
+    "latin": "Tan",
+    "catatan": "Ta fathatain"
+  },
+  {
+    "arab": "تٍ",
+    "latin": "Tin",
+    "catatan": "Ta kasratain"
+  },
+  {
+    "arab": "تٌ",
+    "latin": "Tun",
+    "catatan": "Ta dhammatain"
+  },
+  {
+    "arab": "سًا",
+    "latin": "San",
+    "catatan": "Sin fathatain"
+  },
+  {
+    "arab": "سٌ",
+    "latin": "Sun",
+    "catatan": "Sin dhammatain"
+  }
+]

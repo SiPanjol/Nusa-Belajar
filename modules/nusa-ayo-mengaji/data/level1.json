@@ -1,0 +1,52 @@
+[
+  {
+    "arab": "اَ",
+    "latin": "A",
+    "catatan": "Fathah di atas berbunyi A"
+  },
+  {
+    "arab": "بَ",
+    "latin": "Ba",
+    "catatan": "Ba fathah"
+  },
+  {
+    "arab": "تَ",
+    "latin": "Ta",
+    "catatan": "Ta fathah"
+  },
+  {
+    "arab": "ثَ",
+    "latin": "Tsa",
+    "catatan": "Tsa fathah"
+  },
+  {
+    "arab": "جَ",
+    "latin": "Ja",
+    "catatan": "Jim fathah"
+  },
+  {
+    "arab": "حَ",
+    "latin": "Ha",
+    "catatan": "Ha tipis fathah"
+  },
+  {
+    "arab": "خَ",
+    "latin": "Kha",
+    "catatan": "Kha tebal fathah"
+  },
+  {
+    "arab": "دَ",
+    "latin": "Da",
+    "catatan": "Dal fathah"
+  },
+  {
+    "arab": "ذَ",
+    "latin": "Dza",
+    "catatan": "Dzal fathah"
+  },
+  {
+    "arab": "رَ",
+    "latin": "Ra",
+    "catatan": "Ra fathah"
+  }
+]

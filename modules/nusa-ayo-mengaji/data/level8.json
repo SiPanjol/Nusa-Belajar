@@ -1,0 +1,32 @@
+[
+  {
+    "arab": "بِسْمِ اللّٰهِ",
+    "latin": "Bismillaah",
+    "catatan": "Dengan nama Allah"
+  },
+  {
+    "arab": "اَلْحَمْدُ لِلّٰهِ",
+    "latin": "Alhamdulillaah",
+    "catatan": "Segala puji bagi Allah"
+  },
+  {
+    "arab": "سُبْحَانَ اللّٰهِ",
+    "latin": "Subhaanallaah",
+    "catatan": "Maha Suci Allah"
+  },
+  {
+    "arab": "اَللّٰهُ اَكْبَرُ",
+    "latin": "Allaahu Akbar",
+    "catatan": "Allah Maha Besar"
+  },
+  {
+    "arab": "مَا شَاءَ اللّٰهُ",
+    "latin": "Maa syaa-Allaah",
+    "catatan": "Atas kehendak Allah"
+  },
+  {
+    "arab": "جَزَاكَ اللّٰهُ",
+    "latin": "Jazaakallaah",
+    "catatan": "Semoga Allah membalasmu"
+  }
+]

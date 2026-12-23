@@ -1,0 +1,27 @@
+[
+  {
+    "arab": "اَبَّ",
+    "latin": "Ab-ba",
+    "catatan": "Tasydid menekan huruf ganda"
+  },
+  {
+    "arab": "رَبَّ",
+    "latin": "Rab-ba",
+    "catatan": "Ra fathah + Ba tasydid"
+  },
+  {
+    "arab": "اُمِّي",
+    "latin": "Um-mii",
+    "catatan": "Artinya: ibuku"
+  },
+  {
+    "arab": "اِنَّ",
+    "latin": "In-na",
+    "catatan": "Alif kasrah + Nun tasydid"
+  },
+  {
+    "arab": "ثُمَّ",
+    "latin": "Tsum-ma",
+    "catatan": "Tsa dhammah + Mim tasydid"
+  }
+]

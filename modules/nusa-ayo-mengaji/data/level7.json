@@ -1,0 +1,27 @@
+[
+  {
+    "arab": "بَا",
+    "latin": "Baa",
+    "catatan": "Fathah bertemu Alif (2 harakat)"
+  },
+  {
+    "arab": "بِيْ",
+    "latin": "Bii",
+    "catatan": "Kasrah bertemu Ya sukun (2 harakat)"
+  },
+  {
+    "arab": "بُوْ",
+    "latin": "Buu",
+    "catatan": "Dhammah bertemu Wau sukun (2 harakat)"
+  },
+  {
+    "arab": "نُوْحٌ",
+    "latin": "Nuu-hun",
+    "catatan": "Contoh mad thabi'i"
+  },
+  {
+    "arab": "قَالَ",
+    "latin": "Qaa-la",
+    "catatan": "Qaf panjang 2 harakat"
+  }
+]
