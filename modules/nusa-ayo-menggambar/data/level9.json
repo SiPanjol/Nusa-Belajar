@@ -1,0 +1,127 @@
+{
+  "title": "Karakter",
+  "items": [
+    {
+      "id": "senyum",
+      "name": "Wajah Senyum",
+      "steps": [
+        {
+          "text": "Langkah 1: Buat lingkaran wajah.",
+          "dot": [
+            400,
+            140
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              300,
+              160
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tambahkan mata dan senyum lebar.",
+          "dot": [
+            340,
+            245
+          ],
+          "shapes": [
+            [
+              "circle",
+              340,
+              260,
+              18
+            ],
+            [
+              "circle",
+              460,
+              260,
+              18
+            ],
+            [
+              "arc",
+              400,
+              315,
+              75,
+              0.2,
+              2.94
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robot",
+      "name": "Robot",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar kepala robot kotak.",
+          "dot": [
+            290,
+            180
+          ],
+          "shapes": [
+            [
+              "rect",
+              290,
+              180,
+              220,
+              180
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tambahkan antena di atas.",
+          "dot": [
+            400,
+            180
+          ],
+          "shapes": [
+            [
+              "line",
+              400,
+              180,
+              400,
+              120
+            ],
+            [
+              "circle",
+              400,
+              105,
+              16
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Beri mata dan mulut robot.",
+          "dot": [
+            350,
+            240
+          ],
+          "shapes": [
+            [
+              "circle",
+              350,
+              255,
+              22
+            ],
+            [
+              "circle",
+              450,
+              255,
+              22
+            ],
+            [
+              "rect",
+              345,
+              305,
+              110,
+              28
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

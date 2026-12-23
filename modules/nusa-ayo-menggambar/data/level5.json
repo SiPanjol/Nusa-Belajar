@@ -1,0 +1,248 @@
+{
+  "title": "Kendaraan",
+  "items": [
+    {
+      "id": "mobil",
+      "name": "Mobil",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar badan mobil kotak panjang.",
+          "dot": [
+            180,
+            300
+          ],
+          "shapes": [
+            [
+              "rect",
+              180,
+              300,
+              440,
+              120
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar atap mobil di atas.",
+          "dot": [
+            260,
+            300
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  260,
+                  300
+                ],
+                [
+                  320,
+                  200
+                ],
+                [
+                  500,
+                  200
+                ],
+                [
+                  550,
+                  300
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Tambahkan dua roda bulat.",
+          "dot": [
+            280,
+            380
+          ],
+          "shapes": [
+            [
+              "circle",
+              280,
+              430,
+              45
+            ],
+            [
+              "circle",
+              520,
+              430,
+              45
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perahu",
+      "name": "Perahu",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar badan perahu.",
+          "dot": [
+            200,
+            360
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  200,
+                  360
+                ],
+                [
+                  600,
+                  360
+                ],
+                [
+                  530,
+                  460
+                ],
+                [
+                  270,
+                  460
+                ],
+                [
+                  200,
+                  360
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar tiang dan layar segitiga.",
+          "dot": [
+            400,
+            150
+          ],
+          "shapes": [
+            [
+              "line",
+              400,
+              150,
+              400,
+              360
+            ],
+            [
+              "poly",
+              [
+                [
+                  400,
+                  150
+                ],
+                [
+                  550,
+                  320
+                ],
+                [
+                  400,
+                  320
+                ]
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roket",
+      "name": "Roket",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar badan roket.",
+          "dot": [
+            330,
+            220
+          ],
+          "shapes": [
+            [
+              "rect",
+              330,
+              220,
+              140,
+              220
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar ujung roket segitiga.",
+          "dot": [
+            330,
+            220
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  330,
+                  220
+                ],
+                [
+                  400,
+                  100
+                ],
+                [
+                  470,
+                  220
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Tambahkan sayap dan jendela.",
+          "dot": [
+            330,
+            380
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  330,
+                  360
+                ],
+                [
+                  260,
+                  440
+                ],
+                [
+                  330,
+                  440
+                ]
+              ]
+            ],
+            [
+              "poly",
+              [
+                [
+                  470,
+                  360
+                ],
+                [
+                  540,
+                  440
+                ],
+                [
+                  470,
+                  440
+                ]
+              ]
+            ],
+            [
+              "circle",
+              400,
+              295,
+              32
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

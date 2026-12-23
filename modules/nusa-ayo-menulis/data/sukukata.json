@@ -1,0 +1,422 @@
+[
+  {
+    "label": "ba",
+    "type": "text",
+    "text": "ba",
+    "speak": "Ayo tulis suku kata ba"
+  },
+  {
+    "label": "bi",
+    "type": "text",
+    "text": "bi",
+    "speak": "Ayo tulis suku kata bi"
+  },
+  {
+    "label": "bu",
+    "type": "text",
+    "text": "bu",
+    "speak": "Ayo tulis suku kata bu"
+  },
+  {
+    "label": "be",
+    "type": "text",
+    "text": "be",
+    "speak": "Ayo tulis suku kata be"
+  },
+  {
+    "label": "bo",
+    "type": "text",
+    "text": "bo",
+    "speak": "Ayo tulis suku kata bo"
+  },
+  {
+    "label": "ca",
+    "type": "text",
+    "text": "ca",
+    "speak": "Ayo tulis suku kata ca"
+  },
+  {
+    "label": "ci",
+    "type": "text",
+    "text": "ci",
+    "speak": "Ayo tulis suku kata ci"
+  },
+  {
+    "label": "cu",
+    "type": "text",
+    "text": "cu",
+    "speak": "Ayo tulis suku kata cu"
+  },
+  {
+    "label": "ce",
+    "type": "text",
+    "text": "ce",
+    "speak": "Ayo tulis suku kata ce"
+  },
+  {
+    "label": "co",
+    "type": "text",
+    "text": "co",
+    "speak": "Ayo tulis suku kata co"
+  },
+  {
+    "label": "da",
+    "type": "text",
+    "text": "da",
+    "speak": "Ayo tulis suku kata da"
+  },
+  {
+    "label": "di",
+    "type": "text",
+    "text": "di",
+    "speak": "Ayo tulis suku kata di"
+  },
+  {
+    "label": "du",
+    "type": "text",
+    "text": "du",
+    "speak": "Ayo tulis suku kata du"
+  },
+  {
+    "label": "de",
+    "type": "text",
+    "text": "de",
+    "speak": "Ayo tulis suku kata de"
+  },
+  {
+    "label": "do",
+    "type": "text",
+    "text": "do",
+    "speak": "Ayo tulis suku kata do"
+  },
+  {
+    "label": "ga",
+    "type": "text",
+    "text": "ga",
+    "speak": "Ayo tulis suku kata ga"
+  },
+  {
+    "label": "gi",
+    "type": "text",
+    "text": "gi",
+    "speak": "Ayo tulis suku kata gi"
+  },
+  {
+    "label": "gu",
+    "type": "text",
+    "text": "gu",
+    "speak": "Ayo tulis suku kata gu"
+  },
+  {
+    "label": "ge",
+    "type": "text",
+    "text": "ge",
+    "speak": "Ayo tulis suku kata ge"
+  },
+  {
+    "label": "go",
+    "type": "text",
+    "text": "go",
+    "speak": "Ayo tulis suku kata go"
+  },
+  {
+    "label": "ha",
+    "type": "text",
+    "text": "ha",
+    "speak": "Ayo tulis suku kata ha"
+  },
+  {
+    "label": "hi",
+    "type": "text",
+    "text": "hi",
+    "speak": "Ayo tulis suku kata hi"
+  },
+  {
+    "label": "hu",
+    "type": "text",
+    "text": "hu",
+    "speak": "Ayo tulis suku kata hu"
+  },
+  {
+    "label": "he",
+    "type": "text",
+    "text": "he",
+    "speak": "Ayo tulis suku kata he"
+  },
+  {
+    "label": "ho",
+    "type": "text",
+    "text": "ho",
+    "speak": "Ayo tulis suku kata ho"
+  },
+  {
+    "label": "ja",
+    "type": "text",
+    "text": "ja",
+    "speak": "Ayo tulis suku kata ja"
+  },
+  {
+    "label": "ji",
+    "type": "text",
+    "text": "ji",
+    "speak": "Ayo tulis suku kata ji"
+  },
+  {
+    "label": "ju",
+    "type": "text",
+    "text": "ju",
+    "speak": "Ayo tulis suku kata ju"
+  },
+  {
+    "label": "je",
+    "type": "text",
+    "text": "je",
+    "speak": "Ayo tulis suku kata je"
+  },
+  {
+    "label": "jo",
+    "type": "text",
+    "text": "jo",
+    "speak": "Ayo tulis suku kata jo"
+  },
+  {
+    "label": "ka",
+    "type": "text",
+    "text": "ka",
+    "speak": "Ayo tulis suku kata ka"
+  },
+  {
+    "label": "ki",
+    "type": "text",
+    "text": "ki",
+    "speak": "Ayo tulis suku kata ki"
+  },
+  {
+    "label": "ku",
+    "type": "text",
+    "text": "ku",
+    "speak": "Ayo tulis suku kata ku"
+  },
+  {
+    "label": "ke",
+    "type": "text",
+    "text": "ke",
+    "speak": "Ayo tulis suku kata ke"
+  },
+  {
+    "label": "ko",
+    "type": "text",
+    "text": "ko",
+    "speak": "Ayo tulis suku kata ko"
+  },
+  {
+    "label": "la",
+    "type": "text",
+    "text": "la",
+    "speak": "Ayo tulis suku kata la"
+  },
+  {
+    "label": "li",
+    "type": "text",
+    "text": "li",
+    "speak": "Ayo tulis suku kata li"
+  },
+  {
+    "label": "lu",
+    "type": "text",
+    "text": "lu",
+    "speak": "Ayo tulis suku kata lu"
+  },
+  {
+    "label": "le",
+    "type": "text",
+    "text": "le",
+    "speak": "Ayo tulis suku kata le"
+  },
+  {
+    "label": "lo",
+    "type": "text",
+    "text": "lo",
+    "speak": "Ayo tulis suku kata lo"
+  },
+  {
+    "label": "ma",
+    "type": "text",
+    "text": "ma",
+    "speak": "Ayo tulis suku kata ma"
+  },
+  {
+    "label": "mi",
+    "type": "text",
+    "text": "mi",
+    "speak": "Ayo tulis suku kata mi"
+  },
+  {
+    "label": "mu",
+    "type": "text",
+    "text": "mu",
+    "speak": "Ayo tulis suku kata mu"
+  },
+  {
+    "label": "me",
+    "type": "text",
+    "text": "me",
+    "speak": "Ayo tulis suku kata me"
+  },
+  {
+    "label": "mo",
+    "type": "text",
+    "text": "mo",
+    "speak": "Ayo tulis suku kata mo"
+  },
+  {
+    "label": "na",
+    "type": "text",
+    "text": "na",
+    "speak": "Ayo tulis suku kata na"
+  },
+  {
+    "label": "ni",
+    "type": "text",
+    "text": "ni",
+    "speak": "Ayo tulis suku kata ni"
+  },
+  {
+    "label": "nu",
+    "type": "text",
+    "text": "nu",
+    "speak": "Ayo tulis suku kata nu"
+  },
+  {
+    "label": "ne",
+    "type": "text",
+    "text": "ne",
+    "speak": "Ayo tulis suku kata ne"
+  },
+  {
+    "label": "no",
+    "type": "text",
+    "text": "no",
+    "speak": "Ayo tulis suku kata no"
+  },
+  {
+    "label": "pa",
+    "type": "text",
+    "text": "pa",
+    "speak": "Ayo tulis suku kata pa"
+  },
+  {
+    "label": "pi",
+    "type": "text",
+    "text": "pi",
+    "speak": "Ayo tulis suku kata pi"
+  },
+  {
+    "label": "pu",
+    "type": "text",
+    "text": "pu",
+    "speak": "Ayo tulis suku kata pu"
+  },
+  {
+    "label": "pe",
+    "type": "text",
+    "text": "pe",
+    "speak": "Ayo tulis suku kata pe"
+  },
+  {
+    "label": "po",
+    "type": "text",
+    "text": "po",
+    "speak": "Ayo tulis suku kata po"
+  },
+  {
+    "label": "ra",
+    "type": "text",
+    "text": "ra",
+    "speak": "Ayo tulis suku kata ra"
+  },
+  {
+    "label": "ri",
+    "type": "text",
+    "text": "ri",
+    "speak": "Ayo tulis suku kata ri"
+  },
+  {
+    "label": "ru",
+    "type": "text",
+    "text": "ru",
+    "speak": "Ayo tulis suku kata ru"
+  },
+  {
+    "label": "re",
+    "type": "text",
+    "text": "re",
+    "speak": "Ayo tulis suku kata re"
+  },
+  {
+    "label": "ro",
+    "type": "text",
+    "text": "ro",
+    "speak": "Ayo tulis suku kata ro"
+  },
+  {
+    "label": "sa",
+    "type": "text",
+    "text": "sa",
+    "speak": "Ayo tulis suku kata sa"
+  },
+  {
+    "label": "si",
+    "type": "text",
+    "text": "si",
+    "speak": "Ayo tulis suku kata si"
+  },
+  {
+    "label": "su",
+    "type": "text",
+    "text": "su",
+    "speak": "Ayo tulis suku kata su"
+  },
+  {
+    "label": "se",
+    "type": "text",
+    "text": "se",
+    "speak": "Ayo tulis suku kata se"
+  },
+  {
+    "label": "so",
+    "type": "text",
+    "text": "so",
+    "speak": "Ayo tulis suku kata so"
+  },
+  {
+    "label": "ta",
+    "type": "text",
+    "text": "ta",
+    "speak": "Ayo tulis suku kata ta"
+  },
+  {
+    "label": "ti",
+    "type": "text",
+    "text": "ti",
+    "speak": "Ayo tulis suku kata ti"
+  },
+  {
+    "label": "tu",
+    "type": "text",
+    "text": "tu",
+    "speak": "Ayo tulis suku kata tu"
+  },
+  {
+    "label": "te",
+    "type": "text",
+    "text": "te",
+    "speak": "Ayo tulis suku kata te"
+  },
+  {
+    "label": "to",
+    "type": "text",
+    "text": "to",
+    "speak": "Ayo tulis suku kata to"
+  }
+]

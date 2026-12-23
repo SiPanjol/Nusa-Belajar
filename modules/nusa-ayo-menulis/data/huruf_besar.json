@@ -1,0 +1,158 @@
+[
+  {
+    "label": "A",
+    "type": "text",
+    "text": "A",
+    "speak": "Ayo tulis huruf besar A"
+  },
+  {
+    "label": "B",
+    "type": "text",
+    "text": "B",
+    "speak": "Ayo tulis huruf besar B"
+  },
+  {
+    "label": "C",
+    "type": "text",
+    "text": "C",
+    "speak": "Ayo tulis huruf besar C"
+  },
+  {
+    "label": "D",
+    "type": "text",
+    "text": "D",
+    "speak": "Ayo tulis huruf besar D"
+  },
+  {
+    "label": "E",
+    "type": "text",
+    "text": "E",
+    "speak": "Ayo tulis huruf besar E"
+  },
+  {
+    "label": "F",
+    "type": "text",
+    "text": "F",
+    "speak": "Ayo tulis huruf besar F"
+  },
+  {
+    "label": "G",
+    "type": "text",
+    "text": "G",
+    "speak": "Ayo tulis huruf besar G"
+  },
+  {
+    "label": "H",
+    "type": "text",
+    "text": "H",
+    "speak": "Ayo tulis huruf besar H"
+  },
+  {
+    "label": "I",
+    "type": "text",
+    "text": "I",
+    "speak": "Ayo tulis huruf besar I"
+  },
+  {
+    "label": "J",
+    "type": "text",
+    "text": "J",
+    "speak": "Ayo tulis huruf besar J"
+  },
+  {
+    "label": "K",
+    "type": "text",
+    "text": "K",
+    "speak": "Ayo tulis huruf besar K"
+  },
+  {
+    "label": "L",
+    "type": "text",
+    "text": "L",
+    "speak": "Ayo tulis huruf besar L"
+  },
+  {
+    "label": "M",
+    "type": "text",
+    "text": "M",
+    "speak": "Ayo tulis huruf besar M"
+  },
+  {
+    "label": "N",
+    "type": "text",
+    "text": "N",
+    "speak": "Ayo tulis huruf besar N"
+  },
+  {
+    "label": "O",
+    "type": "text",
+    "text": "O",
+    "speak": "Ayo tulis huruf besar O"
+  },
+  {
+    "label": "P",
+    "type": "text",
+    "text": "P",
+    "speak": "Ayo tulis huruf besar P"
+  },
+  {
+    "label": "Q",
+    "type": "text",
+    "text": "Q",
+    "speak": "Ayo tulis huruf besar Q"
+  },
+  {
+    "label": "R",
+    "type": "text",
+    "text": "R",
+    "speak": "Ayo tulis huruf besar R"
+  },
+  {
+    "label": "S",
+    "type": "text",
+    "text": "S",
+    "speak": "Ayo tulis huruf besar S"
+  },
+  {
+    "label": "T",
+    "type": "text",
+    "text": "T",
+    "speak": "Ayo tulis huruf besar T"
+  },
+  {
+    "label": "U",
+    "type": "text",
+    "text": "U",
+    "speak": "Ayo tulis huruf besar U"
+  },
+  {
+    "label": "V",
+    "type": "text",
+    "text": "V",
+    "speak": "Ayo tulis huruf besar V"
+  },
+  {
+    "label": "W",
+    "type": "text",
+    "text": "W",
+    "speak": "Ayo tulis huruf besar W"
+  },
+  {
+    "label": "X",
+    "type": "text",
+    "text": "X",
+    "speak": "Ayo tulis huruf besar X"
+  },
+  {
+    "label": "Y",
+    "type": "text",
+    "text": "Y",
+    "speak": "Ayo tulis huruf besar Y"
+  },
+  {
+    "label": "Z",
+    "type": "text",
+    "text": "Z",
+    "speak": "Ayo tulis huruf besar Z"
+  }
+]

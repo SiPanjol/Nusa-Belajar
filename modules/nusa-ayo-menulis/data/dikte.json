@@ -1,0 +1,107 @@
+[
+  {
+    "label": "Dikte #1",
+    "type": "text",
+    "text": "a",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: a"
+  },
+  {
+    "label": "Dikte #2",
+    "type": "text",
+    "text": "i",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: i"
+  },
+  {
+    "label": "Dikte #3",
+    "type": "text",
+    "text": "u",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: u"
+  },
+  {
+    "label": "Dikte #4",
+    "type": "text",
+    "text": "e",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: e"
+  },
+  {
+    "label": "Dikte #5",
+    "type": "text",
+    "text": "o",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: o"
+  },
+  {
+    "label": "Dikte #6",
+    "type": "text",
+    "text": "ba",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: ba"
+  },
+  {
+    "label": "Dikte #7",
+    "type": "text",
+    "text": "bi",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: bi"
+  },
+  {
+    "label": "Dikte #8",
+    "type": "text",
+    "text": "bu",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: bu"
+  },
+  {
+    "label": "Dikte #9",
+    "type": "text",
+    "text": "mama",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: mama"
+  },
+  {
+    "label": "Dikte #10",
+    "type": "text",
+    "text": "papa",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: papa"
+  },
+  {
+    "label": "Dikte #11",
+    "type": "text",
+    "text": "ibu",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: ibu"
+  },
+  {
+    "label": "Dikte #12",
+    "type": "text",
+    "text": "bola",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: bola"
+  },
+  {
+    "label": "Dikte #13",
+    "type": "text",
+    "text": "buku",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: buku"
+  },
+  {
+    "label": "Dikte #14",
+    "type": "text",
+    "text": "susu",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: susu"
+  },
+  {
+    "label": "Dikte #15",
+    "type": "text",
+    "text": "apel",
+    "hideGuide": true,
+    "speak": "Dengar dan tulis sendiri: apel"
+  }
+]

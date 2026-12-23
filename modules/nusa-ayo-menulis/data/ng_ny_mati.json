@@ -1,0 +1,122 @@
+[
+  {
+    "label": "bunga",
+    "type": "text",
+    "text": "bunga",
+    "speak": "Ayo tulis kata bunga"
+  },
+  {
+    "label": "kucing",
+    "type": "text",
+    "text": "kucing",
+    "speak": "Ayo tulis kata kucing"
+  },
+  {
+    "label": "pelangi",
+    "type": "text",
+    "text": "pelangi",
+    "speak": "Ayo tulis kata pelangi"
+  },
+  {
+    "label": "tangan",
+    "type": "text",
+    "text": "tangan",
+    "speak": "Ayo tulis kata tangan"
+  },
+  {
+    "label": "pisang",
+    "type": "text",
+    "text": "pisang",
+    "speak": "Ayo tulis kata pisang"
+  },
+  {
+    "label": "jagung",
+    "type": "text",
+    "text": "jagung",
+    "speak": "Ayo tulis kata jagung"
+  },
+  {
+    "label": "payung",
+    "type": "text",
+    "text": "payung",
+    "speak": "Ayo tulis kata payung"
+  },
+  {
+    "label": "gunung",
+    "type": "text",
+    "text": "gunung",
+    "speak": "Ayo tulis kata gunung"
+  },
+  {
+    "label": "nyanyi",
+    "type": "text",
+    "text": "nyanyi",
+    "speak": "Ayo tulis kata nyanyi"
+  },
+  {
+    "label": "nyamuk",
+    "type": "text",
+    "text": "nyamuk",
+    "speak": "Ayo tulis kata nyamuk"
+  },
+  {
+    "label": "nyonya",
+    "type": "text",
+    "text": "nyonya",
+    "speak": "Ayo tulis kata nyonya"
+  },
+  {
+    "label": "penyu",
+    "type": "text",
+    "text": "penyu",
+    "speak": "Ayo tulis kata penyu"
+  },
+  {
+    "label": "pantai",
+    "type": "text",
+    "text": "pantai",
+    "speak": "Ayo tulis kata pantai"
+  },
+  {
+    "label": "terbang",
+    "type": "text",
+    "text": "terbang",
+    "speak": "Ayo tulis kata terbang"
+  },
+  {
+    "label": "makan",
+    "type": "text",
+    "text": "makan",
+    "speak": "Ayo tulis kata makan"
+  },
+  {
+    "label": "minum",
+    "type": "text",
+    "text": "minum",
+    "speak": "Ayo tulis kata minum"
+  },
+  {
+    "label": "tidur",
+    "type": "text",
+    "text": "tidur",
+    "speak": "Ayo tulis kata tidur"
+  },
+  {
+    "label": "bantal",
+    "type": "text",
+    "text": "bantal",
+    "speak": "Ayo tulis kata bantal"
+  },
+  {
+    "label": "sandal",
+    "type": "text",
+    "text": "sandal",
+    "speak": "Ayo tulis kata sandal"
+  },
+  {
+    "label": "kambing",
+    "type": "text",
+    "text": "kambing",
+    "speak": "Ayo tulis kata kambing"
+  }
+]

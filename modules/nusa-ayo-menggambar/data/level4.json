@@ -1,0 +1,190 @@
+{
+  "title": "Benda Rumah",
+  "items": [
+    {
+      "id": "rumah",
+      "name": "Rumah",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar kotak dinding rumah.",
+          "dot": [
+            260,
+            270
+          ],
+          "shapes": [
+            [
+              "rect",
+              260,
+              270,
+              280,
+              220
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar segitiga atap.",
+          "dot": [
+            220,
+            270
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  220,
+                  270
+                ],
+                [
+                  400,
+                  120
+                ],
+                [
+                  580,
+                  270
+                ],
+                [
+                  220,
+                  270
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Tambahkan pintu di tengah.",
+          "dot": [
+            360,
+            370
+          ],
+          "shapes": [
+            [
+              "rect",
+              360,
+              370,
+              80,
+              120
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 4: Gambar jendela kiri dan kanan.",
+          "dot": [
+            290,
+            310
+          ],
+          "shapes": [
+            [
+              "rect",
+              290,
+              310,
+              55,
+              55
+            ],
+            [
+              "rect",
+              455,
+              310,
+              55,
+              55
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balon",
+      "name": "Balon",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar oval balon.",
+          "dot": [
+            400,
+            110
+          ],
+          "shapes": [
+            [
+              "ellipse",
+              400,
+              240,
+              115,
+              140
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tambahkan tali balon bergelombang.",
+          "dot": [
+            400,
+            380
+          ],
+          "shapes": [
+            [
+              "quad",
+              400,
+              380,
+              355,
+              450,
+              410,
+              520
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payung",
+      "name": "Payung",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar lengkungan payung.",
+          "dot": [
+            230,
+            300
+          ],
+          "shapes": [
+            [
+              "arc",
+              400,
+              300,
+              170,
+              3.14,
+              6.28
+            ],
+            [
+              "line",
+              230,
+              300,
+              570,
+              300
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar gagang payung.",
+          "dot": [
+            400,
+            300
+          ],
+          "shapes": [
+            [
+              "line",
+              400,
+              300,
+              400,
+              480
+            ],
+            [
+              "arc",
+              370,
+              480,
+              30,
+              0,
+              3.14
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+/* === Khusus Modul NUSA Ayo Menggambar === */
+.step-banner {
+  margin: -4px 0 12px; background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 16px;
+  padding: 8px 14px; font-size: 0.94rem; font-weight: 800; color: #1e3a8a;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+}
+.step-chip { background: #dbeafe; color: #1e40af; border-radius: 999px; padding: 3px 10px; font-family: "Fredoka", sans-serif; font-size: 0.82rem; white-space: nowrap; }
+.brush-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.size-btn { border: 2px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 12px; padding: 6px 11px; font-family: "Fredoka", sans-serif; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+.size-btn.active { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+.tool-buttons { flex-wrap: wrap; justify-content: center; }
+.btn-save { background: #0ea5e9; border-bottom-color: #0369a1; color: #fff; }
+.canvas-wrap canvas { touch-action: none; }
+#guideCanvas { pointer-events: none; }
+
+@media (max-width: 560px) {
+  .toolbar { justify-content: center; }
+  .step-banner { flex-direction: column; align-items: flex-start; }
+}

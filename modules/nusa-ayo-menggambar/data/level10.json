@@ -1,0 +1,38 @@
+{
+  "title": "Kreasi Bebas",
+  "items": [
+    {
+      "id": "pemandangan",
+      "name": "Tantangan Pemandangan",
+      "steps": [
+        {
+          "text": "Gambar pemandangan gunung, matahari, atau rumah sesuai imajinasimu!",
+          "dot": null,
+          "shapes": []
+        }
+      ]
+    },
+    {
+      "id": "hewan_favorit",
+      "name": "Hewan Favorit",
+      "steps": [
+        {
+          "text": "Gambar hewan kesukaanmu dan warnai dengan ceria!",
+          "dot": null,
+          "shapes": []
+        }
+      ]
+    },
+    {
+      "id": "bebas",
+      "name": "Kanvas Bebas",
+      "steps": [
+        {
+          "text": "Bebas menggambar apa saja yang kamu suka!",
+          "dot": null,
+          "shapes": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "label": "Ini buku Budi.",
+    "type": "text",
+    "text": "Ini buku Budi.",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Ini buku Budi."
+  },
+  {
+    "label": "Ibu beli roti.",
+    "type": "text",
+    "text": "Ibu beli roti.",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Ibu beli roti."
+  },
+  {
+    "label": "Ayo cuci tangan!",
+    "type": "text",
+    "text": "Ayo cuci tangan!",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Ayo cuci tangan!"
+  },
+  {
+    "label": "Apa nama kamu?",
+    "type": "text",
+    "text": "Apa nama kamu?",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Apa nama kamu?"
+  },
+  {
+    "label": "Di mana bola Doni?",
+    "type": "text",
+    "text": "Di mana bola Doni?",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Di mana bola Doni?"
+  },
+  {
+    "label": "Siti rajin belajar.",
+    "type": "text",
+    "text": "Siti rajin belajar.",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Siti rajin belajar."
+  },
+  {
+    "label": "Aku sayang ayah.",
+    "type": "text",
+    "text": "Aku sayang ayah.",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Aku sayang ayah."
+  },
+  {
+    "label": "Hore, aku menang!",
+    "type": "text",
+    "text": "Hore, aku menang!",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Hore, aku menang!"
+  },
+  {
+    "label": "Siapa di rumah?",
+    "type": "text",
+    "text": "Siapa di rumah?",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Siapa di rumah?"
+  },
+  {
+    "label": "Kucing tidur nyenyak.",
+    "type": "text",
+    "text": "Kucing tidur nyenyak.",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Kucing tidur nyenyak."
+  },
+  {
+    "label": "Pagi hari cerah.",
+    "type": "text",
+    "text": "Pagi hari cerah.",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Pagi hari cerah."
+  },
+  {
+    "label": "Tolong ambil buku!",
+    "type": "text",
+    "text": "Tolong ambil buku!",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Tolong ambil buku!"
+  },
+  {
+    "label": "Berapa umur kamu?",
+    "type": "text",
+    "text": "Berapa umur kamu?",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Berapa umur kamu?"
+  },
+  {
+    "label": "Kita jaga bersih.",
+    "type": "text",
+    "text": "Kita jaga bersih.",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Kita jaga bersih."
+  },
+  {
+    "label": "Bunga itu indah.",
+    "type": "text",
+    "text": "Bunga itu indah.",
+    "speak": "Ayo tulis kalimat dengan tanda baca: Bunga itu indah."
+  }
+]

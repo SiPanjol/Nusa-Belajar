@@ -1,0 +1,68 @@
+[
+  {
+    "label": "10",
+    "type": "text",
+    "text": "10",
+    "speak": "Ayo tulis angka 10"
+  },
+  {
+    "label": "11",
+    "type": "text",
+    "text": "11",
+    "speak": "Ayo tulis angka 11"
+  },
+  {
+    "label": "12",
+    "type": "text",
+    "text": "12",
+    "speak": "Ayo tulis angka 12"
+  },
+  {
+    "label": "13",
+    "type": "text",
+    "text": "13",
+    "speak": "Ayo tulis angka 13"
+  },
+  {
+    "label": "14",
+    "type": "text",
+    "text": "14",
+    "speak": "Ayo tulis angka 14"
+  },
+  {
+    "label": "15",
+    "type": "text",
+    "text": "15",
+    "speak": "Ayo tulis angka 15"
+  },
+  {
+    "label": "16",
+    "type": "text",
+    "text": "16",
+    "speak": "Ayo tulis angka 16"
+  },
+  {
+    "label": "17",
+    "type": "text",
+    "text": "17",
+    "speak": "Ayo tulis angka 17"
+  },
+  {
+    "label": "18",
+    "type": "text",
+    "text": "18",
+    "speak": "Ayo tulis angka 18"
+  },
+  {
+    "label": "19",
+    "type": "text",
+    "text": "19",
+    "speak": "Ayo tulis angka 19"
+  },
+  {
+    "label": "20",
+    "type": "text",
+    "text": "20",
+    "speak": "Ayo tulis angka 20"
+  }
+]

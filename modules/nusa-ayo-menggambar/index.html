@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NUSA — Ayo Menggambar PAUD</title>
+  <link rel="icon" type="image/png" href="../../assets/icon_nusa.png" />
+  <link rel="apple-touch-icon" href="../../assets/icon_nusa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../shared/style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=20" />
+  <script src="../../config.js?v=20"></script>
+  <script src="../../shared/progress_sync.js?v=20"></script>
+  <script>window.checkNusaAccess('menggambar', '../../index.html');</script>
+</head>
+<body>
+  <!-- Musik Latar Beranda -->
+  <audio id="bgmHome" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
+
+  <!-- Dekorasi latar lembut -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="cloud c1">☁️</span>
+    <span class="cloud c2">☁️</span>
+    <span class="cloud c3">✨</span>
+    <span class="cloud c4">🌟</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btnBack" class="icon-btn hidden" type="button" aria-label="Kembali">⬅️</button>
+        <div class="brand" id="brandHome" title="Kembali ke Beranda">
+          <img src="../../assets/logo_nusa.png" alt="Logo NUSA" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="brand-logo hidden" aria-hidden="true">🖍️</span>
+          <h1 id="headerTitle">NUSA Ayo Menggambar</h1>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="btnMusic" class="icon-btn sfx-btn" type="button" aria-label="Musik Beranda" title="Musik Beranda">🎵</button>
+        <button id="btnSfx" class="icon-btn sfx-btn" type="button" aria-label="Efek Suara" title="Efek Suara">🔊</button>
+        <button id="btnTrophy" class="star-pill" type="button" title="Lihat Piala &amp; Bintang">
+          <span class="star-spin">⭐</span>
+          <span id="starCount">0</span>
+        </button>
+        <a href="../../index.html" class="icon-btn" aria-label="Kembali ke Hub NUSA" title="Menu Utama" style="text-decoration:none;">🏠</a>
+      </div>
+    </header>
+
+    <!-- 1. HALAMAN BERANDA (PROFIL) -->
+    <main id="homeView" class="view">
+      <!-- Hero Profil -->
+      <section class="hero-card hero-landing">
+        <div class="hero-logo-wrap">
+          <img src="../../assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hero-mascot-fallback hidden" aria-hidden="true">🎨</span>
+        </div>
+        <div class="hero-text">
+          <span class="hero-chip">NUSA Dunia Belajar PAUD</span>
+          <h2>Belajar Menggambar Jadi Mudah, Rapi &amp; Menyenangkan</h2>
+          <p>Dirancang bertahap dari <strong>Garis &amp; Bentuk Dasar</strong>, <strong>Alam &amp; Benda</strong>, <strong>Hewan &amp; Karakter</strong>, hingga <strong>Kreasi Bebas</strong> dengan panduan titik berkedip interaktif.</p>
+          <div class="hero-actions">
+            <button id="btnStartLearn" class="btn btn-cta" type="button">🚀 Mulai Belajar</button>
+            <button id="btnScrollProfile" class="btn btn-ghost" type="button">ℹ️ Lihat Profil</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistik Ringkas -->
+      <section class="stats-grid" aria-label="Ringkasan Materi">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value">11</div>
+          <div class="stat-label">Modul &amp; Level</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎨</div>
+          <div class="stat-value">34</div>
+          <div class="stat-label">Panduan Gambar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="statTrophyUnlocked">0/5</div>
+          <div class="stat-label">Piala Terbuka</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="statStars">0</div>
+          <div class="stat-label">Total Bintang</div>
+        </div>
+      </section>
+
+      <!-- Profil Metode & Keunggulan -->
+      <section id="profileSection" class="profile-panel">
+        <div class="section-head">
+          <h3>Tentang Aplikasi &amp; Metode</h3>
+          <p>Mengapa dimulai dari latihan garis dasar sebelum menggambar bentuk utuh?</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">〰️</div>
+            <h4>Garis Dasar &amp; Motorik</h4>
+            <p>Melatih kelenturan jari dengan garis lurus, tegak, lengkung, zig-zag, dan lingkaran agar tangan anak terbiasa mengontrol goresan.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🖍️</div>
+            <h4>Panduan Step-by-Step</h4>
+            <p>Setiap objek dipecah menjadi langkah sederhana dengan garis putus-putus, titik mulai berkedip, serta pilihan warna dan ukuran kuas.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🔊</div>
+            <h4>Suara Panduan &amp; Piala</h4>
+            <p>Panduan suara Bahasa Indonesia (<code>id-ID</code>), simpan hasil gambar ke PNG, konfeti perayaan, dan koleksi piala penyemangat.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Alur Belajar -->
+      <section class="profile-panel">
+        <div class="section-head">
+          <h3>Alur Belajar Bertahap</h3>
+          <p>Ikuti urutan dari garis sederhana sampai kreasi imajinasi bebas.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <h4>Dasar</h4>
+            <p>Garis lurus, tegak, lengkung, zig-zag &amp; bentuk.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <h4>Alam &amp; Benda</h4>
+            <p>Level 1–5: langit, buah, tumbuhan, rumah &amp; kendaraan.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <h4>Hewan &amp; Karakter</h4>
+            <p>Level 6–9: ikan, kucing, kupu-kupu &amp; robot.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <h4>Kreasi Bebas</h4>
+            <p>Level 10: tantangan pemandangan &amp; kanvas bebas.</p>
+          </div>
+        </div>
+        <div class="bottom-cta">
+          <button id="btnStartBottom" class="btn btn-primary" type="button">🎨 Pilih Level Sekarang</button>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p><strong>NUSA — Ayo Menggambar PAUD</strong> · Media Belajar Menggambar Interaktif · Data progres tersimpan otomatis di perangkat.</p>
+      </footer>
+    </main>
+
+    <!-- 2. HALAMAN MENU PILIH LEVEL -->
+    <main id="menuView" class="view hidden">
+      <section class="hero-card compact-hero">
+        <div class="hero-logo-wrap">
+          <img src="../../assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="hero-logo-img" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hero-mascot-fallback hidden" aria-hidden="true">🎨</span>
+        </div>
+        <div class="hero-text">
+          <h2>Pilih Level Menggambar</h2>
+          <p>Kumpulkan bintang untuk membuka semua piala keren!</p>
+          <div class="hero-progress">
+            <div class="hero-progress-bar">
+              <div id="homeProgressFill" class="hero-progress-fill" style="width: 0%;"></div>
+            </div>
+            <span id="heroProgressLabel" class="hero-progress-label">0 / 10 ⭐</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="menu-grid">
+        <button class="menu-card az-card" type="button" data-level="dasar">
+          <div class="menu-top">
+            <span class="badge">Dasar</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">〰️</div>
+            <div>
+              <h3>Garis &amp; Bentuk</h3>
+              <p>Lurus, tegak, lengkung &amp; zig-zag</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l1-card" type="button" data-level="level1">
+          <div class="menu-top">
+            <span class="badge">Level 1</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">☀️</div>
+            <div>
+              <h3>Alam &amp; Langit</h3>
+              <p>Matahari, awan, bulan &amp; bintang</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l2-card" type="button" data-level="level2">
+          <div class="menu-top">
+            <span class="badge">Level 2</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🍊</div>
+            <div>
+              <h3>Buah &amp; Camilan</h3>
+              <p>Jeruk, es krim &amp; donat</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l3-card" type="button" data-level="level3">
+          <div class="menu-top">
+            <span class="badge">Level 3</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🌸</div>
+            <div>
+              <h3>Tumbuhan</h3>
+              <p>Bunga, pohon &amp; jamur</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l4-card" type="button" data-level="level4">
+          <div class="menu-top">
+            <span class="badge">Level 4</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🏠</div>
+            <div>
+              <h3>Benda Rumah</h3>
+              <p>Rumah, balon &amp; payung</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l5-card" type="button" data-level="level5">
+          <div class="menu-top">
+            <span class="badge">Level 5</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🚗</div>
+            <div>
+              <h3>Kendaraan</h3>
+              <p>Mobil, perahu &amp; roket</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l6-card" type="button" data-level="level6">
+          <div class="menu-top">
+            <span class="badge">Level 6</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🐟</div>
+            <div>
+              <h3>Hewan Air</h3>
+              <p>Ikan &amp; ubur-ubur</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l7-card" type="button" data-level="level7">
+          <div class="menu-top">
+            <span class="badge">Level 7</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🐱</div>
+            <div>
+              <h3>Hewan Darat</h3>
+              <p>Kucing &amp; kelinci</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l8-card" type="button" data-level="level8">
+          <div class="menu-top">
+            <span class="badge">Level 8</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🦋</div>
+            <div>
+              <h3>Hewan Udara</h3>
+              <p>Kupu-kupu &amp; kepik</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l9-card" type="button" data-level="level9">
+          <div class="menu-top">
+            <span class="badge">Level 9</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🤖</div>
+            <div>
+              <h3>Karakter</h3>
+              <p>Wajah senyum &amp; robot</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="menu-card l10-card" type="button" data-level="level10">
+          <div class="menu-top">
+            <span class="badge">Level 10</span>
+            <span class="menu-arrow">➜</span>
+          </div>
+          <div class="menu-body">
+            <div class="menu-icon-wrap">🎨</div>
+            <div>
+              <h3>Kreasi Bebas</h3>
+              <p>Tantangan &amp; kanvas bebas</p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </main>
+
+    <!-- 3. HALAMAN MENGGAMBAR -->
+    <main id="levelView" class="view hidden">
+      <section class="stage-card">
+        <div class="stage-progress-track">
+          <div id="stageProgressFill" class="stage-progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="write-top">
+          <div class="write-title-wrap">
+            <span class="write-badge" id="currentLevelTitle">Garis &amp; Bentuk</span>
+            <span class="progress-label" id="progressText">1 / 7</span>
+          </div>
+          <div class="write-controls-top">
+            <label class="guide-switch">
+              <input type="checkbox" id="toggleGuide" checked />
+              <span>Garis bantu</span>
+            </label>
+            <button id="btnSpeak" class="icon-btn" type="button" aria-label="Dengarkan Panduan" title="Dengarkan">🔊</button>
+          </div>
+        </div>
+
+        <div class="prompt-banner">
+          <span>Ayo gambar:</span>
+          <strong id="targetLabel">Garis Lurus</strong>
+        </div>
+
+        <div class="step-banner">
+          <span id="stepText">Tarik garis lurus dari kiri ke kanan.</span>
+          <span id="stepChip" class="step-chip">Langkah 1 / 1</span>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="guideCanvas" width="800" height="600"></canvas>
+          <canvas id="drawCanvas" width="800" height="600"></canvas>
+        </div>
+
+        <div class="coverage-wrap">
+          <div class="coverage-bar">
+            <div id="coverageFill" class="coverage-fill" style="width: 0%;"></div>
+          </div>
+          <span id="coverageLabel" class="coverage-label">0%</span>
+        </div>
+        <p id="statusHint" class="status-hint">Ikuti garis putus-putus dengan jarimu ya!</p>
+
+        <div class="toolbar">
+          <div class="colors" id="colorPicker">
+            <button class="color-dot active" type="button" data-color="#22c55e" style="background:#22c55e" aria-label="Hijau"></button>
+            <button class="color-dot" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Biru"></button>
+            <button class="color-dot" type="button" data-color="#f97316" style="background:#f97316" aria-label="Oranye"></button>
+            <button class="color-dot" type="button" data-color="#ef4444" style="background:#ef4444" aria-label="Merah"></button>
+            <button class="color-dot" type="button" data-color="#9333ea" style="background:#9333ea" aria-label="Ungu"></button>
+            <button class="color-dot" type="button" data-color="#1e293b" style="background:#1e293b" aria-label="Hitam"></button>
+          </div>
+          <div class="brush-row">
+            <button class="size-btn active" type="button" data-size="8">Tipis</button>
+            <button class="size-btn" type="button" data-size="14">Sedang</button>
+            <button class="size-btn" type="button" data-size="24">Tebal</button>
+            <button id="btnEraser" class="size-btn" type="button">🧽 Penghapus</button>
+          </div>
+        </div>
+
+        <div class="toolbar" style="justify-content:center; margin-top:10px;">
+          <div class="tool-buttons">
+            <button id="btnUndo" class="btn btn-secondary" type="button">↩️ Batal</button>
+            <button id="btnClear" class="btn btn-secondary" type="button">🗑️ Bersihkan</button>
+            <button id="btnSave" class="btn btn-save" type="button">💾 Simpan</button>
+            <button id="btnCheck" class="btn btn-accent" type="button">✨ Lanjut Langkah</button>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button id="btnPrev" class="btn btn-secondary" type="button">⬅ Sebelumnya</button>
+          <button id="btnNext" class="btn btn-primary" type="button">Lanjut ➜</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Koleksi Piala & Stiker -->
+  <div id="trophyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trophyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="trophyTitle">🏆 Koleksi Piala</h2>
+        <button id="btnCloseTrophy" class="icon-btn close-btn" type="button" aria-label="Tutup">✖</button>
+      </div>
+      <p class="modal-sub">Kumpulkan bintang untuk membuka semua piala keren!</p>
+      <div id="trophyGrid" class="trophy-grid"></div>
+    </div>
+  </div>
+
+  <!-- Layer Konfeti -->
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js?v=8"></script>
+</body>
+</html>

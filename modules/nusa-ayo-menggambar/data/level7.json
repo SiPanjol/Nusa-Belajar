@@ -1,0 +1,221 @@
+{
+  "title": "Hewan Darat",
+  "items": [
+    {
+      "id": "kucing",
+      "name": "Kucing",
+      "steps": [
+        {
+          "text": "Langkah 1: Buat lingkaran kepala kucing.",
+          "dot": [
+            400,
+            170
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              310,
+              140
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar dua telinga segitiga.",
+          "dot": [
+            285,
+            220
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  285,
+                  220
+                ],
+                [
+                  275,
+                  115
+                ],
+                [
+                  355,
+                  180
+                ]
+              ]
+            ],
+            [
+              "poly",
+              [
+                [
+                  515,
+                  220
+                ],
+                [
+                  525,
+                  115
+                ],
+                [
+                  445,
+                  180
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Gambar mata dan hidung.",
+          "dot": [
+            345,
+            274
+          ],
+          "shapes": [
+            [
+              "circle",
+              345,
+              290,
+              16
+            ],
+            [
+              "circle",
+              455,
+              290,
+              16
+            ],
+            [
+              "poly",
+              [
+                [
+                  385,
+                  330
+                ],
+                [
+                  415,
+                  330
+                ],
+                [
+                  400,
+                  350
+                ],
+                [
+                  385,
+                  330
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 4: Tambahkan kumis kiri dan kanan.",
+          "dot": [
+            220,
+            315
+          ],
+          "shapes": [
+            [
+              "line",
+              220,
+              315,
+              320,
+              330
+            ],
+            [
+              "line",
+              220,
+              355,
+              320,
+              348
+            ],
+            [
+              "line",
+              580,
+              315,
+              480,
+              330
+            ],
+            [
+              "line",
+              580,
+              355,
+              480,
+              348
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kelinci",
+      "name": "Kelinci",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar kepala kelinci.",
+          "dot": [
+            400,
+            210
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              340,
+              125
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar dua telinga panjang.",
+          "dot": [
+            330,
+            160
+          ],
+          "shapes": [
+            [
+              "ellipse",
+              340,
+              150,
+              35,
+              95
+            ],
+            [
+              "ellipse",
+              460,
+              150,
+              35,
+              95
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Tambahkan mata dan senyum.",
+          "dot": [
+            355,
+            310
+          ],
+          "shapes": [
+            [
+              "circle",
+              355,
+              325,
+              14
+            ],
+            [
+              "circle",
+              445,
+              325,
+              14
+            ],
+            [
+              "arc",
+              400,
+              360,
+              35,
+              0.3,
+              2.8
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

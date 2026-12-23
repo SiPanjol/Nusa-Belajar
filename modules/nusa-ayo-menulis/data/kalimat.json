@@ -1,0 +1,152 @@
+[
+  {
+    "label": "ini ibu",
+    "type": "text",
+    "text": "ini ibu",
+    "speak": "Ayo tulis kalimat: ini ibu"
+  },
+  {
+    "label": "ini ayah",
+    "type": "text",
+    "text": "ini ayah",
+    "speak": "Ayo tulis kalimat: ini ayah"
+  },
+  {
+    "label": "itu bola",
+    "type": "text",
+    "text": "itu bola",
+    "speak": "Ayo tulis kalimat: itu bola"
+  },
+  {
+    "label": "ini buku",
+    "type": "text",
+    "text": "ini buku",
+    "speak": "Ayo tulis kalimat: ini buku"
+  },
+  {
+    "label": "ada rusa",
+    "type": "text",
+    "text": "ada rusa",
+    "speak": "Ayo tulis kalimat: ada rusa"
+  },
+  {
+    "label": "baju baru",
+    "type": "text",
+    "text": "baju baru",
+    "speak": "Ayo tulis kalimat: baju baru"
+  },
+  {
+    "label": "susu sapi",
+    "type": "text",
+    "text": "susu sapi",
+    "speak": "Ayo tulis kalimat: susu sapi"
+  },
+  {
+    "label": "kucing tidur",
+    "type": "text",
+    "text": "kucing tidur",
+    "speak": "Ayo tulis kalimat: kucing tidur"
+  },
+  {
+    "label": "ikan renang",
+    "type": "text",
+    "text": "ikan renang",
+    "speak": "Ayo tulis kalimat: ikan renang"
+  },
+  {
+    "label": "burung terbang",
+    "type": "text",
+    "text": "burung terbang",
+    "speak": "Ayo tulis kalimat: burung terbang"
+  },
+  {
+    "label": "saya suka buku",
+    "type": "text",
+    "text": "saya suka buku",
+    "speak": "Ayo tulis kalimat: saya suka buku"
+  },
+  {
+    "label": "budi baca buku",
+    "type": "text",
+    "text": "budi baca buku",
+    "speak": "Ayo tulis kalimat: budi baca buku"
+  },
+  {
+    "label": "ani makan apel",
+    "type": "text",
+    "text": "ani makan apel",
+    "speak": "Ayo tulis kalimat: ani makan apel"
+  },
+  {
+    "label": "ibu beli roti",
+    "type": "text",
+    "text": "ibu beli roti",
+    "speak": "Ayo tulis kalimat: ibu beli roti"
+  },
+  {
+    "label": "ayah cuci mobil",
+    "type": "text",
+    "text": "ayah cuci mobil",
+    "speak": "Ayo tulis kalimat: ayah cuci mobil"
+  },
+  {
+    "label": "siti minum susu",
+    "type": "text",
+    "text": "siti minum susu",
+    "speak": "Ayo tulis kalimat: siti minum susu"
+  },
+  {
+    "label": "doni main bola",
+    "type": "text",
+    "text": "doni main bola",
+    "speak": "Ayo tulis kalimat: doni main bola"
+  },
+  {
+    "label": "rina siram bunga",
+    "type": "text",
+    "text": "rina siram bunga",
+    "speak": "Ayo tulis kalimat: rina siram bunga"
+  },
+  {
+    "label": "adik cuci tangan",
+    "type": "text",
+    "text": "adik cuci tangan",
+    "speak": "Ayo tulis kalimat: adik cuci tangan"
+  },
+  {
+    "label": "kakak sapu lantai",
+    "type": "text",
+    "text": "kakak sapu lantai",
+    "speak": "Ayo tulis kalimat: kakak sapu lantai"
+  },
+  {
+    "label": "aku anak hebat",
+    "type": "text",
+    "text": "aku anak hebat",
+    "speak": "Ayo tulis kalimat: aku anak hebat"
+  },
+  {
+    "label": "aku rajin belajar",
+    "type": "text",
+    "text": "aku rajin belajar",
+    "speak": "Ayo tulis kalimat: aku rajin belajar"
+  },
+  {
+    "label": "saya sayang ibu",
+    "type": "text",
+    "text": "saya sayang ibu",
+    "speak": "Ayo tulis kalimat: saya sayang ibu"
+  },
+  {
+    "label": "kita jaga bersih",
+    "type": "text",
+    "text": "kita jaga bersih",
+    "speak": "Ayo tulis kalimat: kita jaga bersih"
+  },
+  {
+    "label": "pagi hari cerah",
+    "type": "text",
+    "text": "pagi hari cerah",
+    "speak": "Ayo tulis kalimat: pagi hari cerah"
+  }
+]

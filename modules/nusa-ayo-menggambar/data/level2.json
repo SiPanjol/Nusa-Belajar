@@ -1,0 +1,164 @@
+{
+  "title": "Buah & Camilan",
+  "items": [
+    {
+      "id": "jeruk",
+      "name": "Jeruk",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar lingkaran buah jeruk.",
+          "dot": [
+            400,
+            170
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              320,
+              150
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tambahkan tangkai dan daun kecil.",
+          "dot": [
+            400,
+            170
+          ],
+          "shapes": [
+            [
+              "line",
+              400,
+              170,
+              400,
+              110
+            ],
+            [
+              "quad",
+              400,
+              135,
+              465,
+              85,
+              500,
+              145
+            ],
+            [
+              "quad",
+              400,
+              135,
+              445,
+              165,
+              500,
+              145
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eskrim",
+      "name": "Es Krim",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar segitiga kerucut di bawah.",
+          "dot": [
+            310,
+            290
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  310,
+                  290
+                ],
+                [
+                  490,
+                  290
+                ],
+                [
+                  400,
+                  500
+                ],
+                [
+                  310,
+                  290
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tambahkan bola es krim di atas.",
+          "dot": [
+            300,
+            290
+          ],
+          "shapes": [
+            [
+              "arc",
+              400,
+              270,
+              95,
+              3.0,
+              6.4
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Beri buah ceri di puncaknya.",
+          "dot": [
+            400,
+            130
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              150,
+              24
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "donat",
+      "name": "Donat",
+      "steps": [
+        {
+          "text": "Langkah 1: Buat lingkaran besar donat.",
+          "dot": [
+            400,
+            140
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              300,
+              160
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Buat lubang kecil di tengah.",
+          "dot": [
+            400,
+            240
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              300,
+              60
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

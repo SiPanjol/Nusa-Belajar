@@ -1,0 +1,182 @@
+[
+  {
+    "label": "ibu",
+    "type": "text",
+    "text": "ibu",
+    "speak": "Ayo tulis kata ibu"
+  },
+  {
+    "label": "api",
+    "type": "text",
+    "text": "api",
+    "speak": "Ayo tulis kata api"
+  },
+  {
+    "label": "ubi",
+    "type": "text",
+    "text": "ubi",
+    "speak": "Ayo tulis kata ubi"
+  },
+  {
+    "label": "aku",
+    "type": "text",
+    "text": "aku",
+    "speak": "Ayo tulis kata aku"
+  },
+  {
+    "label": "ini",
+    "type": "text",
+    "text": "ini",
+    "speak": "Ayo tulis kata ini"
+  },
+  {
+    "label": "itu",
+    "type": "text",
+    "text": "itu",
+    "speak": "Ayo tulis kata itu"
+  },
+  {
+    "label": "buku",
+    "type": "text",
+    "text": "buku",
+    "speak": "Ayo tulis kata buku"
+  },
+  {
+    "label": "bola",
+    "type": "text",
+    "text": "bola",
+    "speak": "Ayo tulis kata bola"
+  },
+  {
+    "label": "baju",
+    "type": "text",
+    "text": "baju",
+    "speak": "Ayo tulis kata baju"
+  },
+  {
+    "label": "mata",
+    "type": "text",
+    "text": "mata",
+    "speak": "Ayo tulis kata mata"
+  },
+  {
+    "label": "kaki",
+    "type": "text",
+    "text": "kaki",
+    "speak": "Ayo tulis kata kaki"
+  },
+  {
+    "label": "susu",
+    "type": "text",
+    "text": "susu",
+    "speak": "Ayo tulis kata susu"
+  },
+  {
+    "label": "apel",
+    "type": "text",
+    "text": "apel",
+    "speak": "Ayo tulis kata apel"
+  },
+  {
+    "label": "kuda",
+    "type": "text",
+    "text": "kuda",
+    "speak": "Ayo tulis kata kuda"
+  },
+  {
+    "label": "sapi",
+    "type": "text",
+    "text": "sapi",
+    "speak": "Ayo tulis kata sapi"
+  },
+  {
+    "label": "rusa",
+    "type": "text",
+    "text": "rusa",
+    "speak": "Ayo tulis kata rusa"
+  },
+  {
+    "label": "roda",
+    "type": "text",
+    "text": "roda",
+    "speak": "Ayo tulis kata roda"
+  },
+  {
+    "label": "meja",
+    "type": "text",
+    "text": "meja",
+    "speak": "Ayo tulis kata meja"
+  },
+  {
+    "label": "topi",
+    "type": "text",
+    "text": "topi",
+    "speak": "Ayo tulis kata topi"
+  },
+  {
+    "label": "roti",
+    "type": "text",
+    "text": "roti",
+    "speak": "Ayo tulis kata roti"
+  },
+  {
+    "label": "gula",
+    "type": "text",
+    "text": "gula",
+    "speak": "Ayo tulis kata gula"
+  },
+  {
+    "label": "padi",
+    "type": "text",
+    "text": "padi",
+    "speak": "Ayo tulis kata padi"
+  },
+  {
+    "label": "kaca",
+    "type": "text",
+    "text": "kaca",
+    "speak": "Ayo tulis kata kaca"
+  },
+  {
+    "label": "lampu",
+    "type": "text",
+    "text": "lampu",
+    "speak": "Ayo tulis kata lampu"
+  },
+  {
+    "label": "sapu",
+    "type": "text",
+    "text": "sapu",
+    "speak": "Ayo tulis kata sapu"
+  },
+  {
+    "label": "pita",
+    "type": "text",
+    "text": "pita",
+    "speak": "Ayo tulis kata pita"
+  },
+  {
+    "label": "dadu",
+    "type": "text",
+    "text": "dadu",
+    "speak": "Ayo tulis kata dadu"
+  },
+  {
+    "label": "jari",
+    "type": "text",
+    "text": "jari",
+    "speak": "Ayo tulis kata jari"
+  },
+  {
+    "label": "tali",
+    "type": "text",
+    "text": "tali",
+    "speak": "Ayo tulis kata tali"
+  },
+  {
+    "label": "nusa",
+    "type": "text",
+    "text": "nusa",
+    "speak": "Ayo tulis kata nusa"
+  }
+]

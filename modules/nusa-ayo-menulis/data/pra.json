@@ -1,0 +1,52 @@
+[
+  {
+    "label": "Garis Lurus",
+    "type": "line_h",
+    "speak": "Tarik garis lurus dari kiri ke kanan"
+  },
+  {
+    "label": "Garis Tegak",
+    "type": "line_v",
+    "speak": "Tarik garis tegak dari atas ke bawah"
+  },
+  {
+    "label": "Garis Miring Kanan",
+    "type": "diag_r",
+    "speak": "Tarik garis miring dari kiri bawah ke kanan atas"
+  },
+  {
+    "label": "Garis Miring Kiri",
+    "type": "diag_l",
+    "speak": "Tarik garis miring dari kiri atas ke kanan bawah"
+  },
+  {
+    "label": "Zig-Zag",
+    "type": "zigzag",
+    "speak": "Ikuti garis zig-zag"
+  },
+  {
+    "label": "Gelombang",
+    "type": "wave",
+    "speak": "Ikuti garis gelombang"
+  },
+  {
+    "label": "Lingkaran",
+    "type": "circle",
+    "speak": "Tebalkan bentuk lingkaran"
+  },
+  {
+    "label": "Kotak",
+    "type": "square",
+    "speak": "Tebalkan bentuk kotak"
+  },
+  {
+    "label": "Segitiga",
+    "type": "triangle",
+    "speak": "Tebalkan bentuk segitiga"
+  },
+  {
+    "label": "Huruf U",
+    "type": "arch_u",
+    "speak": "Ikuti garis lengkung seperti huruf U"
+  }
+]

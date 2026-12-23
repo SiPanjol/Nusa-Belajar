@@ -1,0 +1,279 @@
+{
+  "title": "Alam & Langit",
+  "items": [
+    {
+      "id": "matahari",
+      "name": "Matahari",
+      "steps": [
+        {
+          "text": "Langkah 1: Buat lingkaran matahari.",
+          "dot": [
+            400,
+            190
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              300,
+              110
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tambahkan sinarnya.",
+          "dot": [
+            535,
+            300
+          ],
+          "shapes": [
+            [
+              "line",
+              535,
+              300,
+              600,
+              300
+            ],
+            [
+              "line",
+              265,
+              300,
+              200,
+              300
+            ],
+            [
+              "line",
+              400,
+              165,
+              400,
+              100
+            ],
+            [
+              "line",
+              400,
+              435,
+              400,
+              500
+            ],
+            [
+              "line",
+              495,
+              205,
+              545,
+              155
+            ],
+            [
+              "line",
+              305,
+              205,
+              255,
+              155
+            ],
+            [
+              "line",
+              495,
+              395,
+              545,
+              445
+            ],
+            [
+              "line",
+              305,
+              395,
+              255,
+              445
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Beri mata dan senyum ceria.",
+          "dot": [
+            360,
+            261
+          ],
+          "shapes": [
+            [
+              "circle",
+              360,
+              275,
+              14
+            ],
+            [
+              "circle",
+              440,
+              275,
+              14
+            ],
+            [
+              "arc",
+              400,
+              315,
+              45,
+              0.2,
+              2.94
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "awan",
+      "name": "Awan",
+      "steps": [
+        {
+          "text": "Langkah 1: Buat garis bawah awan.",
+          "dot": [
+            220,
+            360
+          ],
+          "shapes": [
+            [
+              "line",
+              220,
+              360,
+              580,
+              360
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Buat lengkungan awan di atasnya.",
+          "dot": [
+            220,
+            360
+          ],
+          "shapes": [
+            [
+              "arc",
+              280,
+              320,
+              75,
+              2.4,
+              4.5
+            ],
+            [
+              "arc",
+              390,
+              255,
+              95,
+              3.2,
+              5.9
+            ],
+            [
+              "arc",
+              510,
+              315,
+              75,
+              4.6,
+              0.65
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bulan",
+      "name": "Bulan Sabit",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar lengkungan luar bulan.",
+          "dot": [
+            430,
+            140
+          ],
+          "shapes": [
+            [
+              "arc",
+              400,
+              300,
+              160,
+              1.3,
+              4.98
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Hubungkan dengan lengkungan dalam.",
+          "dot": [
+            445,
+            146
+          ],
+          "shapes": [
+            [
+              "arc",
+              460,
+              300,
+              155,
+              1.65,
+              4.63
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bintang",
+      "name": "Bintang",
+      "steps": [
+        {
+          "text": "Tebalkan lima sudut bintang.",
+          "dot": [
+            400,
+            110
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  400,
+                  110
+                ],
+                [
+                  455,
+                  235
+                ],
+                [
+                  590,
+                  248
+                ],
+                [
+                  488,
+                  338
+                ],
+                [
+                  518,
+                  470
+                ],
+                [
+                  400,
+                  400
+                ],
+                [
+                  282,
+                  470
+                ],
+                [
+                  312,
+                  338
+                ],
+                [
+                  210,
+                  248
+                ],
+                [
+                  345,
+                  235
+                ],
+                [
+                  400,
+                  110
+                ]
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

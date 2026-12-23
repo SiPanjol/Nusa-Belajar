@@ -1,0 +1,158 @@
+[
+  {
+    "label": "a",
+    "type": "text",
+    "text": "a",
+    "speak": "Ayo tulis huruf kecil a"
+  },
+  {
+    "label": "b",
+    "type": "text",
+    "text": "b",
+    "speak": "Ayo tulis huruf kecil b"
+  },
+  {
+    "label": "c",
+    "type": "text",
+    "text": "c",
+    "speak": "Ayo tulis huruf kecil c"
+  },
+  {
+    "label": "d",
+    "type": "text",
+    "text": "d",
+    "speak": "Ayo tulis huruf kecil d"
+  },
+  {
+    "label": "e",
+    "type": "text",
+    "text": "e",
+    "speak": "Ayo tulis huruf kecil e"
+  },
+  {
+    "label": "f",
+    "type": "text",
+    "text": "f",
+    "speak": "Ayo tulis huruf kecil f"
+  },
+  {
+    "label": "g",
+    "type": "text",
+    "text": "g",
+    "speak": "Ayo tulis huruf kecil g"
+  },
+  {
+    "label": "h",
+    "type": "text",
+    "text": "h",
+    "speak": "Ayo tulis huruf kecil h"
+  },
+  {
+    "label": "i",
+    "type": "text",
+    "text": "i",
+    "speak": "Ayo tulis huruf kecil i"
+  },
+  {
+    "label": "j",
+    "type": "text",
+    "text": "j",
+    "speak": "Ayo tulis huruf kecil j"
+  },
+  {
+    "label": "k",
+    "type": "text",
+    "text": "k",
+    "speak": "Ayo tulis huruf kecil k"
+  },
+  {
+    "label": "l",
+    "type": "text",
+    "text": "l",
+    "speak": "Ayo tulis huruf kecil l"
+  },
+  {
+    "label": "m",
+    "type": "text",
+    "text": "m",
+    "speak": "Ayo tulis huruf kecil m"
+  },
+  {
+    "label": "n",
+    "type": "text",
+    "text": "n",
+    "speak": "Ayo tulis huruf kecil n"
+  },
+  {
+    "label": "o",
+    "type": "text",
+    "text": "o",
+    "speak": "Ayo tulis huruf kecil o"
+  },
+  {
+    "label": "p",
+    "type": "text",
+    "text": "p",
+    "speak": "Ayo tulis huruf kecil p"
+  },
+  {
+    "label": "q",
+    "type": "text",
+    "text": "q",
+    "speak": "Ayo tulis huruf kecil q"
+  },
+  {
+    "label": "r",
+    "type": "text",
+    "text": "r",
+    "speak": "Ayo tulis huruf kecil r"
+  },
+  {
+    "label": "s",
+    "type": "text",
+    "text": "s",
+    "speak": "Ayo tulis huruf kecil s"
+  },
+  {
+    "label": "t",
+    "type": "text",
+    "text": "t",
+    "speak": "Ayo tulis huruf kecil t"
+  },
+  {
+    "label": "u",
+    "type": "text",
+    "text": "u",
+    "speak": "Ayo tulis huruf kecil u"
+  },
+  {
+    "label": "v",
+    "type": "text",
+    "text": "v",
+    "speak": "Ayo tulis huruf kecil v"
+  },
+  {
+    "label": "w",
+    "type": "text",
+    "text": "w",
+    "speak": "Ayo tulis huruf kecil w"
+  },
+  {
+    "label": "x",
+    "type": "text",
+    "text": "x",
+    "speak": "Ayo tulis huruf kecil x"
+  },
+  {
+    "label": "y",
+    "type": "text",
+    "text": "y",
+    "speak": "Ayo tulis huruf kecil y"
+  },
+  {
+    "label": "z",
+    "type": "text",
+    "text": "z",
+    "speak": "Ayo tulis huruf kecil z"
+  }
+]

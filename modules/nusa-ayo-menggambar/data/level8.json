@@ -1,0 +1,130 @@
+{
+  "title": "Hewan Udara",
+  "items": [
+    {
+      "id": "kupukupu",
+      "name": "Kupu-Kupu",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar badan kupu-kupu lonjong.",
+          "dot": [
+            400,
+            170
+          ],
+          "shapes": [
+            [
+              "ellipse",
+              400,
+              300,
+              35,
+              130
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar sayap kiri.",
+          "dot": [
+            365,
+            240
+          ],
+          "shapes": [
+            [
+              "circle",
+              285,
+              235,
+              85
+            ],
+            [
+              "circle",
+              300,
+              365,
+              65
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Gambar sayap kanan.",
+          "dot": [
+            435,
+            240
+          ],
+          "shapes": [
+            [
+              "circle",
+              515,
+              235,
+              85
+            ],
+            [
+              "circle",
+              500,
+              365,
+              65
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kepik",
+      "name": "Kepik",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar badan kepik bulat.",
+          "dot": [
+            400,
+            160
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              310,
+              145
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tarik garis tengah dan beri titik.",
+          "dot": [
+            400,
+            165
+          ],
+          "shapes": [
+            [
+              "line",
+              400,
+              165,
+              400,
+              455
+            ],
+            [
+              "circle",
+              330,
+              275,
+              20
+            ],
+            [
+              "circle",
+              470,
+              275,
+              20
+            ],
+            [
+              "circle",
+              340,
+              365,
+              20
+            ],
+            [
+              "circle",
+              460,
+              365,
+              20
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "title": "Tumbuhan",
+  "items": [
+    {
+      "id": "bunga",
+      "name": "Bunga",
+      "steps": [
+        {
+          "text": "Langkah 1: Buat lingkaran tengah bunga.",
+          "dot": [
+            400,
+            180
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              230,
+              50
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar empat kelopak bunga.",
+          "dot": [
+            400,
+            95
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              140,
+              42
+            ],
+            [
+              "circle",
+              400,
+              320,
+              42
+            ],
+            [
+              "circle",
+              310,
+              230,
+              42
+            ],
+            [
+              "circle",
+              490,
+              230,
+              42
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Tambahkan batang dan daun.",
+          "dot": [
+            400,
+            362
+          ],
+          "shapes": [
+            [
+              "line",
+              400,
+              362,
+              400,
+              520
+            ],
+            [
+              "quad",
+              400,
+              450,
+              480,
+              410,
+              500,
+              465
+            ],
+            [
+              "quad",
+              400,
+              450,
+              450,
+              485,
+              500,
+              465
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pohon",
+      "name": "Pohon",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar batang pohon.",
+          "dot": [
+            365,
+            320
+          ],
+          "shapes": [
+            [
+              "rect",
+              365,
+              320,
+              70,
+              190
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar daun pohon yang rimbun.",
+          "dot": [
+            290,
+            260
+          ],
+          "shapes": [
+            [
+              "circle",
+              330,
+              270,
+              70
+            ],
+            [
+              "circle",
+              470,
+              270,
+              70
+            ],
+            [
+              "circle",
+              400,
+              190,
+              85
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jamur",
+      "name": "Jamur",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar tudung jamur setengah lingkaran.",
+          "dot": [
+            240,
+            310
+          ],
+          "shapes": [
+            [
+              "arc",
+              400,
+              310,
+              160,
+              3.14,
+              6.28
+            ],
+            [
+              "line",
+              240,
+              310,
+              560,
+              310
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Gambar batang jamur di bawahnya.",
+          "dot": [
+            350,
+            310
+          ],
+          "shapes": [
+            [
+              "rect",
+              350,
+              310,
+              100,
+              170
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

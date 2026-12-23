@@ -1,0 +1,145 @@
+{
+  "title": "Hewan Air",
+  "items": [
+    {
+      "id": "ikan",
+      "name": "Ikan",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar badan ikan berbentuk oval.",
+          "dot": [
+            220,
+            300
+          ],
+          "shapes": [
+            [
+              "ellipse",
+              380,
+              300,
+              160,
+              100
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tambahkan ekor segitiga.",
+          "dot": [
+            540,
+            300
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  540,
+                  300
+                ],
+                [
+                  660,
+                  210
+                ],
+                [
+                  660,
+                  390
+                ],
+                [
+                  540,
+                  300
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 3: Beri mata dan mulut ikan.",
+          "dot": [
+            290,
+            257
+          ],
+          "shapes": [
+            [
+              "circle",
+              290,
+              275,
+              18
+            ],
+            [
+              "line",
+              220,
+              315,
+              260,
+              325
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ubur",
+      "name": "Ubur-Ubur",
+      "steps": [
+        {
+          "text": "Langkah 1: Gambar kepala ubur-ubur setengah lingkaran.",
+          "dot": [
+            250,
+            280
+          ],
+          "shapes": [
+            [
+              "arc",
+              400,
+              280,
+              150,
+              3.14,
+              6.28
+            ],
+            [
+              "line",
+              250,
+              280,
+              550,
+              280
+            ]
+          ]
+        },
+        {
+          "text": "Langkah 2: Tambahkan tentakel bergelombang.",
+          "dot": [
+            300,
+            280
+          ],
+          "shapes": [
+            [
+              "quad",
+              300,
+              280,
+              270,
+              380,
+              310,
+              480
+            ],
+            [
+              "quad",
+              400,
+              280,
+              430,
+              380,
+              390,
+              480
+            ],
+            [
+              "quad",
+              500,
+              280,
+              530,
+              380,
+              490,
+              480
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

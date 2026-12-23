@@ -1,0 +1,191 @@
+{
+  "title": "Garis & Bentuk Dasar",
+  "items": [
+    {
+      "id": "lurus",
+      "name": "Garis Lurus",
+      "steps": [
+        {
+          "text": "Tarik garis lurus dari kiri ke kanan.",
+          "dot": [
+            140,
+            300
+          ],
+          "shapes": [
+            [
+              "line",
+              140,
+              300,
+              660,
+              300
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tegak",
+      "name": "Garis Tegak",
+      "steps": [
+        {
+          "text": "Tarik garis tegak dari atas ke bawah.",
+          "dot": [
+            400,
+            120
+          ],
+          "shapes": [
+            [
+              "line",
+              400,
+              120,
+              400,
+              480
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lengkung",
+      "name": "Lengkung",
+      "steps": [
+        {
+          "text": "Tarik garis lengkung seperti pelangi.",
+          "dot": [
+            180,
+            400
+          ],
+          "shapes": [
+            [
+              "arc",
+              400,
+              400,
+              220,
+              3.14,
+              6.28
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zigzag",
+      "name": "Zig-Zag",
+      "steps": [
+        {
+          "text": "Ikuti garis naik turun seperti gunung.",
+          "dot": [
+            120,
+            380
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  120,
+                  380
+                ],
+                [
+                  260,
+                  200
+                ],
+                [
+                  400,
+                  380
+                ],
+                [
+                  540,
+                  200
+                ],
+                [
+                  680,
+                  380
+                ]
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lingkaran",
+      "name": "Lingkaran",
+      "steps": [
+        {
+          "text": "Buat lingkaran bulat penuh.",
+          "dot": [
+            400,
+            150
+          ],
+          "shapes": [
+            [
+              "circle",
+              400,
+              300,
+              150
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kotak",
+      "name": "Kotak",
+      "steps": [
+        {
+          "text": "Tebalkan empat sisi kotak.",
+          "dot": [
+            250,
+            150
+          ],
+          "shapes": [
+            [
+              "rect",
+              250,
+              150,
+              300,
+              300
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "segitiga",
+      "name": "Segitiga",
+      "steps": [
+        {
+          "text": "Hubungkan tiga sisi membentuk segitiga.",
+          "dot": [
+            400,
+            130
+          ],
+          "shapes": [
+            [
+              "poly",
+              [
+                [
+                  400,
+                  130
+                ],
+                [
+                  220,
+                  440
+                ],
+                [
+                  580,
+                  440
+                ],
+                [
+                  400,
+                  130
+                ]
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
