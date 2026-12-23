@@ -1,3 +1,20 @@
+/* === Tema Biru (selaras kartu Membaca di Beranda Utama) === */
+:root {
+  --bg-top: #eff6ff;
+  --bg-mid: #f8fbff;
+  --bg-bot: #eef2ff;
+  --primary: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --primary-soft: #dbeafe;
+}
+
+.topbar { background: rgba(239, 246, 255, 0.9); }
+.brand h1, .section-head h3, .step-item h4 { color: #1e40af; }
+.hero-card { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 60%, #1d4ed8 100%); border-bottom-color: #1e3a8a; }
+.step-item { background: #eff6ff; border-color: #bfdbfe; }
+.stage-progress-fill { background: linear-gradient(90deg, #60a5fa, #2563eb); }
+.toast { background: #1e3a8a; }
+
 /* === Khusus Modul NUSA Ayo Membaca === */
 .mode-tabs { display: flex; gap: 10px; margin-bottom: 14px; background: rgba(255, 255, 255, 0.7); padding: 6px; border-radius: 20px; border: 2px solid #e2e8f0; }
 .tab-btn { flex: 1; min-height: 48px; border: none; border-radius: 15px; background: transparent; font-size: 1.05rem; color: var(--muted); cursor: pointer; transition: all 0.16s ease; }
