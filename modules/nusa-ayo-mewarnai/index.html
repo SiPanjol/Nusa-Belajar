@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NUSA Ayo Mewarnai — Dunia Belajar PAUD</title>
+  <meta name="description" content="Aplikasi web belajar mewarnai 4 level (34 gambar) dengan kuas cat air gradasi untuk anak PAUD & TK dari NUSA Belajar di TK Ceria.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NUSA Ayo Mewarnai — TK Ceria">
+  <meta property="og:description" content="4 level bertahap dengan 34 gambar lucu ramah anak PAUD & TK — kuas cat air gradasi & garis tidak mudah terhapus!">
+  <meta property="og:image" content="https://belajarbahasa.tkceria.biz.id/og_nusa_tk_ceria.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/icon_nusa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=12">
+  <script>
+    (function () {
+      try {
+        var h = (location.hash || '').replace(/^#/, '');
+        var r = JSON.parse(localStorage.getItem('nusa_warna_v10_route') || 'null');
+        if (h.indexOf('studio/') === 0 || (r && r.view === 'studio')) {
+          document.documentElement.classList.add('start-studio');
+        } else if (h.indexOf('level/') === 0 || (r && r.view === 'level')) {
+          document.documentElement.classList.add('start-level');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="../../config.js?v=20"></script>
+  <script src="../../shared/progress_sync.js?v=20"></script>
+  <script>window.checkNusaAccess('mewarnai', '../../index.html');</script>
+</head>
+<body>
+  <audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
+
+  <div class="app-shell">
+    <!-- TOPBAR -->
+    <header class="nusa-topbar">
+      <div class="nusa-brand" onclick="bukaBeranda()">
+        <div class="nusa-logo-wrap">
+          <img src="../../assets/logo_nusa.png" alt="Logo NUSA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg class="fb-svg" viewBox="0 0 64 64" width="34" height="34" style="display:none;">
+            <circle cx="32" cy="34" r="22" fill="#06d6a0"/>
+            <circle cx="24" cy="29" r="4" fill="#fff"/>
+            <circle cx="40" cy="29" r="4" fill="#fff"/>
+            <circle cx="25" cy="29" r="2" fill="#1e293b"/>
+            <circle cx="41" cy="29" r="2" fill="#1e293b"/>
+            <path d="M24 41 Q32 48 40 41" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <polygon points="32,6 26,16 38,16" fill="#ffd166"/>
+          </svg>
+        </div>
+        <div class="nusa-brand-text">
+          <div class="brand-title">NUSA Mewarnai</div>
+          <div class="brand-sub">Dunia Belajar PAUD</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnHomeTop" class="tb-pill tb-beranda" onclick="bukaBeranda()" style="display:none;">🏠 Beranda</button>
+        <button id="btnMusik" class="tb-pill tb-musik is-on" onclick="toggleMusik()">🎵 Musik</button>
+        <button id="btnSuara" class="tb-pill tb-suara is-on" onclick="toggleSuara()">🔊 Suara</button>
+        <div class="tb-pill tb-star" id="starCounter">⭐ 0</div>
+        <a href="../../index.html" class="tb-pill tb-beranda" aria-label="Kembali ke Hub NUSA" title="Menu Utama" style="text-decoration:none;">🏠 Hub</a>
+      </div>
+    </header>
+
+    <!-- 1. BERANDA: 4 KARTU LEVEL (GAYA AYOBELAJAR.TKCERIA.BIZ.ID) -->
+    <main id="homeView" class="main-scroll">
+      <section class="nusa-hero-card">
+        <div class="hero-left">
+          <div class="hero-status-pill">
+            <span class="hero-dot"></span> 4 Level Terpadu • 34 Gambar Mewarnai
+          </div>
+          <h1 class="hero-greeting">
+            Halo, <span class="hero-name-pill">Adik</span> 👋!
+          </h1>
+          <h2 class="hero-question">Mau mewarnai gambar apa hari ini?</h2>
+          <p class="hero-desc">
+            Pilih satu level di bawah ini. Warnai dengan kuas cat air yang bisa berpadu gradasi tanpa menghilangkan garis gambar.
+          </p>
+
+          <div class="hero-stats-row">
+            <div class="stat-chip">
+              <span class="stat-ico">⭐</span>
+              <div>
+                <div class="stat-val" id="heroTotalStars">0</div>
+                <div class="stat-lbl">Total Bintang</div>
+              </div>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-ico">🏆</span>
+              <div>
+                <div class="stat-val" id="heroLevelsDone">0 / 4</div>
+                <div class="stat-lbl">Level Selesai</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-target-box">
+            <div class="target-top">
+              <span>Target Bintang Berikutnya</span>
+              <span id="heroTargetText">0 / 102</span>
+            </div>
+            <div class="target-track">
+              <div class="target-fill" id="heroTargetFill" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="mascot-orb">
+            <img src="../../assets/icon_nusa.png" alt="NUSA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <svg class="fb-svg" viewBox="0 0 64 64" width="90" height="90" style="display:none;">
+              <circle cx="32" cy="34" r="24" fill="#06d6a0"/>
+              <circle cx="24" cy="29" r="4.5" fill="#fff"/>
+              <circle cx="40" cy="29" r="4.5" fill="#fff"/>
+              <circle cx="25" cy="29" r="2.2" fill="#1e293b"/>
+              <circle cx="41" cy="29" r="2.2" fill="#1e293b"/>
+              <path d="M23 41 Q32 49 41 41" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <polygon points="32,4 25,16 39,16" fill="#ffd166"/>
+            </svg>
+          </div>
+          <span class="float-chip fc-1" onclick="bukaLevelById('level1')">🍎 L1 Mudah</span>
+          <span class="float-chip fc-2" onclick="bukaLevelById('level2')">🐱 L2 Hewan</span>
+          <span class="float-chip fc-3" onclick="bukaLevelById('level3')">🚗 L3 Mobil</span>
+          <span class="float-chip fc-4" onclick="bukaLevelById('level4')">🎨 L4 Kreasi</span>
+        </div>
+      </section>
+
+      <section class="level-cards-grid" id="levelCardsGrid"></section>
+    </main>
+
+    <!-- 2. DAFTAR GAMBAR PER LEVEL -->
+    <main id="levelView" class="main-scroll" style="display:none;">
+      <button class="back-link" onclick="bukaBeranda()">← Kembali ke Beranda</button>
+
+      <section class="sub-banner" id="levelBanner">
+        <div class="sb-left">
+          <div class="sb-emoji" id="lbEmoji">🍎</div>
+          <div>
+            <div class="sb-title" id="lbTitle">Level 1: Mudah Banget</div>
+            <div class="sb-sub" id="lbSub">Usia 3–4 th • Area besar &amp; sedikit</div>
+            <div class="sb-prog">
+              <div class="sb-track"><div class="sb-fill" id="lbFill" style="width:0%;"></div></div>
+              <span class="sb-count" id="lbCount">0 / 6 ⭐</span>
+            </div>
+          </div>
+        </div>
+        <div class="sb-mascot">
+          <img src="../../assets/icon_nusa.png" alt="NUSA" onerror="this.style.display='none';">
+        </div>
+      </section>
+
+      <section class="template-grid" id="templateGrid"></section>
+    </main>
+
+    <!-- 3. STUDIO MEWARNAI (TANPA EMBER, TANPA PILIHAN UKURAN, KUAS GRADASI, GARIS PERMANEN) -->
+    <main id="studioView" class="main-scroll studio-screen" style="display:none;">
+      <button class="back-link" onclick="kembaliKeLevel()">← Kembali ke Pilihan Gambar</button>
+
+      <section class="sub-banner studio-banner">
+        <div class="sb-left">
+          <div class="sb-emoji" id="studioEmoji">🎨</div>
+          <div>
+            <div class="sb-title" id="studioTitle">Ayo Mewarnai</div>
+            <div class="sb-sub">Mari mewarnai dengan kuas cat air!</div>
+          </div>
+        </div>
+        <div class="sb-mascot">
+          <img src="../../assets/icon_nusa.png" alt="NUSA" onerror="this.style.display='none';">
+        </div>
+      </section>
+
+      <div class="studio-workspace studio-workspace-bottom">
+        <!-- KANVAS PENUH DI ATAS + LAPISAN GARIS PERMANEN -->
+        <div class="canvas-col">
+          <div class="canvas-card" id="canvasFrame">
+            <canvas id="paintCanvas" class="paint-canvas"></canvas>
+            <img id="outlineOverlay" class="outline-overlay" alt="" draggable="false">
+            <div id="loadingOverlay" class="loading-overlay" style="display:none;">Memuat gambar...</div>
+          </div>
+
+          <!-- TOOLBAR BAWAH HORIZONTAL -->
+          <aside class="tool-rail tool-rail-bottom">
+            <button type="button" class="rail-btn active" id="toolBrush" onclick="pilihAlat('brush')">
+              <span class="rail-ico">🖌️</span>
+              <span class="rail-lbl">Kuas</span>
+            </button>
+            <button type="button" class="rail-btn" id="toolEraser" onclick="pilihAlat('eraser')">
+              <span class="rail-ico">🧽</span>
+              <span class="rail-lbl">Hapus</span>
+            </button>
+            <div class="rail-divider"></div>
+            <button type="button" class="rail-btn" onclick="undoAksi()">
+              <span class="rail-ico">↩️</span>
+              <span class="rail-lbl">Kembali</span>
+            </button>
+            <button type="button" class="rail-btn" onclick="bersihkanKanvas()">
+              <span class="rail-ico">↪️</span>
+              <span class="rail-lbl">Ulangi</span>
+            </button>
+            <button type="button" class="rail-btn rail-save" onclick="selesaiDanSimpan()">
+              <span class="rail-ico">⭐</span>
+              <span class="rail-lbl">Simpan</span>
+            </button>
+          </aside>
+
+          <!-- PALET WARNA & SLIDER UKURAN KUAS COMPACT -->
+          <div class="palette-card">
+            <div class="palette-head">
+              <div class="palette-title">Pilihan Warna (24)</div>
+              <div class="brush-slider-wrap" title="Geser untuk memperbesar/memperkecil kuas">
+                <span class="bs-dot bs-dot-min" aria-hidden="true"></span>
+                <input type="range" id="brushSizeSlider" class="brush-slider" min="10" max="72" value="38" step="1" aria-label="Ukuran kuas">
+                <span class="bs-dot bs-dot-max" aria-hidden="true"></span>
+                <span class="bs-preview" id="brushPreview" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="palette-grid-wrap" id="paletteGrid"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL SELESAI -->
+  <div id="finishModal" class="modal-overlay" style="display:none;" onclick="if(event.target===this) tutupModal()">
+    <div class="modal-card">
+      <div class="modal-stars">⭐⭐⭐</div>
+      <h2>Hebat Sekali!</h2>
+      <p id="finishText">Kamu sudah selesai mewarnai dengan sangat bagus dan penuh warna!</p>
+      <div class="modal-btns">
+        <button class="btn-modal-green" onclick="unduhGambarPNG()">💾 Unduh PNG</button>
+        <button class="btn-modal-blue" onclick="tutupModal(); kembaliKeLevel();">🎨 Gambar Lain</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./templates.js?v=11"></script>
+  <script src="./app.js?v=11"></script>
+</body>
+</html>

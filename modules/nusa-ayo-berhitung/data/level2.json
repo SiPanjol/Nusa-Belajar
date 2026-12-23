@@ -1,0 +1,212 @@
+[
+  {
+    "id": "L2_01",
+    "tipe": "hitung",
+    "jumlah": 11,
+    "ikon": "🎈",
+    "nama": "balon",
+    "tanya": "Hitung balon dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 11,
+    "opsi": [
+      14,
+      11,
+      12
+    ]
+  },
+  {
+    "id": "L2_02",
+    "tipe": "hitung",
+    "jumlah": 12,
+    "ikon": "⭐",
+    "nama": "bintang",
+    "tanya": "Hitung bintang dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 12,
+    "opsi": [
+      10,
+      15,
+      12
+    ]
+  },
+  {
+    "id": "L2_03",
+    "tipe": "hitung",
+    "jumlah": 13,
+    "ikon": "🐟",
+    "nama": "ikan",
+    "tanya": "Hitung ikan dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 13,
+    "opsi": [
+      13,
+      10,
+      16
+    ]
+  },
+  {
+    "id": "L2_04",
+    "tipe": "hitung",
+    "jumlah": 14,
+    "ikon": "🦋",
+    "nama": "kupu-kupu",
+    "tanya": "Hitung kupu-kupu dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 14,
+    "opsi": [
+      15,
+      17,
+      14
+    ]
+  },
+  {
+    "id": "L2_05",
+    "tipe": "hitung",
+    "jumlah": 15,
+    "ikon": "🚗",
+    "nama": "mobil",
+    "tanya": "Hitung mobil dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 15,
+    "opsi": [
+      16,
+      17,
+      15
+    ]
+  },
+  {
+    "id": "L2_06",
+    "tipe": "hitung",
+    "jumlah": 16,
+    "ikon": "🍪",
+    "nama": "kue",
+    "tanya": "Hitung kue dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 16,
+    "opsi": [
+      16,
+      18,
+      13
+    ]
+  },
+  {
+    "id": "L2_07",
+    "tipe": "hitung",
+    "jumlah": 17,
+    "ikon": "🌼",
+    "nama": "bunga",
+    "tanya": "Hitung bunga dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 17,
+    "opsi": [
+      17,
+      18,
+      15
+    ]
+  },
+  {
+    "id": "L2_08",
+    "tipe": "hitung",
+    "jumlah": 18,
+    "ikon": "🐢",
+    "nama": "kura-kura",
+    "tanya": "Hitung kura-kura dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 18,
+    "opsi": [
+      18,
+      19,
+      15
+    ]
+  },
+  {
+    "id": "L2_09",
+    "tipe": "hitung",
+    "jumlah": 19,
+    "ikon": "🍉",
+    "nama": "semangka",
+    "tanya": "Hitung semangka dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 19,
+    "opsi": [
+      20,
+      19,
+      17
+    ]
+  },
+  {
+    "id": "L2_10",
+    "tipe": "hitung",
+    "jumlah": 20,
+    "ikon": "🍇",
+    "nama": "anggur",
+    "tanya": "Hitung anggur dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 20,
+    "opsi": [
+      19,
+      20,
+      17
+    ]
+  },
+  {
+    "id": "L2_11",
+    "tipe": "hitung",
+    "jumlah": 12,
+    "ikon": "🐝",
+    "nama": "lebah",
+    "tanya": "Hitung lebah dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 12,
+    "opsi": [
+      10,
+      12,
+      11
+    ]
+  },
+  {
+    "id": "L2_12",
+    "tipe": "hitung",
+    "jumlah": 14,
+    "ikon": "🍒",
+    "nama": "ceri",
+    "tanya": "Hitung ceri dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 14,
+    "opsi": [
+      13,
+      14,
+      17
+    ]
+  },
+  {
+    "id": "L2_13",
+    "tipe": "hitung",
+    "jumlah": 16,
+    "ikon": "🚀",
+    "nama": "roket",
+    "tanya": "Hitung roket dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 16,
+    "opsi": [
+      19,
+      16,
+      14
+    ]
+  },
+  {
+    "id": "L2_14",
+    "tipe": "hitung",
+    "jumlah": 18,
+    "ikon": "🎁",
+    "nama": "kado",
+    "tanya": "Hitung kado dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 18,
+    "opsi": [
+      18,
+      19,
+      17
+    ]
+  },
+  {
+    "id": "L2_15",
+    "tipe": "hitung",
+    "jumlah": 19,
+    "ikon": "🪁",
+    "nama": "layang-layang",
+    "tanya": "Hitung layang-layang dengan teliti! Ingat kelompok 10 lalu sisanya.",
+    "jawaban": 19,
+    "opsi": [
+      17,
+      19,
+      16
+    ]
+  }
+]

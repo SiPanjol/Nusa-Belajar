@@ -1,0 +1,302 @@
+[
+  {
+    "id": "L7_01",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 1,
+    "ikon": "🍌",
+    "nama": "pisang",
+    "tanya": "Hitung 10 ditambah 1. Kamu bisa mulai dari 10 lalu maju 1 langkah!",
+    "jawaban": 11,
+    "opsi": [
+      11,
+      10,
+      13
+    ]
+  },
+  {
+    "id": "L7_02",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 2,
+    "ikon": "🍊",
+    "nama": "jeruk",
+    "tanya": "Hitung 10 ditambah 2. Kamu bisa mulai dari 10 lalu maju 2 langkah!",
+    "jawaban": 12,
+    "opsi": [
+      14,
+      15,
+      12
+    ]
+  },
+  {
+    "id": "L7_03",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 3,
+    "ikon": "🍓",
+    "nama": "stroberi",
+    "tanya": "Hitung 10 ditambah 3. Kamu bisa mulai dari 10 lalu maju 3 langkah!",
+    "jawaban": 13,
+    "opsi": [
+      13,
+      12,
+      15
+    ]
+  },
+  {
+    "id": "L7_04",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 4,
+    "ikon": "🎈",
+    "nama": "balon",
+    "tanya": "Hitung 10 ditambah 4. Kamu bisa mulai dari 10 lalu maju 4 langkah!",
+    "jawaban": 14,
+    "opsi": [
+      11,
+      14,
+      16
+    ]
+  },
+  {
+    "id": "L7_05",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 5,
+    "ikon": "⭐",
+    "nama": "bintang",
+    "tanya": "Hitung 10 ditambah 5. Kamu bisa mulai dari 10 lalu maju 5 langkah!",
+    "jawaban": 15,
+    "opsi": [
+      18,
+      13,
+      15
+    ]
+  },
+  {
+    "id": "L7_06",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 6,
+    "ikon": "🐟",
+    "nama": "ikan",
+    "tanya": "Hitung 10 ditambah 6. Kamu bisa mulai dari 10 lalu maju 6 langkah!",
+    "jawaban": 16,
+    "opsi": [
+      16,
+      13,
+      14
+    ]
+  },
+  {
+    "id": "L7_07",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 7,
+    "ikon": "🦋",
+    "nama": "kupu-kupu",
+    "tanya": "Hitung 10 ditambah 7. Kamu bisa mulai dari 10 lalu maju 7 langkah!",
+    "jawaban": 17,
+    "opsi": [
+      14,
+      17,
+      18
+    ]
+  },
+  {
+    "id": "L7_08",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 8,
+    "ikon": "🚗",
+    "nama": "mobil",
+    "tanya": "Hitung 10 ditambah 8. Kamu bisa mulai dari 10 lalu maju 8 langkah!",
+    "jawaban": 18,
+    "opsi": [
+      18,
+      16,
+      15
+    ]
+  },
+  {
+    "id": "L7_09",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 9,
+    "ikon": "🍪",
+    "nama": "kue",
+    "tanya": "Hitung 10 ditambah 9. Kamu bisa mulai dari 10 lalu maju 9 langkah!",
+    "jawaban": 19,
+    "opsi": [
+      16,
+      18,
+      19
+    ]
+  },
+  {
+    "id": "L7_10",
+    "tipe": "tambah_garis",
+    "a": 10,
+    "b": 10,
+    "ikon": "🌼",
+    "nama": "bunga",
+    "tanya": "Hitung 10 ditambah 10. Kamu bisa mulai dari 10 lalu maju 10 langkah!",
+    "jawaban": 20,
+    "opsi": [
+      19,
+      20,
+      18
+    ]
+  },
+  {
+    "id": "L7_11",
+    "tipe": "tambah_garis",
+    "a": 8,
+    "b": 3,
+    "ikon": "🐢",
+    "nama": "kura-kura",
+    "tanya": "Hitung 8 ditambah 3. Kamu bisa mulai dari 8 lalu maju 3 langkah!",
+    "jawaban": 11,
+    "opsi": [
+      11,
+      10,
+      14
+    ]
+  },
+  {
+    "id": "L7_12",
+    "tipe": "tambah_garis",
+    "a": 7,
+    "b": 5,
+    "ikon": "🍉",
+    "nama": "semangka",
+    "tanya": "Hitung 7 ditambah 5. Kamu bisa mulai dari 7 lalu maju 5 langkah!",
+    "jawaban": 12,
+    "opsi": [
+      13,
+      12,
+      15
+    ]
+  },
+  {
+    "id": "L7_13",
+    "tipe": "tambah_garis",
+    "a": 9,
+    "b": 4,
+    "ikon": "🍇",
+    "nama": "anggur",
+    "tanya": "Hitung 9 ditambah 4. Kamu bisa mulai dari 9 lalu maju 4 langkah!",
+    "jawaban": 13,
+    "opsi": [
+      13,
+      11,
+      16
+    ]
+  },
+  {
+    "id": "L7_14",
+    "tipe": "tambah_garis",
+    "a": 8,
+    "b": 6,
+    "ikon": "🐝",
+    "nama": "lebah",
+    "tanya": "Hitung 8 ditambah 6. Kamu bisa mulai dari 8 lalu maju 6 langkah!",
+    "jawaban": 14,
+    "opsi": [
+      11,
+      17,
+      14
+    ]
+  },
+  {
+    "id": "L7_15",
+    "tipe": "tambah_garis",
+    "a": 9,
+    "b": 6,
+    "ikon": "🍒",
+    "nama": "ceri",
+    "tanya": "Hitung 9 ditambah 6. Kamu bisa mulai dari 9 lalu maju 6 langkah!",
+    "jawaban": 15,
+    "opsi": [
+      17,
+      15,
+      18
+    ]
+  },
+  {
+    "id": "L7_16",
+    "tipe": "tambah_garis",
+    "a": 8,
+    "b": 7,
+    "ikon": "🚀",
+    "nama": "roket",
+    "tanya": "Hitung 8 ditambah 7. Kamu bisa mulai dari 8 lalu maju 7 langkah!",
+    "jawaban": 15,
+    "opsi": [
+      15,
+      13,
+      12
+    ]
+  },
+  {
+    "id": "L7_17",
+    "tipe": "tambah_garis",
+    "a": 9,
+    "b": 7,
+    "ikon": "🎁",
+    "nama": "kado",
+    "tanya": "Hitung 9 ditambah 7. Kamu bisa mulai dari 9 lalu maju 7 langkah!",
+    "jawaban": 16,
+    "opsi": [
+      16,
+      13,
+      17
+    ]
+  },
+  {
+    "id": "L7_18",
+    "tipe": "tambah_garis",
+    "a": 9,
+    "b": 8,
+    "ikon": "🪁",
+    "nama": "layang-layang",
+    "tanya": "Hitung 9 ditambah 8. Kamu bisa mulai dari 9 lalu maju 8 langkah!",
+    "jawaban": 17,
+    "opsi": [
+      17,
+      16,
+      19
+    ]
+  },
+  {
+    "id": "L7_19",
+    "tipe": "tambah_garis",
+    "a": 12,
+    "b": 5,
+    "ikon": "🧁",
+    "nama": "muffin",
+    "tanya": "Hitung 12 ditambah 5. Kamu bisa mulai dari 12 lalu maju 5 langkah!",
+    "jawaban": 17,
+    "opsi": [
+      18,
+      17,
+      15
+    ]
+  },
+  {
+    "id": "L7_20",
+    "tipe": "tambah_garis",
+    "a": 14,
+    "b": 4,
+    "ikon": "🍎",
+    "nama": "apel",
+    "tanya": "Hitung 14 ditambah 4. Kamu bisa mulai dari 14 lalu maju 4 langkah!",
+    "jawaban": 18,
+    "opsi": [
+      17,
+      18,
+      19
+    ]
+  }
+]

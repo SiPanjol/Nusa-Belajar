@@ -1,0 +1,262 @@
+[
+  {
+    "id": "L10_01",
+    "tipe": "cerita",
+    "ikon": "🍎",
+    "ekspresi": "3 + 2",
+    "tanya": "Budi punya 3 apel. Ibu memberi 2 apel lagi. Berapa apel Budi sekarang?",
+    "jawaban": 5,
+    "opsi": [
+      5,
+      8,
+      3
+    ]
+  },
+  {
+    "id": "L10_02",
+    "tipe": "cerita",
+    "ikon": "🎈",
+    "ekspresi": "6 - 2",
+    "tanya": "Siti membawa 6 balon. Ada 2 balon yang terbang. Berapa sisa balon Siti?",
+    "jawaban": 4,
+    "opsi": [
+      4,
+      3,
+      6
+    ]
+  },
+  {
+    "id": "L10_03",
+    "tipe": "cepat",
+    "ikon": "⭐",
+    "ekspresi": "5 + 4",
+    "tanya": "Lima ditambah empat sama dengan berapa?",
+    "jawaban": 9,
+    "opsi": [
+      12,
+      9,
+      6
+    ]
+  },
+  {
+    "id": "L10_04",
+    "tipe": "cepat",
+    "ikon": "🍪",
+    "ekspresi": "9 - 3",
+    "tanya": "Sembilan dikurangi tiga sama dengan berapa?",
+    "jawaban": 6,
+    "opsi": [
+      9,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "L10_05",
+    "tipe": "cerita",
+    "ikon": "🐟",
+    "ekspresi": "4 + 5",
+    "tanya": "Di kolam ada 4 ikan. Datang lagi 5 ikan. Jadi berapa semua ikan di kolam?",
+    "jawaban": 9,
+    "opsi": [
+      9,
+      7,
+      8
+    ]
+  },
+  {
+    "id": "L10_06",
+    "tipe": "cerita",
+    "ikon": "🍌",
+    "ekspresi": "8 - 3",
+    "tanya": "Di meja ada 8 pisang. Adik makan 3 pisang. Tinggal berapa pisang di meja?",
+    "jawaban": 5,
+    "opsi": [
+      7,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "L10_07",
+    "tipe": "cepat",
+    "ikon": "🚗",
+    "ekspresi": "7 + 5",
+    "tanya": "Tujuh ditambah lima sama dengan berapa?",
+    "jawaban": 12,
+    "opsi": [
+      13,
+      12,
+      10
+    ]
+  },
+  {
+    "id": "L10_08",
+    "tipe": "cepat",
+    "ikon": "🌼",
+    "ekspresi": "14 - 4",
+    "tanya": "Empat belas dikurangi empat sama dengan berapa?",
+    "jawaban": 10,
+    "opsi": [
+      11,
+      10,
+      8
+    ]
+  },
+  {
+    "id": "L10_09",
+    "tipe": "cerita",
+    "ikon": "🍓",
+    "ekspresi": "6 + 6",
+    "tanya": "Rani memetik 6 stroberi pagi hari dan 6 stroberi sore hari. Berapa semuanya?",
+    "jawaban": 12,
+    "opsi": [
+      13,
+      15,
+      12
+    ]
+  },
+  {
+    "id": "L10_10",
+    "tipe": "cerita",
+    "ikon": "🧁",
+    "ekspresi": "10 - 4",
+    "tanya": "Ayah membeli 10 kue muffin. Diberikan ke nenek 4 kue. Berapa sisa kue?",
+    "jawaban": 6,
+    "opsi": [
+      6,
+      8,
+      5
+    ]
+  },
+  {
+    "id": "L10_11",
+    "tipe": "cepat",
+    "ikon": "🎁",
+    "ekspresi": "10 + 5",
+    "tanya": "Sepuluh ditambah lima sama dengan berapa?",
+    "jawaban": 15,
+    "opsi": [
+      14,
+      18,
+      15
+    ]
+  },
+  {
+    "id": "L10_12",
+    "tipe": "cepat",
+    "ikon": "🪁",
+    "ekspresi": "15 - 3",
+    "tanya": "Lima belas dikurangi tiga sama dengan berapa?",
+    "jawaban": 12,
+    "opsi": [
+      11,
+      13,
+      12
+    ]
+  },
+  {
+    "id": "L10_13",
+    "tipe": "cerita",
+    "ikon": "🍊",
+    "ekspresi": "8 + 6",
+    "tanya": "Kakak punya 8 jeruk. Diberi teman 6 jeruk lagi. Berapa jeruk kakak sekarang?",
+    "jawaban": 14,
+    "opsi": [
+      17,
+      11,
+      14
+    ]
+  },
+  {
+    "id": "L10_14",
+    "tipe": "cerita",
+    "ikon": "🦋",
+    "ekspresi": "12 - 5",
+    "tanya": "Ada 12 kupu-kupu di taman. 5 kupu-kupu terbang pergi. Berapa yang masih di taman?",
+    "jawaban": 7,
+    "opsi": [
+      7,
+      10,
+      5
+    ]
+  },
+  {
+    "id": "L10_15",
+    "tipe": "cepat",
+    "ikon": "🚀",
+    "ekspresi": "9 + 8",
+    "tanya": "Sembilan ditambah delapan sama dengan berapa?",
+    "jawaban": 17,
+    "opsi": [
+      16,
+      17,
+      18
+    ]
+  },
+  {
+    "id": "L10_16",
+    "tipe": "cepat",
+    "ikon": "💎",
+    "ekspresi": "18 - 6",
+    "tanya": "Delapan belas dikurangi enam sama dengan berapa?",
+    "jawaban": 12,
+    "opsi": [
+      12,
+      13,
+      10
+    ]
+  },
+  {
+    "id": "L10_17",
+    "tipe": "cerita",
+    "ikon": "🍉",
+    "ekspresi": "11 + 4",
+    "tanya": "Paman punya 11 potong semangka. Dipotong lagi 4 potong. Berapa semuanya?",
+    "jawaban": 15,
+    "opsi": [
+      12,
+      13,
+      15
+    ]
+  },
+  {
+    "id": "L10_18",
+    "tipe": "cerita",
+    "ikon": "🍇",
+    "ekspresi": "16 - 6",
+    "tanya": "Ada 16 butir anggur di piring. Dimakan adik 6 butir. Berapa sisanya?",
+    "jawaban": 10,
+    "opsi": [
+      8,
+      10,
+      13
+    ]
+  },
+  {
+    "id": "L10_19",
+    "tipe": "cepat",
+    "ikon": "🐝",
+    "ekspresi": "13 + 6",
+    "tanya": "Tiga belas ditambah enam sama dengan berapa?",
+    "jawaban": 19,
+    "opsi": [
+      17,
+      19,
+      16
+    ]
+  },
+  {
+    "id": "L10_20",
+    "tipe": "cerita",
+    "ikon": "🏆",
+    "ekspresi": "20 - 5",
+    "tanya": "Kamu mengumpulkan 20 stiker lalu menempel 5 di buku. Berapa stiker yang belum ditempel?",
+    "jawaban": 15,
+    "opsi": [
+      12,
+      15,
+      13
+    ]
+  }
+]

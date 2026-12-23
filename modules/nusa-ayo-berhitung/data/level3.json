@@ -1,0 +1,272 @@
+[
+  {
+    "id": "L3_01",
+    "tipe": "urutan",
+    "deret": [
+      1,
+      null,
+      3,
+      4
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 2,
+    "opsi": [
+      0,
+      4,
+      2
+    ]
+  },
+  {
+    "id": "L3_02",
+    "tipe": "urutan",
+    "deret": [
+      3,
+      4,
+      null,
+      6
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 5,
+    "opsi": [
+      6,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "L3_03",
+    "tipe": "urutan",
+    "deret": [
+      5,
+      6,
+      7,
+      null
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 8,
+    "opsi": [
+      8,
+      6,
+      10
+    ]
+  },
+  {
+    "id": "L3_04",
+    "tipe": "urutan",
+    "deret": [
+      null,
+      2,
+      3,
+      4
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 1,
+    "opsi": [
+      4,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "L3_05",
+    "tipe": "urutan",
+    "deret": [
+      7,
+      null,
+      9,
+      10
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 8,
+    "opsi": [
+      10,
+      7,
+      8
+    ]
+  },
+  {
+    "id": "L3_06",
+    "tipe": "urutan",
+    "deret": [
+      10,
+      11,
+      null,
+      13
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 12,
+    "opsi": [
+      15,
+      12,
+      9
+    ]
+  },
+  {
+    "id": "L3_07",
+    "tipe": "urutan",
+    "deret": [
+      12,
+      null,
+      14,
+      15
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 13,
+    "opsi": [
+      13,
+      10,
+      15
+    ]
+  },
+  {
+    "id": "L3_08",
+    "tipe": "urutan",
+    "deret": [
+      14,
+      15,
+      16,
+      null
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 17,
+    "opsi": [
+      15,
+      17,
+      16
+    ]
+  },
+  {
+    "id": "L3_09",
+    "tipe": "urutan",
+    "deret": [
+      16,
+      null,
+      18,
+      19
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 17,
+    "opsi": [
+      14,
+      17,
+      18
+    ]
+  },
+  {
+    "id": "L3_10",
+    "tipe": "urutan",
+    "deret": [
+      17,
+      18,
+      null,
+      20
+    ],
+    "arah": "naik",
+    "tanya": "Angka berapa yang hilang pada urutan naik ini?",
+    "jawaban": 19,
+    "opsi": [
+      16,
+      19,
+      18
+    ]
+  },
+  {
+    "id": "L3_11",
+    "tipe": "urutan",
+    "deret": [
+      5,
+      4,
+      null,
+      2
+    ],
+    "arah": "turun",
+    "tanya": "Angka berapa yang hilang pada urutan mundur ini?",
+    "jawaban": 3,
+    "opsi": [
+      3,
+      6,
+      5
+    ]
+  },
+  {
+    "id": "L3_12",
+    "tipe": "urutan",
+    "deret": [
+      10,
+      null,
+      8,
+      7
+    ],
+    "arah": "turun",
+    "tanya": "Angka berapa yang hilang pada urutan mundur ini?",
+    "jawaban": 9,
+    "opsi": [
+      10,
+      9,
+      8
+    ]
+  },
+  {
+    "id": "L3_13",
+    "tipe": "urutan",
+    "deret": [
+      8,
+      7,
+      6,
+      null
+    ],
+    "arah": "turun",
+    "tanya": "Angka berapa yang hilang pada urutan mundur ini?",
+    "jawaban": 5,
+    "opsi": [
+      5,
+      2,
+      7
+    ]
+  },
+  {
+    "id": "L3_14",
+    "tipe": "urutan",
+    "deret": [
+      15,
+      null,
+      13,
+      12
+    ],
+    "arah": "turun",
+    "tanya": "Angka berapa yang hilang pada urutan mundur ini?",
+    "jawaban": 14,
+    "opsi": [
+      14,
+      17,
+      12
+    ]
+  },
+  {
+    "id": "L3_15",
+    "tipe": "urutan",
+    "deret": [
+      20,
+      19,
+      null,
+      17
+    ],
+    "arah": "turun",
+    "tanya": "Angka berapa yang hilang pada urutan mundur ini?",
+    "jawaban": 18,
+    "opsi": [
+      20,
+      16,
+      18
+    ]
+  }
+]

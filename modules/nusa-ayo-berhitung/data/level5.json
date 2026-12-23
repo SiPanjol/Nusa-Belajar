@@ -1,0 +1,302 @@
+[
+  {
+    "id": "L5_01",
+    "tipe": "tambah",
+    "a": 1,
+    "b": 1,
+    "ikon": "🍎",
+    "nama": "apel",
+    "tanya": "Ada 1 apel ditambah 1 apel. Jadi berapa semuanya?",
+    "jawaban": 2,
+    "opsi": [
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "L5_02",
+    "tipe": "tambah",
+    "a": 1,
+    "b": 2,
+    "ikon": "🍌",
+    "nama": "pisang",
+    "tanya": "Ada 1 pisang ditambah 2 pisang. Jadi berapa semuanya?",
+    "jawaban": 3,
+    "opsi": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "L5_03",
+    "tipe": "tambah",
+    "a": 2,
+    "b": 1,
+    "ikon": "🍊",
+    "nama": "jeruk",
+    "tanya": "Ada 2 jeruk ditambah 1 jeruk. Jadi berapa semuanya?",
+    "jawaban": 3,
+    "opsi": [
+      5,
+      6,
+      3
+    ]
+  },
+  {
+    "id": "L5_04",
+    "tipe": "tambah",
+    "a": 2,
+    "b": 2,
+    "ikon": "🍓",
+    "nama": "stroberi",
+    "tanya": "Ada 2 stroberi ditambah 2 stroberi. Jadi berapa semuanya?",
+    "jawaban": 4,
+    "opsi": [
+      1,
+      4,
+      6
+    ]
+  },
+  {
+    "id": "L5_05",
+    "tipe": "tambah",
+    "a": 2,
+    "b": 3,
+    "ikon": "🎈",
+    "nama": "balon",
+    "tanya": "Ada 2 balon ditambah 3 balon. Jadi berapa semuanya?",
+    "jawaban": 5,
+    "opsi": [
+      8,
+      6,
+      5
+    ]
+  },
+  {
+    "id": "L5_06",
+    "tipe": "tambah",
+    "a": 3,
+    "b": 2,
+    "ikon": "⭐",
+    "nama": "bintang",
+    "tanya": "Ada 3 bintang ditambah 2 bintang. Jadi berapa semuanya?",
+    "jawaban": 5,
+    "opsi": [
+      5,
+      2,
+      6
+    ]
+  },
+  {
+    "id": "L5_07",
+    "tipe": "tambah",
+    "a": 3,
+    "b": 3,
+    "ikon": "🐟",
+    "nama": "ikan",
+    "tanya": "Ada 3 ikan ditambah 3 ikan. Jadi berapa semuanya?",
+    "jawaban": 6,
+    "opsi": [
+      6,
+      7,
+      4
+    ]
+  },
+  {
+    "id": "L5_08",
+    "tipe": "tambah",
+    "a": 4,
+    "b": 1,
+    "ikon": "🦋",
+    "nama": "kupu-kupu",
+    "tanya": "Ada 4 kupu-kupu ditambah 1 kupu-kupu. Jadi berapa semuanya?",
+    "jawaban": 5,
+    "opsi": [
+      5,
+      8,
+      2
+    ]
+  },
+  {
+    "id": "L5_09",
+    "tipe": "tambah",
+    "a": 1,
+    "b": 4,
+    "ikon": "🚗",
+    "nama": "mobil",
+    "tanya": "Ada 1 mobil ditambah 4 mobil. Jadi berapa semuanya?",
+    "jawaban": 5,
+    "opsi": [
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "L5_10",
+    "tipe": "tambah",
+    "a": 4,
+    "b": 2,
+    "ikon": "🍪",
+    "nama": "kue",
+    "tanya": "Ada 4 kue ditambah 2 kue. Jadi berapa semuanya?",
+    "jawaban": 6,
+    "opsi": [
+      5,
+      8,
+      6
+    ]
+  },
+  {
+    "id": "L5_11",
+    "tipe": "tambah",
+    "a": 3,
+    "b": 4,
+    "ikon": "🌼",
+    "nama": "bunga",
+    "tanya": "Ada 3 bunga ditambah 4 bunga. Jadi berapa semuanya?",
+    "jawaban": 7,
+    "opsi": [
+      10,
+      4,
+      7
+    ]
+  },
+  {
+    "id": "L5_12",
+    "tipe": "tambah",
+    "a": 5,
+    "b": 2,
+    "ikon": "🐢",
+    "nama": "kura-kura",
+    "tanya": "Ada 5 kura-kura ditambah 2 kura-kura. Jadi berapa semuanya?",
+    "jawaban": 7,
+    "opsi": [
+      7,
+      9,
+      5
+    ]
+  },
+  {
+    "id": "L5_13",
+    "tipe": "tambah",
+    "a": 4,
+    "b": 3,
+    "ikon": "🍉",
+    "nama": "semangka",
+    "tanya": "Ada 4 semangka ditambah 3 semangka. Jadi berapa semuanya?",
+    "jawaban": 7,
+    "opsi": [
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "L5_14",
+    "tipe": "tambah",
+    "a": 5,
+    "b": 3,
+    "ikon": "🍇",
+    "nama": "anggur",
+    "tanya": "Ada 5 anggur ditambah 3 anggur. Jadi berapa semuanya?",
+    "jawaban": 8,
+    "opsi": [
+      8,
+      10,
+      7
+    ]
+  },
+  {
+    "id": "L5_15",
+    "tipe": "tambah",
+    "a": 6,
+    "b": 2,
+    "ikon": "🐝",
+    "nama": "lebah",
+    "tanya": "Ada 6 lebah ditambah 2 lebah. Jadi berapa semuanya?",
+    "jawaban": 8,
+    "opsi": [
+      9,
+      5,
+      8
+    ]
+  },
+  {
+    "id": "L5_16",
+    "tipe": "tambah",
+    "a": 5,
+    "b": 4,
+    "ikon": "🍒",
+    "nama": "ceri",
+    "tanya": "Ada 5 ceri ditambah 4 ceri. Jadi berapa semuanya?",
+    "jawaban": 9,
+    "opsi": [
+      9,
+      12,
+      8
+    ]
+  },
+  {
+    "id": "L5_17",
+    "tipe": "tambah",
+    "a": 6,
+    "b": 3,
+    "ikon": "🚀",
+    "nama": "roket",
+    "tanya": "Ada 6 roket ditambah 3 roket. Jadi berapa semuanya?",
+    "jawaban": 9,
+    "opsi": [
+      11,
+      9,
+      12
+    ]
+  },
+  {
+    "id": "L5_18",
+    "tipe": "tambah",
+    "a": 7,
+    "b": 2,
+    "ikon": "🎁",
+    "nama": "kado",
+    "tanya": "Ada 7 kado ditambah 2 kado. Jadi berapa semuanya?",
+    "jawaban": 9,
+    "opsi": [
+      6,
+      7,
+      9
+    ]
+  },
+  {
+    "id": "L5_19",
+    "tipe": "tambah",
+    "a": 5,
+    "b": 5,
+    "ikon": "🪁",
+    "nama": "layang-layang",
+    "tanya": "Ada 5 layang-layang ditambah 5 layang-layang. Jadi berapa semuanya?",
+    "jawaban": 10,
+    "opsi": [
+      10,
+      8,
+      9
+    ]
+  },
+  {
+    "id": "L5_20",
+    "tipe": "tambah",
+    "a": 8,
+    "b": 2,
+    "ikon": "🧁",
+    "nama": "muffin",
+    "tanya": "Ada 8 muffin ditambah 2 muffin. Jadi berapa semuanya?",
+    "jawaban": 10,
+    "opsi": [
+      10,
+      12,
+      11
+    ]
+  }
+]

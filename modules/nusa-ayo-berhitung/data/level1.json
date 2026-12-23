@@ -1,0 +1,212 @@
+[
+  {
+    "id": "L1_01",
+    "tipe": "hitung",
+    "jumlah": 1,
+    "ikon": "🍎",
+    "nama": "apel",
+    "tanya": "Ketuk dan hitung semua apel. Ada berapa apel?",
+    "jawaban": 1,
+    "opsi": [
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "L1_02",
+    "tipe": "hitung",
+    "jumlah": 2,
+    "ikon": "🍌",
+    "nama": "pisang",
+    "tanya": "Ketuk dan hitung semua pisang. Ada berapa pisang?",
+    "jawaban": 2,
+    "opsi": [
+      5,
+      3,
+      2
+    ]
+  },
+  {
+    "id": "L1_03",
+    "tipe": "hitung",
+    "jumlah": 3,
+    "ikon": "🍊",
+    "nama": "jeruk",
+    "tanya": "Ketuk dan hitung semua jeruk. Ada berapa jeruk?",
+    "jawaban": 3,
+    "opsi": [
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "L1_04",
+    "tipe": "hitung",
+    "jumlah": 4,
+    "ikon": "🍓",
+    "nama": "stroberi",
+    "tanya": "Ketuk dan hitung semua stroberi. Ada berapa stroberi?",
+    "jawaban": 4,
+    "opsi": [
+      4,
+      1,
+      2
+    ]
+  },
+  {
+    "id": "L1_05",
+    "tipe": "hitung",
+    "jumlah": 5,
+    "ikon": "🎈",
+    "nama": "balon",
+    "tanya": "Ketuk dan hitung semua balon. Ada berapa balon?",
+    "jawaban": 5,
+    "opsi": [
+      4,
+      7,
+      5
+    ]
+  },
+  {
+    "id": "L1_06",
+    "tipe": "hitung",
+    "jumlah": 6,
+    "ikon": "⭐",
+    "nama": "bintang",
+    "tanya": "Ketuk dan hitung semua bintang. Ada berapa bintang?",
+    "jawaban": 6,
+    "opsi": [
+      8,
+      6,
+      9
+    ]
+  },
+  {
+    "id": "L1_07",
+    "tipe": "hitung",
+    "jumlah": 7,
+    "ikon": "🐟",
+    "nama": "ikan",
+    "tanya": "Ketuk dan hitung semua ikan. Ada berapa ikan?",
+    "jawaban": 7,
+    "opsi": [
+      7,
+      6,
+      4
+    ]
+  },
+  {
+    "id": "L1_08",
+    "tipe": "hitung",
+    "jumlah": 8,
+    "ikon": "🦋",
+    "nama": "kupu-kupu",
+    "tanya": "Ketuk dan hitung semua kupu-kupu. Ada berapa kupu-kupu?",
+    "jawaban": 8,
+    "opsi": [
+      8,
+      6,
+      9
+    ]
+  },
+  {
+    "id": "L1_09",
+    "tipe": "hitung",
+    "jumlah": 9,
+    "ikon": "🚗",
+    "nama": "mobil",
+    "tanya": "Ketuk dan hitung semua mobil. Ada berapa mobil?",
+    "jawaban": 9,
+    "opsi": [
+      9,
+      10,
+      8
+    ]
+  },
+  {
+    "id": "L1_10",
+    "tipe": "hitung",
+    "jumlah": 10,
+    "ikon": "🍪",
+    "nama": "kue",
+    "tanya": "Ketuk dan hitung semua kue. Ada berapa kue?",
+    "jawaban": 10,
+    "opsi": [
+      10,
+      8,
+      9
+    ]
+  },
+  {
+    "id": "L1_11",
+    "tipe": "hitung",
+    "jumlah": 3,
+    "ikon": "🌼",
+    "nama": "bunga",
+    "tanya": "Ketuk dan hitung semua bunga. Ada berapa bunga?",
+    "jawaban": 3,
+    "opsi": [
+      3,
+      4,
+      6
+    ]
+  },
+  {
+    "id": "L1_12",
+    "tipe": "hitung",
+    "jumlah": 5,
+    "ikon": "🐢",
+    "nama": "kura-kura",
+    "tanya": "Ketuk dan hitung semua kura-kura. Ada berapa kura-kura?",
+    "jawaban": 5,
+    "opsi": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "L1_13",
+    "tipe": "hitung",
+    "jumlah": 7,
+    "ikon": "🍉",
+    "nama": "semangka",
+    "tanya": "Ketuk dan hitung semua semangka. Ada berapa semangka?",
+    "jawaban": 7,
+    "opsi": [
+      7,
+      5,
+      8
+    ]
+  },
+  {
+    "id": "L1_14",
+    "tipe": "hitung",
+    "jumlah": 8,
+    "ikon": "🍇",
+    "nama": "anggur",
+    "tanya": "Ketuk dan hitung semua anggur. Ada berapa anggur?",
+    "jawaban": 8,
+    "opsi": [
+      8,
+      10,
+      7
+    ]
+  },
+  {
+    "id": "L1_15",
+    "tipe": "hitung",
+    "jumlah": 9,
+    "ikon": "🐝",
+    "nama": "lebah",
+    "tanya": "Ketuk dan hitung semua lebah. Ada berapa lebah?",
+    "jawaban": 9,
+    "opsi": [
+      9,
+      7,
+      6
+    ]
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "angka": 0,
+    "ejaan": "nol",
+    "ikon": "⭕",
+    "warna": "#94a3b8",
+    "puluhan": 0,
+    "satuan": 0,
+    "suara": "Angka nol, kosong tidak ada benda."
+  },
+  {
+    "angka": 1,
+    "ejaan": "satu",
+    "ikon": "⭐",
+    "warna": "#f59e0b",
+    "puluhan": 0,
+    "satuan": 1,
+    "suara": "Angka satu"
+  },
+  {
+    "angka": 2,
+    "ejaan": "dua",
+    "ikon": "🍎",
+    "warna": "#ef4444",
+    "puluhan": 0,
+    "satuan": 2,
+    "suara": "Angka dua"
+  },
+  {
+    "angka": 3,
+    "ejaan": "tiga",
+    "ikon": "🎈",
+    "warna": "#ec4899",
+    "puluhan": 0,
+    "satuan": 3,
+    "suara": "Angka tiga"
+  },
+  {
+    "angka": 4,
+    "ejaan": "empat",
+    "ikon": "🐟",
+    "warna": "#3b82f6",
+    "puluhan": 0,
+    "satuan": 4,
+    "suara": "Angka empat"
+  },
+  {
+    "angka": 5,
+    "ejaan": "lima",
+    "ikon": "🌼",
+    "warna": "#eab308",
+    "puluhan": 0,
+    "satuan": 5,
+    "suara": "Angka lima"
+  },
+  {
+    "angka": 6,
+    "ejaan": "enam",
+    "ikon": "🍓",
+    "warna": "#f43f5e",
+    "puluhan": 0,
+    "satuan": 6,
+    "suara": "Angka enam"
+  },
+  {
+    "angka": 7,
+    "ejaan": "tujuh",
+    "ikon": "🚗",
+    "warna": "#06b6d4",
+    "puluhan": 0,
+    "satuan": 7,
+    "suara": "Angka tujuh"
+  },
+  {
+    "angka": 8,
+    "ejaan": "delapan",
+    "ikon": "🦋",
+    "warna": "#8b5cf6",
+    "puluhan": 0,
+    "satuan": 8,
+    "suara": "Angka delapan"
+  },
+  {
+    "angka": 9,
+    "ejaan": "sembilan",
+    "ikon": "🍪",
+    "warna": "#d97706",
+    "puluhan": 0,
+    "satuan": 9,
+    "suara": "Angka sembilan"
+  },
+  {
+    "angka": 10,
+    "ejaan": "sepuluh",
+    "ikon": "💎",
+    "warna": "#10b981",
+    "puluhan": 1,
+    "satuan": 0,
+    "suara": "Angka sepuluh"
+  },
+  {
+    "angka": 11,
+    "ejaan": "sebelas",
+    "ikon": "🍊",
+    "warna": "#fb923c",
+    "puluhan": 1,
+    "satuan": 1,
+    "suara": "Angka sebelas"
+  },
+  {
+    "angka": 12,
+    "ejaan": "dua belas",
+    "ikon": "🐝",
+    "warna": "#facc15",
+    "puluhan": 1,
+    "satuan": 2,
+    "suara": "Angka dua belas"
+  },
+  {
+    "angka": 13,
+    "ejaan": "tiga belas",
+    "ikon": "🍇",
+    "warna": "#a855f7",
+    "puluhan": 1,
+    "satuan": 3,
+    "suara": "Angka tiga belas"
+  },
+  {
+    "angka": 14,
+    "ejaan": "empat belas",
+    "ikon": "🐢",
+    "warna": "#14b8a6",
+    "puluhan": 1,
+    "satuan": 4,
+    "suara": "Angka empat belas"
+  },
+  {
+    "angka": 15,
+    "ejaan": "lima belas",
+    "ikon": "🍒",
+    "warna": "#e11d48",
+    "puluhan": 1,
+    "satuan": 5,
+    "suara": "Angka lima belas"
+  },
+  {
+    "angka": 16,
+    "ejaan": "enam belas",
+    "ikon": "🪁",
+    "warna": "#0ea5e9",
+    "puluhan": 1,
+    "satuan": 6,
+    "suara": "Angka enam belas"
+  },
+  {
+    "angka": 17,
+    "ejaan": "tujuh belas",
+    "ikon": "🍉",
+    "warna": "#22c55e",
+    "puluhan": 1,
+    "satuan": 7,
+    "suara": "Angka tujuh belas"
+  },
+  {
+    "angka": 18,
+    "ejaan": "delapan belas",
+    "ikon": "🧁",
+    "warna": "#f472b6",
+    "puluhan": 1,
+    "satuan": 8,
+    "suara": "Angka delapan belas"
+  },
+  {
+    "angka": 19,
+    "ejaan": "sembilan belas",
+    "ikon": "🚀",
+    "warna": "#6366f1",
+    "puluhan": 1,
+    "satuan": 9,
+    "suara": "Angka sembilan belas"
+  },
+  {
+    "angka": 20,
+    "ejaan": "dua puluh",
+    "ikon": "🎁",
+    "warna": "#16a34a",
+    "puluhan": 2,
+    "satuan": 0,
+    "suara": "Angka dua puluh"
+  }
+]

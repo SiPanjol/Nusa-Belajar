@@ -1,0 +1,728 @@
+/* ================= NUSA AYO MEWARNAI v11 — PENCAMPURAN PIGMEN CAT AIR ALAMI ================= */
+
+const PALET_WARNA = [
+  { nama: 'Merah', hex: '#ef4444' },
+  { nama: 'Merah Tua', hex: '#b91c1c' },
+  { nama: 'Koral', hex: '#fb7185' },
+  { nama: 'Oranye', hex: '#f97316' },
+  { nama: 'Persik', hex: '#fdba74' },
+  { nama: 'Kuning', hex: '#facc15' },
+  { nama: 'Kuning Muda', hex: '#fef08a' },
+  { nama: 'Hijau Limau', hex: '#84cc16' },
+  { nama: 'Hijau', hex: '#22c55e' },
+  { nama: 'Hijau Tua', hex: '#15803d' },
+  { nama: 'Tosca', hex: '#14b8a6' },
+  { nama: 'Biru Langit', hex: '#38bdf8' },
+  { nama: 'Biru Muda', hex: '#06b6d4' },
+  { nama: 'Biru', hex: '#3b82f6' },
+  { nama: 'Biru Tua', hex: '#1d4ed8' },
+  { nama: 'Indigo', hex: '#6366f1' },
+  { nama: 'Ungu', hex: '#a855f7' },
+  { nama: 'Lavender', hex: '#c084fc' },
+  { nama: 'Pink', hex: '#f472b6' },
+  { nama: 'Krem Kulit', hex: '#fed7aa' },
+  { nama: 'Cokelat Muda', hex: '#b45309' },
+  { nama: 'Cokelat', hex: '#78350f' },
+  { nama: 'Abu-abu', hex: '#94a3b8' },
+  { nama: 'Hitam', hex: '#0f172a' }
+];
+
+const CANVAS_W = 1152;
+const CANVAS_H = 864;
+let brushRadius = parseInt(localStorage.getItem('nusa_warna_brush_size') || '38', 10);
+
+let activeLevel = null;
+let activeTemplate = null;
+let selectedColor = PALET_WARNA[0].hex;
+let selectedTool = 'brush'; // brush | eraser
+let historyStack = [];
+let maxHistory = 14;
+let totalStars = parseInt(localStorage.getItem('nusa_warna_v4_stars') || '0', 10);
+let doneMap = JSON.parse(localStorage.getItem('nusa_warna_v4_done') || '{}');
+let suaraAktif = localStorage.getItem('nusa_warna_suara') !== '0';
+let musikAktif = localStorage.getItem('nusa_warna_musik') !== '0';
+
+let isDrawing = false;
+let lastX = 0, lastY = 0;
+
+function hexToRgb(hex) {
+  const h = hex.replace('#', '');
+  const n = parseInt(h, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function ucapkan(teks) {
+  if (!suaraAktif || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(teks);
+    u.lang = 'id-ID'; u.rate = 0.96; u.pitch = 1.12;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function sedangDiStudio() {
+  const sv = document.getElementById('studioView');
+  return Boolean(sv && sv.style.display !== 'none');
+}
+
+function updateTombolAudio() {
+  const bm = document.getElementById('btnMusik');
+  const bs = document.getElementById('btnSuara');
+  if (bm) { bm.classList.toggle('is-on', musikAktif); bm.innerText = musikAktif ? '🎵 Musik' : '🎵 Off'; }
+  if (bs) { bs.classList.toggle('is-on', suaraAktif); bs.innerText = suaraAktif ? '🔊 Suara' : '🔇 Bisu'; }
+}
+
+function putarMusikJikaBoleh() {
+  const bg = document.getElementById('bgMusic');
+  if (!bg || !musikAktif || sedangDiStudio()) return;
+  bg.volume = 0.22;
+  bg.play().catch(() => {});
+}
+function jedaMusik() { const bg = document.getElementById('bgMusic'); if (bg) bg.pause(); }
+
+function toggleMusik() {
+  musikAktif = !musikAktif;
+  localStorage.setItem('nusa_warna_musik', musikAktif ? '1' : '0');
+  updateTombolAudio();
+  if (musikAktif && !sedangDiStudio()) putarMusikJikaBoleh(); else jedaMusik();
+}
+
+function toggleSuara() {
+  suaraAktif = !suaraAktif;
+  localStorage.setItem('nusa_warna_suara', suaraAktif ? '1' : '0');
+  updateTombolAudio();
+  if (suaraAktif) ucapkan('Suara aktif! Ayo mewarnai!');
+}
+
+document.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('#btnMusik')) return;
+  putarMusikJikaBoleh();
+}, { passive: true });
+
+/* ================= SIMPAN STATUS HALAMAN & DRAF KANVAS (ANTI-RESET SAAT REFRESH) ================= */
+const ROUTE_KEY = 'nusa_warna_v10_route';
+const DRAFT_PREFIX = 'nusa_warna_v9_draft_';
+
+function clearStartClasses() {
+  document.documentElement.classList.remove('start-level', 'start-studio');
+}
+
+function simpanRoute(view, levelId = '', tplId = '') {
+  const payload = JSON.stringify({ view, levelId, tplId });
+  try { localStorage.setItem(ROUTE_KEY, payload); } catch (e) {}
+  try { sessionStorage.setItem(ROUTE_KEY, payload); } catch (e) {}
+  let hash = '#home';
+  if (view === 'level' && levelId) hash = `#level/${levelId}`;
+  if (view === 'studio' && tplId) hash = `#studio/${tplId}`;
+  try {
+    if (window.location.hash !== hash) {
+      history.replaceState(null, '', hash);
+    }
+  } catch (e) {
+    window.location.hash = hash;
+  }
+}
+
+function simpanDrafKanvas(tplId) {
+  if (!tplId) return;
+  try {
+    const canvas = document.getElementById('paintCanvas');
+    if (!canvas) return;
+    localStorage.setItem(DRAFT_PREFIX + tplId, canvas.toDataURL('image/png'));
+  } catch (e) {}
+}
+
+function muatDrafKanvas(tplId) {
+  if (!tplId) return;
+  try {
+    const dataUrl = localStorage.getItem(DRAFT_PREFIX + tplId);
+    if (!dataUrl) return;
+    const canvas = document.getElementById('paintCanvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const img = new Image();
+    img.onload = () => {
+      ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      ctx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
+    };
+    img.src = dataUrl;
+  } catch (e) {}
+}
+
+function pulihkanRoute() {
+  const hash = (window.location.hash || '').replace(/^#/, '');
+  if (hash.startsWith('studio/')) {
+    const tid = hash.slice(7);
+    const tpl = TEMPLATES.find(t => t.id === tid);
+    if (tpl) {
+      activeLevel = LEVELS.find(l => l.id === tpl.level) || null;
+      bukaStudio(tpl);
+      return true;
+    }
+  }
+  if (hash.startsWith('level/')) {
+    const lid = hash.slice(6);
+    const lv = LEVELS.find(l => l.id === lid);
+    if (lv) {
+      bukaLevel(lv);
+      return true;
+    }
+  }
+
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(ROUTE_KEY) || 'null'); } catch (e) {}
+  if (!saved) {
+    try { saved = JSON.parse(sessionStorage.getItem(ROUTE_KEY) || 'null'); } catch (e) {}
+  }
+  if (saved && saved.view === 'studio' && saved.tplId) {
+    const tpl = TEMPLATES.find(t => t.id === saved.tplId);
+    if (tpl) {
+      activeLevel = LEVELS.find(l => l.id === tpl.level) || null;
+      bukaStudio(tpl);
+      return true;
+    }
+  }
+  if (saved && saved.view === 'level' && saved.levelId) {
+    const lv = LEVELS.find(l => l.id === saved.levelId);
+    if (lv) {
+      bukaLevel(lv);
+      return true;
+    }
+  }
+  clearStartClasses();
+  return false;
+}
+
+/* ================= RINGKASAN & BERANDA ================= */
+function updateStatsUI() {
+  const totalMaxStars = TEMPLATES.length * 3;
+  let levelsDone = 0;
+  LEVELS.forEach(lv => {
+    const items = TEMPLATES.filter(t => t.level === lv.id);
+    const done = items.filter(t => doneMap[t.id]).length;
+    if (items.length > 0 && done === items.length) levelsDone++;
+  });
+
+  const sc = document.getElementById('starCounter');
+  if (sc) sc.innerText = `⭐ ${totalStars}`;
+  const hs = document.getElementById('heroTotalStars');
+  if (hs) hs.innerText = `${totalStars}`;
+  const hl = document.getElementById('heroLevelsDone');
+  if (hl) hl.innerText = `${levelsDone} / ${LEVELS.length}`;
+  const ht = document.getElementById('heroTargetText');
+  if (ht) ht.innerText = `${totalStars} / ${totalMaxStars}`;
+  const hf = document.getElementById('heroTargetFill');
+  if (hf) hf.style.width = `${Math.min(100, Math.round((totalStars / Math.max(1, totalMaxStars)) * 100))}%`;
+}
+
+function renderLevelCards() {
+  const grid = document.getElementById('levelCardsGrid');
+  grid.innerHTML = '';
+  LEVELS.forEach(lv => {
+    const items = TEMPLATES.filter(t => t.level === lv.id);
+    const done = items.filter(t => doneMap[t.id]).length;
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `lv-card ${lv.theme}`;
+    card.innerHTML = `
+      <div class="lv-top">
+        <span class="lv-badge">${items.length} Gambar</span>
+        <span class="lv-count-pill">⭐ ${done * 3}</span>
+      </div>
+      <div class="lv-body">
+        <div class="lv-icon">${lv.emoji}</div>
+        <div class="lv-text">
+          <div class="lv-title">${lv.badge}: ${lv.judul}</div>
+          <div class="lv-sub">${lv.sub}</div>
+          <div class="lv-tags">${lv.tags.map(tg => `<span class="lv-tag">${tg}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div class="lv-footer">
+        <span class="lv-prog-text">${done} / ${items.length} Selesai</span>
+        <span class="lv-cta">Mulai Main →</span>
+      </div>
+    `;
+    card.onclick = () => bukaLevel(lv);
+    grid.appendChild(card);
+  });
+  updateStatsUI();
+}
+
+function bukaBeranda() {
+  clearStartClasses();
+  simpanRoute('home');
+  document.getElementById('levelView').style.display = 'none';
+  document.getElementById('studioView').style.display = 'none';
+  document.getElementById('homeView').style.display = 'block';
+  document.getElementById('btnHomeTop').style.display = 'none';
+  renderLevelCards();
+  putarMusikJikaBoleh();
+}
+
+function bukaLevelById(id) {
+  const lv = LEVELS.find(l => l.id === id);
+  if (lv) bukaLevel(lv);
+}
+
+function bukaLevel(lv) {
+  clearStartClasses();
+  activeLevel = lv;
+  simpanRoute('level', lv.id);
+  document.getElementById('homeView').style.display = 'none';
+  document.getElementById('studioView').style.display = 'none';
+  document.getElementById('levelView').style.display = 'block';
+  document.getElementById('btnHomeTop').style.display = 'inline-flex';
+
+  const items = TEMPLATES.filter(t => t.level === lv.id);
+  const done = items.filter(t => doneMap[t.id]).length;
+  const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+
+  document.getElementById('lbEmoji').innerText = lv.emoji;
+  document.getElementById('lbTitle').innerText = `${lv.badge}: ${lv.judul}`;
+  document.getElementById('lbSub').innerText = lv.sub;
+  document.getElementById('lbFill').style.width = `${pct}%`;
+  document.getElementById('lbCount').innerText = `${done} / ${items.length} ⭐`;
+
+  const grid = document.getElementById('templateGrid');
+  grid.innerHTML = '';
+  items.forEach(t => {
+    const isDone = Boolean(doneMap[t.id]);
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'tpl-card';
+    card.style.borderBottomColor = t.aksen;
+    card.innerHTML = `
+      <div class="tpl-preview"><img src="${t.src}" alt="${t.judul}" loading="lazy"></div>
+      <div class="tpl-title">${t.emoji} ${t.judul}</div>
+      <div class="tpl-meta">
+        <span>${lv.badge}</span>
+        ${isDone ? '<span class="tpl-done-pill">⭐ Selesai</span>' : '<span>Warnai →</span>'}
+      </div>
+    `;
+    card.onclick = () => bukaStudio(t);
+    grid.appendChild(card);
+  });
+  putarMusikJikaBoleh();
+}
+
+function kembaliKeLevel() {
+  if (activeLevel) bukaLevel(activeLevel); else bukaBeranda();
+}
+
+/* ================= STUDIO KUAS CAT AIR GRADASI ================= */
+function bukaStudio(tpl) {
+  clearStartClasses();
+  activeTemplate = tpl;
+  activeLevel = LEVELS.find(l => l.id === tpl.level) || activeLevel;
+  simpanRoute('studio', tpl.level, tpl.id);
+  historyStack = [];
+  jedaMusik();
+
+  document.getElementById('homeView').style.display = 'none';
+  document.getElementById('levelView').style.display = 'none';
+  document.getElementById('studioView').style.display = 'block';
+  document.getElementById('btnHomeTop').style.display = 'inline-flex';
+  document.getElementById('studioEmoji').innerText = tpl.emoji;
+  document.getElementById('studioTitle').innerText = tpl.judul;
+
+  const canvas = document.getElementById('paintCanvas');
+  canvas.width = CANVAS_W;
+  canvas.height = CANVAS_H;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+
+  const overlay = document.getElementById('outlineOverlay');
+  const loader = document.getElementById('loadingOverlay');
+  loader.style.display = 'flex';
+  overlay.onload = () => {
+    loader.style.display = 'none';
+    muatDrafKanvas(tpl.id);
+    pilihAlat('brush');
+    ucapkan(`Ayo mewarnai ${tpl.judul}!`);
+  };
+  overlay.onerror = () => {
+    loader.innerText = 'Gagal memuat gambar';
+  };
+  overlay.src = tpl.src;
+}
+
+function simpanSnapshot() {
+  const canvas = document.getElementById('paintCanvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  historyStack.push(ctx.getImageData(0, 0, CANVAS_W, CANVAS_H));
+  if (historyStack.length > maxHistory) historyStack.shift();
+}
+
+/* ================= KUAS CAT AIR + PENCAMPURAN WARNA NYATA =================
+ * Masalah sebelumnya: 1 tarikan kuas menumpuk puluhan lingkaran alpha 0.22
+ * sehingga langsung menutup warna lama hingga ~95% (merah hilang ditimpa kuning).
+ * Solusi: gunakan offscreen strokeCanvas per-tarikan (alpha rata, tidak menumpuk
+ * berlebih dalam 1 gesekan) + pencampuran piksel lembut (merah + kuning -> oranye,
+ * biru + kuning -> hijau, merah + biru -> ungu).
+ */
+const strokeCanvas = document.createElement('canvas');
+strokeCanvas.width = CANVAS_W;
+strokeCanvas.height = CANVAS_H;
+const strokeCtx = strokeCanvas.getContext('2d');
+let strokeBaseImage = null;
+
+function mulaiTarikanKuas(ctx) {
+  strokeCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+  strokeBaseImage = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+  strokeDistAcc = 0;
+  buatProfilBuluKuas(brushRadius);
+}
+
+/* Pencampuran pigmen cat air (hybrid subtractive + dorongan hijau cerah untuk Biru+Kuning) */
+function campurPigmen(r1, g1, b1, r2, g2, b2, w) {
+  const eps = 1e-4;
+  const c1r = Math.max(r1 / 255, eps), c1g = Math.max(g1 / 255, eps), c1b = Math.max(b1 / 255, eps);
+  const c2r = Math.max(r2 / 255, eps), c2g = Math.max(g2 / 255, eps), c2b = Math.max(b2 / 255, eps);
+
+  // Campuran geometris/subtractive agar warna tetap kaya & tidak mudah kusam
+  const rGeo = 255 * Math.pow(c1r, 1 - w) * Math.pow(c2r, w);
+  const gGeo = 255 * Math.pow(c1g, 1 - w) * Math.pow(c2g, w);
+  const bGeo = 255 * Math.pow(c1b, 1 - w) * Math.pow(c2b, w);
+
+  // Campuran linear ringan untuk menjaga kecerahan warna pastel
+  const rLin = r1 * (1 - w) + r2 * w;
+  const gLin = g1 * (1 - w) + g2 * w;
+  const bLin = b1 * (1 - w) + b2 * w;
+
+  let r = rGeo * 0.65 + rLin * 0.35;
+  let g = gGeo * 0.65 + gLin * 0.35;
+  let b = bGeo * 0.65 + bLin * 0.35;
+
+  // Penyesuaian alami cat asli: Biru + Kuning -> Hijau cerah (bukan abu-abu redup)
+  const y1 = Math.max(0, Math.min(r1, g1) - b1) / 255;
+  const bl1 = Math.max(0, b1 - Math.max(r1, g1) * 0.7) / 255;
+  const y2 = Math.max(0, Math.min(r2, g2) - b2) / 255;
+  const bl2 = Math.max(0, b2 - Math.max(r2, g2) * 0.7) / 255;
+  const yb = (y1 * bl2 + y2 * bl1) * 4 * w * (1 - w);
+  if (yb > 0.01) {
+    g = Math.min(255, g + yb * 95);
+    r = Math.max(0, r - yb * 35);
+    b = Math.max(0, b - yb * 30);
+  }
+
+  return [
+    Math.round(Math.max(0, Math.min(255, r))),
+    Math.round(Math.max(0, Math.min(255, g))),
+    Math.round(Math.max(0, Math.min(255, b)))
+  ];
+}
+
+function terapkanCampuranTarikan(ctx, hex) {
+  if (!strokeBaseImage) return;
+  const { r: nr, g: ng, b: nb } = hexToRgb(hex);
+  const sData = strokeCtx.getImageData(0, 0, CANVAS_W, CANVAS_H).data;
+  const base = strokeBaseImage.data;
+  const out = new ImageData(new Uint8ClampedArray(base), CANVAS_W, CANVAS_H);
+  const d = out.data;
+
+  // Sensitivitas lebih lembut (0.38) agar gradasi terasa halus & warna lama tidak langsung tertimpa
+  const maxMix = 0.38;
+
+  for (let i = 0; i < sData.length; i += 4) {
+    const sa = sData[i + 3] / 255;
+    if (sa <= 0.004) continue;
+
+    const da = d[i + 3] / 255;
+    const w = Math.min(1, sa) * maxMix;
+
+    if (da < 0.05) {
+      // Area masih kosong -> isi warna cat air lembut
+      d[i] = nr;
+      d[i + 1] = ng;
+      d[i + 2] = nb;
+      d[i + 3] = Math.round(Math.min(1, sa * 0.85) * 255);
+    } else {
+      // Area sudah ada warna -> campur pigmen cat air alami
+      const [mr, mg, mb] = campurPigmen(d[i], d[i + 1], d[i + 2], nr, ng, nb, w);
+      d[i] = mr;
+      d[i + 1] = mg;
+      d[i + 2] = mb;
+      d[i + 3] = Math.round(Math.min(1, da + sa * 0.38) * 255);
+    }
+  }
+  ctx.putImageData(out, 0, 0);
+}
+
+/* Profil bulu kuas (dibuat sekali saat mulai tarikan agar serat kuas konsisten sepanjang goresan) */
+let brushBristles = [];
+let strokeDistAcc = 0;
+
+function buatProfilBuluKuas(rad) {
+  brushBristles = [];
+  const jumlahBulu = Math.max(10, Math.min(24, Math.round(rad * 0.45)));
+  for (let i = 0; i < jumlahBulu; i++) {
+    const ratio = (i / (jumlahBulu - 1)) * 2 - 1; // -1 s.d. +1 melintang lebar kuas
+    brushBristles.push({
+      offset: ratio * rad * 0.88 + (Math.random() - 0.5) * (rad * 0.14),
+      width: Math.max(2, rad * (0.14 + Math.random() * 0.18)),
+      alpha: 0.35 + Math.random() * 0.55,
+      edgeFade: 1 - Math.abs(ratio) * 0.32
+    });
+  }
+}
+
+function gambarCapKuas(x, y, angle, rad, pressure) {
+  strokeCtx.save();
+  strokeCtx.translate(x, y);
+  strokeCtx.rotate(angle);
+
+  // Inti lembut agar goresan tetap menyatu namun tidak seperti lingkaran semprot
+  const coreGrad = strokeCtx.createRadialGradient(0, 0, rad * 0.08, 0, 0, rad * pressure);
+  coreGrad.addColorStop(0, 'rgba(0, 0, 0, 0.28)');
+  coreGrad.addColorStop(0.7, 'rgba(0, 0, 0, 0.12)');
+  coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  strokeCtx.fillStyle = coreGrad;
+  strokeCtx.beginPath();
+  strokeCtx.ellipse(0, 0, rad * 0.55 * pressure, rad * 0.92 * pressure, 0, 0, Math.PI * 2);
+  strokeCtx.fill();
+
+  // Serat-serat bulu kuas (mengikuti arah gesekan)
+  for (let i = 0; i < brushBristles.length; i++) {
+    const b = brushBristles[i];
+    const oy = b.offset * pressure;
+    const bw = Math.max(1.8, b.width * pressure);
+    const bl = Math.max(4, rad * 0.42 * pressure);
+    strokeCtx.fillStyle = `rgba(0, 0, 0, ${(b.alpha * b.edgeFade * 0.72).toFixed(3)})`;
+    strokeCtx.beginPath();
+    strokeCtx.ellipse(0, oy, bl, bw * 0.5, 0, 0, Math.PI * 2);
+    strokeCtx.fill();
+  }
+  strokeCtx.restore();
+}
+
+function eraseSoft(ctx, x, y) {
+  const rad = Math.round(brushRadius * 1.15);
+  const grad = ctx.createRadialGradient(x, y, rad * 0.2, x, y, rad);
+  grad.addColorStop(0, 'rgba(0,0,0,0.85)');
+  grad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(x, y, rad, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function paintLine(ctx, x0, y0, x1, y1) {
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const dist = Math.hypot(dx, dy);
+  const step = 8;
+  const steps = Math.max(1, Math.ceil(dist / step));
+
+  if (selectedTool === 'eraser') {
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      eraseSoft(ctx, x0 + dx * t, y0 + dy * t);
+    }
+    return;
+  }
+
+  const rad = brushRadius;
+  const angle = dist > 0.5 ? Math.atan2(dy, dx) : 0;
+  const dynamicStep = Math.max(3, Math.min(7, rad * 0.16));
+  const brushSteps = Math.max(1, Math.ceil(dist / dynamicStep));
+
+  strokeCtx.globalCompositeOperation = 'source-over';
+  for (let i = 0; i <= brushSteps; i++) {
+    const t = i / brushSteps;
+    const px = x0 + dx * t;
+    const py = y0 + dy * t;
+    strokeDistAcc += dist / brushSteps;
+    // Variasi tekanan halus agar goresan tampak hidup seperti sapuan kuas tangan
+    const pressure = 0.88 + 0.14 * Math.sin(strokeDistAcc * 0.045);
+    gambarCapKuas(px, py, angle, rad, pressure);
+  }
+  terapkanCampuranTarikan(ctx, selectedColor);
+}
+
+function getCanvasPos(canvas, e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (canvas.width / rect.width),
+    y: (e.clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+function setupCanvasEvents() {
+  const canvas = document.getElementById('paintCanvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!activeTemplate) return;
+    e.preventDefault();
+    canvas.setPointerCapture?.(e.pointerId);
+    const pos = getCanvasPos(canvas, e);
+    isDrawing = true;
+    lastX = pos.x; lastY = pos.y;
+    simpanSnapshot();
+    if (selectedTool === 'brush') mulaiTarikanKuas(ctx);
+    paintLine(ctx, lastX, lastY, lastX, lastY);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!isDrawing) return;
+    e.preventDefault();
+    const pos = getCanvasPos(canvas, e);
+    paintLine(ctx, lastX, lastY, pos.x, pos.y);
+    lastX = pos.x; lastY = pos.y;
+  });
+
+  const stop = () => {
+    if (isDrawing && activeTemplate) {
+      simpanDrafKanvas(activeTemplate.id);
+    }
+    isDrawing = false;
+    strokeBaseImage = null;
+    ctx.globalCompositeOperation = 'source-over';
+  };
+  canvas.addEventListener('pointerup', stop);
+  canvas.addEventListener('pointerleave', stop);
+  canvas.addEventListener('pointercancel', stop);
+}
+
+/* ================= ALAT & PALET ================= */
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  PALET_WARNA.forEach((c, idx) => {
+    const sw = document.createElement('button');
+    sw.type = 'button';
+    sw.className = 'color-swatch' + (idx === 0 ? ' active' : '');
+    sw.style.background = c.hex;
+    sw.title = c.nama;
+    sw.onclick = () => {
+      selectedColor = c.hex;
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      if (selectedTool === 'eraser') pilihAlat('brush');
+      updateBrushPreview();
+      tampilkanToast(c.nama);
+    };
+    grid.appendChild(sw);
+  });
+}
+
+function pilihAlat(tool) {
+  selectedTool = tool;
+  document.getElementById('toolBrush').classList.toggle('active', tool === 'brush');
+  document.getElementById('toolEraser').classList.toggle('active', tool === 'eraser');
+  updateBrushPreview();
+}
+
+function updateBrushPreview() {
+  const pv = document.getElementById('brushPreview');
+  if (!pv) return;
+  const visual = Math.max(8, Math.min(26, Math.round(brushRadius * 0.36)));
+  pv.style.width = `${visual}px`;
+  pv.style.height = `${visual}px`;
+  pv.style.background = selectedTool === 'eraser' ? '#ffffff' : selectedColor;
+}
+
+function setupBrushSlider() {
+  const slider = document.getElementById('brushSizeSlider');
+  if (!slider) return;
+  slider.value = String(brushRadius);
+  slider.addEventListener('input', (e) => {
+    brushRadius = parseInt(e.target.value, 10) || 38;
+    localStorage.setItem('nusa_warna_brush_size', String(brushRadius));
+    updateBrushPreview();
+  });
+  updateBrushPreview();
+}
+
+
+function undoAksi() {
+  if (!historyStack.length) return tampilkanToast('Belum ada yang bisa dibatalkan');
+  const prev = historyStack.pop();
+  document.getElementById('paintCanvas').getContext('2d', { willReadFrequently: true }).putImageData(prev, 0, 0);
+  if (activeTemplate) simpanDrafKanvas(activeTemplate.id);
+}
+
+function bersihkanKanvas() {
+  const canvas = document.getElementById('paintCanvas');
+  simpanSnapshot();
+  canvas.getContext('2d').clearRect(0, 0, CANVAS_W, CANVAS_H);
+  if (activeTemplate) {
+    try { localStorage.removeItem(DRAFT_PREFIX + activeTemplate.id); } catch (e) {}
+  }
+  tampilkanToast('Gambar sudah bersih lagi!');
+}
+
+/* Gabungkan latar putih + layer cat + layer garis permanen (multiply) */
+function unduhGambarPNG() {
+  if (!activeTemplate) return;
+  const paintCanvas = document.getElementById('paintCanvas');
+  const overlay = document.getElementById('outlineOverlay');
+
+  const out = document.createElement('canvas');
+  out.width = CANVAS_W;
+  out.height = CANVAS_H;
+  const ctx = out.getContext('2d');
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  ctx.drawImage(paintCanvas, 0, 0, CANVAS_W, CANVAS_H);
+
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.drawImage(overlay, 0, 0, CANVAS_W, CANVAS_H);
+  ctx.globalCompositeOperation = 'source-over';
+
+  const a = document.createElement('a');
+  a.download = `nusa-mewarnai-${activeTemplate.id}.png`;
+  a.href = out.toDataURL('image/png');
+  a.click();
+  tampilkanToast('Karya berhasil diunduh! 💾');
+}
+
+function selesaiDanSimpan() {
+  if (!activeTemplate) return;
+  if (!doneMap[activeTemplate.id]) {
+    doneMap[activeTemplate.id] = true;
+    totalStars += 3;
+    localStorage.setItem('nusa_warna_v4_done', JSON.stringify(doneMap));
+    localStorage.setItem('nusa_warna_v4_stars', String(totalStars));
+    if (window.syncNusaStar) {
+      window.syncNusaStar('mewarnai', totalStars);
+    }
+    updateStatsUI();
+  }
+  document.getElementById('finishText').innerText = `Karya "${activeTemplate.judul}" sangat bagus dan penuh gradasi warna! Kamu dapat 3 bintang!`;
+  document.getElementById('finishModal').style.display = 'flex';
+  ucapkan(`Hebat sekali! Karya ${activeTemplate.judul} sangat bagus!`);
+}
+
+function tutupModal() { document.getElementById('finishModal').style.display = 'none'; }
+
+function tampilkanToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg; t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove('show'), 1400);
+}
+
+function initApp() {
+  updateTombolAudio();
+  renderPalette();
+  renderLevelCards();
+  setupCanvasEvents();
+  setupBrushSlider();
+  if (!pulihkanRoute()) {
+    putarMusikJikaBoleh();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+
+window.addEventListener('hashchange', () => {
+  if (!pulihkanRoute()) bukaBeranda();
+});

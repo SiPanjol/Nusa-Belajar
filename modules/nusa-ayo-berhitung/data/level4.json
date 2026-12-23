@@ -1,0 +1,227 @@
+[
+  {
+    "id": "L4_01",
+    "tipe": "banding",
+    "a": 3,
+    "b": 5,
+    "ikon": "🍊",
+    "nama": "jeruk",
+    "tanya": "Bandingkan 3 jeruk dan 5 jeruk. Pilih tanda yang tepat!",
+    "jawaban": "<",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_02",
+    "tipe": "banding",
+    "a": 6,
+    "b": 2,
+    "ikon": "🍓",
+    "nama": "stroberi",
+    "tanya": "Bandingkan 6 stroberi dan 2 stroberi. Pilih tanda yang tepat!",
+    "jawaban": ">",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_03",
+    "tipe": "banding",
+    "a": 4,
+    "b": 4,
+    "ikon": "🎈",
+    "nama": "balon",
+    "tanya": "Bandingkan 4 balon dan 4 balon. Pilih tanda yang tepat!",
+    "jawaban": "=",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_04",
+    "tipe": "banding",
+    "a": 7,
+    "b": 9,
+    "ikon": "⭐",
+    "nama": "bintang",
+    "tanya": "Bandingkan 7 bintang dan 9 bintang. Pilih tanda yang tepat!",
+    "jawaban": "<",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_05",
+    "tipe": "banding",
+    "a": 8,
+    "b": 5,
+    "ikon": "🐟",
+    "nama": "ikan",
+    "tanya": "Bandingkan 8 ikan dan 5 ikan. Pilih tanda yang tepat!",
+    "jawaban": ">",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_06",
+    "tipe": "banding",
+    "a": 5,
+    "b": 5,
+    "ikon": "🦋",
+    "nama": "kupu-kupu",
+    "tanya": "Bandingkan 5 kupu-kupu dan 5 kupu-kupu. Pilih tanda yang tepat!",
+    "jawaban": "=",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_07",
+    "tipe": "banding",
+    "a": 2,
+    "b": 7,
+    "ikon": "🚗",
+    "nama": "mobil",
+    "tanya": "Bandingkan 2 mobil dan 7 mobil. Pilih tanda yang tepat!",
+    "jawaban": "<",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_08",
+    "tipe": "banding",
+    "a": 9,
+    "b": 4,
+    "ikon": "🍪",
+    "nama": "kue",
+    "tanya": "Bandingkan 9 kue dan 4 kue. Pilih tanda yang tepat!",
+    "jawaban": ">",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_09",
+    "tipe": "banding",
+    "a": 6,
+    "b": 6,
+    "ikon": "🌼",
+    "nama": "bunga",
+    "tanya": "Bandingkan 6 bunga dan 6 bunga. Pilih tanda yang tepat!",
+    "jawaban": "=",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_10",
+    "tipe": "banding",
+    "a": 10,
+    "b": 7,
+    "ikon": "🐢",
+    "nama": "kura-kura",
+    "tanya": "Bandingkan 10 kura-kura dan 7 kura-kura. Pilih tanda yang tepat!",
+    "jawaban": ">",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_11",
+    "tipe": "banding",
+    "a": 4,
+    "b": 8,
+    "ikon": "🍉",
+    "nama": "semangka",
+    "tanya": "Bandingkan 4 semangka dan 8 semangka. Pilih tanda yang tepat!",
+    "jawaban": "<",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_12",
+    "tipe": "banding",
+    "a": 11,
+    "b": 14,
+    "ikon": "🍇",
+    "nama": "anggur",
+    "tanya": "Bandingkan 11 anggur dan 14 anggur. Pilih tanda yang tepat!",
+    "jawaban": "<",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_13",
+    "tipe": "banding",
+    "a": 15,
+    "b": 12,
+    "ikon": "🐝",
+    "nama": "lebah",
+    "tanya": "Bandingkan 15 lebah dan 12 lebah. Pilih tanda yang tepat!",
+    "jawaban": ">",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_14",
+    "tipe": "banding",
+    "a": 13,
+    "b": 13,
+    "ikon": "🍒",
+    "nama": "ceri",
+    "tanya": "Bandingkan 13 ceri dan 13 ceri. Pilih tanda yang tepat!",
+    "jawaban": "=",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  },
+  {
+    "id": "L4_15",
+    "tipe": "banding",
+    "a": 18,
+    "b": 16,
+    "ikon": "🚀",
+    "nama": "roket",
+    "tanya": "Bandingkan 18 roket dan 16 roket. Pilih tanda yang tepat!",
+    "jawaban": ">",
+    "opsi": [
+      "<",
+      "=",
+      ">"
+    ]
+  }
+]

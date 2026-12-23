@@ -1,0 +1,302 @@
+[
+  {
+    "id": "L6_01",
+    "tipe": "kurang",
+    "a": 2,
+    "b": 1,
+    "ikon": "⭐",
+    "nama": "bintang",
+    "tanya": "Ada 2 bintang, diambil 1 bintang. Tinggal berapa sisanya?",
+    "jawaban": 1,
+    "opsi": [
+      1,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "L6_02",
+    "tipe": "kurang",
+    "a": 3,
+    "b": 1,
+    "ikon": "🐟",
+    "nama": "ikan",
+    "tanya": "Ada 3 ikan, diambil 1 ikan. Tinggal berapa sisanya?",
+    "jawaban": 2,
+    "opsi": [
+      5,
+      2,
+      0
+    ]
+  },
+  {
+    "id": "L6_03",
+    "tipe": "kurang",
+    "a": 3,
+    "b": 2,
+    "ikon": "🦋",
+    "nama": "kupu-kupu",
+    "tanya": "Ada 3 kupu-kupu, diambil 2 kupu-kupu. Tinggal berapa sisanya?",
+    "jawaban": 1,
+    "opsi": [
+      2,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "L6_04",
+    "tipe": "kurang",
+    "a": 4,
+    "b": 1,
+    "ikon": "🚗",
+    "nama": "mobil",
+    "tanya": "Ada 4 mobil, diambil 1 mobil. Tinggal berapa sisanya?",
+    "jawaban": 3,
+    "opsi": [
+      3,
+      0,
+      5
+    ]
+  },
+  {
+    "id": "L6_05",
+    "tipe": "kurang",
+    "a": 4,
+    "b": 2,
+    "ikon": "🍪",
+    "nama": "kue",
+    "tanya": "Ada 4 kue, diambil 2 kue. Tinggal berapa sisanya?",
+    "jawaban": 2,
+    "opsi": [
+      2,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "L6_06",
+    "tipe": "kurang",
+    "a": 5,
+    "b": 1,
+    "ikon": "🌼",
+    "nama": "bunga",
+    "tanya": "Ada 5 bunga, diambil 1 bunga. Tinggal berapa sisanya?",
+    "jawaban": 4,
+    "opsi": [
+      4,
+      1,
+      5
+    ]
+  },
+  {
+    "id": "L6_07",
+    "tipe": "kurang",
+    "a": 5,
+    "b": 2,
+    "ikon": "🐢",
+    "nama": "kura-kura",
+    "tanya": "Ada 5 kura-kura, diambil 2 kura-kura. Tinggal berapa sisanya?",
+    "jawaban": 3,
+    "opsi": [
+      2,
+      6,
+      3
+    ]
+  },
+  {
+    "id": "L6_08",
+    "tipe": "kurang",
+    "a": 5,
+    "b": 3,
+    "ikon": "🍉",
+    "nama": "semangka",
+    "tanya": "Ada 5 semangka, diambil 3 semangka. Tinggal berapa sisanya?",
+    "jawaban": 2,
+    "opsi": [
+      1,
+      5,
+      2
+    ]
+  },
+  {
+    "id": "L6_09",
+    "tipe": "kurang",
+    "a": 6,
+    "b": 2,
+    "ikon": "🍇",
+    "nama": "anggur",
+    "tanya": "Ada 6 anggur, diambil 2 anggur. Tinggal berapa sisanya?",
+    "jawaban": 4,
+    "opsi": [
+      2,
+      4,
+      7
+    ]
+  },
+  {
+    "id": "L6_10",
+    "tipe": "kurang",
+    "a": 6,
+    "b": 3,
+    "ikon": "🐝",
+    "nama": "lebah",
+    "tanya": "Ada 6 lebah, diambil 3 lebah. Tinggal berapa sisanya?",
+    "jawaban": 3,
+    "opsi": [
+      6,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "L6_11",
+    "tipe": "kurang",
+    "a": 7,
+    "b": 2,
+    "ikon": "🍒",
+    "nama": "ceri",
+    "tanya": "Ada 7 ceri, diambil 2 ceri. Tinggal berapa sisanya?",
+    "jawaban": 5,
+    "opsi": [
+      5,
+      7,
+      3
+    ]
+  },
+  {
+    "id": "L6_12",
+    "tipe": "kurang",
+    "a": 7,
+    "b": 3,
+    "ikon": "🚀",
+    "nama": "roket",
+    "tanya": "Ada 7 roket, diambil 3 roket. Tinggal berapa sisanya?",
+    "jawaban": 4,
+    "opsi": [
+      5,
+      2,
+      4
+    ]
+  },
+  {
+    "id": "L6_13",
+    "tipe": "kurang",
+    "a": 7,
+    "b": 4,
+    "ikon": "🎁",
+    "nama": "kado",
+    "tanya": "Ada 7 kado, diambil 4 kado. Tinggal berapa sisanya?",
+    "jawaban": 3,
+    "opsi": [
+      0,
+      1,
+      3
+    ]
+  },
+  {
+    "id": "L6_14",
+    "tipe": "kurang",
+    "a": 8,
+    "b": 2,
+    "ikon": "🪁",
+    "nama": "layang-layang",
+    "tanya": "Ada 8 layang-layang, diambil 2 layang-layang. Tinggal berapa sisanya?",
+    "jawaban": 6,
+    "opsi": [
+      8,
+      6,
+      4
+    ]
+  },
+  {
+    "id": "L6_15",
+    "tipe": "kurang",
+    "a": 8,
+    "b": 3,
+    "ikon": "🧁",
+    "nama": "muffin",
+    "tanya": "Ada 8 muffin, diambil 3 muffin. Tinggal berapa sisanya?",
+    "jawaban": 5,
+    "opsi": [
+      3,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "L6_16",
+    "tipe": "kurang",
+    "a": 8,
+    "b": 5,
+    "ikon": "🍎",
+    "nama": "apel",
+    "tanya": "Ada 8 apel, diambil 5 apel. Tinggal berapa sisanya?",
+    "jawaban": 3,
+    "opsi": [
+      2,
+      0,
+      3
+    ]
+  },
+  {
+    "id": "L6_17",
+    "tipe": "kurang",
+    "a": 9,
+    "b": 3,
+    "ikon": "🍌",
+    "nama": "pisang",
+    "tanya": "Ada 9 pisang, diambil 3 pisang. Tinggal berapa sisanya?",
+    "jawaban": 6,
+    "opsi": [
+      5,
+      9,
+      6
+    ]
+  },
+  {
+    "id": "L6_18",
+    "tipe": "kurang",
+    "a": 9,
+    "b": 4,
+    "ikon": "🍊",
+    "nama": "jeruk",
+    "tanya": "Ada 9 jeruk, diambil 4 jeruk. Tinggal berapa sisanya?",
+    "jawaban": 5,
+    "opsi": [
+      4,
+      5,
+      7
+    ]
+  },
+  {
+    "id": "L6_19",
+    "tipe": "kurang",
+    "a": 10,
+    "b": 2,
+    "ikon": "🍓",
+    "nama": "stroberi",
+    "tanya": "Ada 10 stroberi, diambil 2 stroberi. Tinggal berapa sisanya?",
+    "jawaban": 8,
+    "opsi": [
+      5,
+      7,
+      8
+    ]
+  },
+  {
+    "id": "L6_20",
+    "tipe": "kurang",
+    "a": 10,
+    "b": 5,
+    "ikon": "🎈",
+    "nama": "balon",
+    "tanya": "Ada 10 balon, diambil 5 balon. Tinggal berapa sisanya?",
+    "jawaban": 5,
+    "opsi": [
+      4,
+      7,
+      5
+    ]
+  }
+]

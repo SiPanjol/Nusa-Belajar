@@ -1,0 +1,302 @@
+[
+  {
+    "id": "L8_01",
+    "tipe": "kurang_garis",
+    "a": 11,
+    "b": 1,
+    "ikon": "🦋",
+    "nama": "kupu-kupu",
+    "tanya": "Hitung 11 dikurangi 1. Mulai dari 11 lalu mundur 1 langkah!",
+    "jawaban": 10,
+    "opsi": [
+      7,
+      12,
+      10
+    ]
+  },
+  {
+    "id": "L8_02",
+    "tipe": "kurang_garis",
+    "a": 12,
+    "b": 2,
+    "ikon": "🚗",
+    "nama": "mobil",
+    "tanya": "Hitung 12 dikurangi 2. Mulai dari 12 lalu mundur 2 langkah!",
+    "jawaban": 10,
+    "opsi": [
+      7,
+      11,
+      10
+    ]
+  },
+  {
+    "id": "L8_03",
+    "tipe": "kurang_garis",
+    "a": 13,
+    "b": 2,
+    "ikon": "🍪",
+    "nama": "kue",
+    "tanya": "Hitung 13 dikurangi 2. Mulai dari 13 lalu mundur 2 langkah!",
+    "jawaban": 11,
+    "opsi": [
+      9,
+      11,
+      13
+    ]
+  },
+  {
+    "id": "L8_04",
+    "tipe": "kurang_garis",
+    "a": 14,
+    "b": 3,
+    "ikon": "🌼",
+    "nama": "bunga",
+    "tanya": "Hitung 14 dikurangi 3. Mulai dari 14 lalu mundur 3 langkah!",
+    "jawaban": 11,
+    "opsi": [
+      8,
+      9,
+      11
+    ]
+  },
+  {
+    "id": "L8_05",
+    "tipe": "kurang_garis",
+    "a": 15,
+    "b": 2,
+    "ikon": "🐢",
+    "nama": "kura-kura",
+    "tanya": "Hitung 15 dikurangi 2. Mulai dari 15 lalu mundur 2 langkah!",
+    "jawaban": 13,
+    "opsi": [
+      15,
+      13,
+      14
+    ]
+  },
+  {
+    "id": "L8_06",
+    "tipe": "kurang_garis",
+    "a": 15,
+    "b": 5,
+    "ikon": "🍉",
+    "nama": "semangka",
+    "tanya": "Hitung 15 dikurangi 5. Mulai dari 15 lalu mundur 5 langkah!",
+    "jawaban": 10,
+    "opsi": [
+      13,
+      12,
+      10
+    ]
+  },
+  {
+    "id": "L8_07",
+    "tipe": "kurang_garis",
+    "a": 16,
+    "b": 4,
+    "ikon": "🍇",
+    "nama": "anggur",
+    "tanya": "Hitung 16 dikurangi 4. Mulai dari 16 lalu mundur 4 langkah!",
+    "jawaban": 12,
+    "opsi": [
+      12,
+      15,
+      14
+    ]
+  },
+  {
+    "id": "L8_08",
+    "tipe": "kurang_garis",
+    "a": 17,
+    "b": 3,
+    "ikon": "🐝",
+    "nama": "lebah",
+    "tanya": "Hitung 17 dikurangi 3. Mulai dari 17 lalu mundur 3 langkah!",
+    "jawaban": 14,
+    "opsi": [
+      11,
+      14,
+      13
+    ]
+  },
+  {
+    "id": "L8_09",
+    "tipe": "kurang_garis",
+    "a": 18,
+    "b": 5,
+    "ikon": "🍒",
+    "nama": "ceri",
+    "tanya": "Hitung 18 dikurangi 5. Mulai dari 18 lalu mundur 5 langkah!",
+    "jawaban": 13,
+    "opsi": [
+      10,
+      14,
+      13
+    ]
+  },
+  {
+    "id": "L8_10",
+    "tipe": "kurang_garis",
+    "a": 19,
+    "b": 4,
+    "ikon": "🚀",
+    "nama": "roket",
+    "tanya": "Hitung 19 dikurangi 4. Mulai dari 19 lalu mundur 4 langkah!",
+    "jawaban": 15,
+    "opsi": [
+      15,
+      18,
+      14
+    ]
+  },
+  {
+    "id": "L8_11",
+    "tipe": "kurang_garis",
+    "a": 20,
+    "b": 5,
+    "ikon": "🎁",
+    "nama": "kado",
+    "tanya": "Hitung 20 dikurangi 5. Mulai dari 20 lalu mundur 5 langkah!",
+    "jawaban": 15,
+    "opsi": [
+      13,
+      15,
+      14
+    ]
+  },
+  {
+    "id": "L8_12",
+    "tipe": "kurang_garis",
+    "a": 14,
+    "b": 10,
+    "ikon": "🪁",
+    "nama": "layang-layang",
+    "tanya": "Hitung 14 dikurangi 10. Mulai dari 14 lalu mundur 10 langkah!",
+    "jawaban": 4,
+    "opsi": [
+      4,
+      3,
+      5
+    ]
+  },
+  {
+    "id": "L8_13",
+    "tipe": "kurang_garis",
+    "a": 16,
+    "b": 10,
+    "ikon": "🧁",
+    "nama": "muffin",
+    "tanya": "Hitung 16 dikurangi 10. Mulai dari 16 lalu mundur 10 langkah!",
+    "jawaban": 6,
+    "opsi": [
+      5,
+      4,
+      6
+    ]
+  },
+  {
+    "id": "L8_14",
+    "tipe": "kurang_garis",
+    "a": 18,
+    "b": 10,
+    "ikon": "🍎",
+    "nama": "apel",
+    "tanya": "Hitung 18 dikurangi 10. Mulai dari 18 lalu mundur 10 langkah!",
+    "jawaban": 8,
+    "opsi": [
+      5,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "L8_15",
+    "tipe": "kurang_garis",
+    "a": 19,
+    "b": 10,
+    "ikon": "🍌",
+    "nama": "pisang",
+    "tanya": "Hitung 19 dikurangi 10. Mulai dari 19 lalu mundur 10 langkah!",
+    "jawaban": 9,
+    "opsi": [
+      11,
+      9,
+      12
+    ]
+  },
+  {
+    "id": "L8_16",
+    "tipe": "kurang_garis",
+    "a": 15,
+    "b": 11,
+    "ikon": "🍊",
+    "nama": "jeruk",
+    "tanya": "Hitung 15 dikurangi 11. Mulai dari 15 lalu mundur 11 langkah!",
+    "jawaban": 4,
+    "opsi": [
+      4,
+      3,
+      6
+    ]
+  },
+  {
+    "id": "L8_17",
+    "tipe": "kurang_garis",
+    "a": 17,
+    "b": 12,
+    "ikon": "🍓",
+    "nama": "stroberi",
+    "tanya": "Hitung 17 dikurangi 12. Mulai dari 17 lalu mundur 12 langkah!",
+    "jawaban": 5,
+    "opsi": [
+      3,
+      8,
+      5
+    ]
+  },
+  {
+    "id": "L8_18",
+    "tipe": "kurang_garis",
+    "a": 18,
+    "b": 13,
+    "ikon": "🎈",
+    "nama": "balon",
+    "tanya": "Hitung 18 dikurangi 13. Mulai dari 18 lalu mundur 13 langkah!",
+    "jawaban": 5,
+    "opsi": [
+      5,
+      8,
+      3
+    ]
+  },
+  {
+    "id": "L8_19",
+    "tipe": "kurang_garis",
+    "a": 20,
+    "b": 10,
+    "ikon": "⭐",
+    "nama": "bintang",
+    "tanya": "Hitung 20 dikurangi 10. Mulai dari 20 lalu mundur 10 langkah!",
+    "jawaban": 10,
+    "opsi": [
+      10,
+      11,
+      13
+    ]
+  },
+  {
+    "id": "L8_20",
+    "tipe": "kurang_garis",
+    "a": 20,
+    "b": 12,
+    "ikon": "🐟",
+    "nama": "ikan",
+    "tanya": "Hitung 20 dikurangi 12. Mulai dari 20 lalu mundur 12 langkah!",
+    "jawaban": 8,
+    "opsi": [
+      7,
+      8,
+      6
+    ]
+  }
+]
