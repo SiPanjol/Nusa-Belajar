@@ -1071,14 +1071,47 @@
       });
     }
 
-    btnReset?.addEventListener("click", () => {
-      if (confirm("Reset semua data lokal dan sesi login di perangkat ini?")) {
-        localStorage.removeItem(SESSION_KEY);
-        localStorage.removeItem(LOCAL_DB_KEY);
-        teacherPreviewMode = false;
-        syncUI();
-        showToast("Data lokal direset");
+    btnReset?.addEventListener("click", async () => {
+      const sess = loadSession();
+      if (!sess) {
+        showToast("Belum ada akun yang masuk");
+        return;
       }
+      if (!confirm("Reset semua progres bintang akun ini menjadi 0?")) return;
+
+      // 1. Nol-kan bintang di sesi aktif (tanpa menghapus sesi login)
+      sess.stars = emptyStars();
+      saveSession(sess);
+
+      // 2. Nol-kan progres lokal di masing-masing modul
+      [
+        "paud_baca_stars",
+        "nusa_ayo_menulis_v7",
+        "nusa_ayo_berhitung_v3",
+        "nusa_draw_stars", "nusa_draw_done",
+        "nusa_warna_v4_stars", "nusa_warna_v4_done",
+        "nusa_ayo_mengaji_stars",
+        "nusa_ayo_logika_v1",
+        "cache_3bahasa_server"
+      ].forEach((k) => localStorage.removeItem(k));
+
+      // 3. Sinkronkan ke DB lokal & server (jika online)
+      if (sess.role === "siswa") {
+        const db = loadLocalDB();
+        const st = db.students.find((s) => s.id === sess.id);
+        if (st) {
+          st.stars = emptyStars();
+          saveLocalDB(db);
+        }
+        if (IS_ONLINE) {
+          const payload = { action: "save_progress", userId: sess.id };
+          MODULE_IDS.forEach((m) => { payload[m] = 0; });
+          apiCall(payload).catch(() => {});
+        }
+      }
+
+      syncUI();
+      showToast("Progres bintang berhasil direset ke 0 🔄");
     });
 
     document.querySelectorAll(".world-card").forEach((card) => {
@@ -1137,3 +1170,6 @@
     }
   });
 })();
+```[cite: 3]
+
+Jangan lupa di `index.html` ubah `<script src="hub.js?v=19"></script>` jadi `<script src="hub.js?v=20"></script>` biar browser nggak pakai cache lama[cite: 4].
