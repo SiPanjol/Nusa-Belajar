@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NUSA — Dunia Belajar PAUD</title>
+  <link rel="icon" type="image/png" href="assets/icon_nusa.png" />
+  <link rel="apple-touch-icon" href="assets/icon_nusa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="shared/hub.css?v=20" />
+</head>
+<body>
+  <!-- Musik Latar Beranda -->
+  <audio id="bgmHome" src="assets/musik_beranda.mp3" loop preload="auto"></audio>
+
+  <!-- Dekorasi Latar Halus -->
+  <div class="sky-decor" aria-hidden="true">
+    <span class="float-shape s1">☁️</span>
+    <span class="float-shape s2">☁️</span>
+    <span class="float-shape s3">✨</span>
+    <span class="float-shape s4">⭐</span>
+    <span class="float-shape s5">🎈</span>
+    <span class="float-shape s6">🌈</span>
+  </div>
+
+  <!-- Topbar Glassmorphism -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo-badge">
+          <img src="assets/nusa_tk_ceria.png" alt="Logo NUSA" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <span class="brand-fallback" style="display:none;">🌟</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">NUSA Belajar Di TK Ceria</span>
+          <span class="brand-sub">Dunia Belajar PAUD</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <button id="btnTeacherPanel" class="pill-btn pill-teacher hidden" type="button" title="Kembali ke Dashboard Guru" aria-label="Dashboard Guru">
+          <span class="pill-ico">👩‍🏫</span>
+          <span class="pill-txt">Dashboard</span>
+        </button>
+        <button id="btnOpenLogin" class="pill-btn pill-login" type="button" title="Masuk Akun" aria-label="Masuk Akun">
+          <span class="pill-ico">🔑</span>
+          <span class="pill-txt">Masuk</span>
+        </button>
+        <button id="btnLogout" class="pill-btn pill-logout hidden" type="button" title="Keluar / Ganti Akun" aria-label="Logout">
+          <span class="pill-ico">🚪</span>
+          <span class="pill-txt">Keluar</span>
+        </button>
+        <button id="btnMusic" class="pill-btn" type="button" title="Musik Latar" aria-label="Musik Latar">
+          <span class="pill-ico" id="musicIcon">🎵</span>
+          <span class="pill-txt" id="musicLabel">Musik</span>
+        </button>
+        <button id="btnSfx" class="pill-btn is-on" type="button" title="Suara Pemandu" aria-label="Suara Pemandu">
+          <span class="pill-ico" id="sfxIcon">🔊</span>
+          <span class="pill-txt">Suara</span>
+        </button>
+        <button id="btnTrophy" class="star-badge" type="button" title="Koleksi Piala & Bintang" aria-label="Koleksi Piala">
+          <span class="star-ico">⭐</span>
+          <span id="starCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="studentHub" class="hub-container">
+    <!-- Hero Section Premium -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="dot-live"></span>
+          <span>8 Modul Terpadu · Belajar Interaktif</span>
+        </div>
+        <h1 id="heroTitleGuest">Belajar Seru Bersama <span class="hero-accent">NUSA</span>!<br />Main, Coba &amp; Kumpulkan Bintang</h1>
+        <h1 id="heroTitleUser" class="hidden">Halo, <button id="btnEditName" class="name-chip" type="button" title="Klik untuk ganti nama"><span id="childNameDisplay">Teman Kecil</span> <span class="edit-pen">✎</span></button>!<br />Mau main &amp; belajar apa hari ini?</h1>
+        <p class="hero-sub">Pilih satu dunia belajar di bawah ini. Semua dilengkapi suara pemandu Bahasa Indonesia, aktivitas seru, dan hadiah bintang.</p>
+
+        <div id="guestActions" class="hero-cta-row">
+          <button id="btnHeroLogin" class="btn-hero-primary" type="button">🔑 Masuk untuk Mulai Belajar</button>
+        </div>
+
+        <div id="guestHighlights" class="guest-highlights">
+          <div class="gh-pill"><span>🔊</span> Suara Indonesia</div>
+          <div class="gh-pill"><span>🎮</span> 8 Modul Interaktif</div>
+          <div class="gh-pill"><span>🏆</span> Bintang &amp; Piala</div>
+        </div>
+
+        <div id="heroStats" class="hero-stats hidden">
+          <div class="hstat">
+            <span class="hstat-ico">⭐</span>
+            <div>
+              <strong id="heroStars">0</strong>
+              <small>Total Bintang</small>
+            </div>
+          </div>
+          <div class="hstat">
+            <span class="hstat-ico">🏆</span>
+            <div>
+              <strong id="heroTrophies">0 / 5</strong>
+              <small>Piala Terbuka</small>
+            </div>
+          </div>
+          <div class="hstat hstat-progress">
+            <div class="hp-top">
+              <small>Target Bintang Berikutnya</small>
+              <strong id="nextGoalLabel">0 / 20</strong>
+            </div>
+            <div class="hp-track">
+              <div id="heroProgressFill" class="hp-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="mascot-glow"></div>
+        <div class="mascot-ring" style="background:transparent; border:none; box-shadow:none; padding:0;">
+          <img src="assets/icon_nusa.png" alt="Nusa Sahabat Belajar" class="mascot-img" style="background:transparent; border:none; box-shadow:none;" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <div class="mascot-fallback" style="display:none;">🦊</div>
+        </div>
+        <div class="floating-chip chip-1">📖 A–Z</div>
+        <div class="floating-chip chip-2">✏️ Tulis</div>
+        <div class="floating-chip chip-3">🔢 0–20</div>
+        <div class="floating-chip chip-4">🎨 Gambar</div>
+        <div class="floating-chip chip-5">🖌️ Warna</div>
+        <div class="floating-chip chip-6">🕌 Ngaji</div>
+        <div class="floating-chip chip-7">🌍 Bahasa</div>
+        <div class="floating-chip chip-8">🧩 Logika</div>
+      </div>
+    </section>
+
+    <!-- 8 Kartu Dunia -->
+    <section id="worldsSection" class="worlds-section" aria-label="Pilih Modul Belajar">
+      <div class="worlds-grid">
+        <!-- 1. Membaca -->
+        <a class="world-card world-blue" href="modules/nusa-ayo-membaca/index.html" data-module="membaca" data-speak="Ayo Membaca! Belajar huruf A sampai Z dan suku kata.">
+          <div class="wc-top">
+            <span class="wc-tag">11 Materi</span>
+            <span class="wc-star">⭐ <b id="stars-membaca">0</b></span>
+          </div>
+          <div class="wc-body">
+            <div class="wc-icon">📖</div>
+            <div class="wc-info">
+              <h2>Ayo Membaca</h2>
+              <p>Papan huruf A–Z, bunyi fonik, suku kata, hingga Level 10.</p>
+              <div class="wc-chips"><span>A–Z</span><span>Suku Kata</span><span>Level 1–10</span></div>
+            </div>
+          </div>
+          <div class="wc-footer">
+            <div class="wc-progress"><span id="bar-membaca" style="width: 0%;"></span></div>
+            <span class="wc-cta">Mulai Main ➜</span>
+          </div>
+        </a>
+
+        <!-- 2. Menulis -->
+        <a class="world-card world-green" href="modules/nusa-ayo-menulis/index.html" data-module="menulis" data-speak="Ayo Menulis! Latihan garis, huruf, angka, dan dikte.">
+          <div class="wc-top">
+            <span class="wc-tag">11 Materi</span>
+            <span class="wc-star">⭐ <b id="stars-menulis">0</b></span>
+          </div>
+          <div class="wc-body">
+            <div class="wc-icon">✏️</div>
+            <div class="wc-info">
+              <h2>Ayo Menulis</h2>
+              <p>Pra-menulis, huruf besar/kecil, angka, kata, dan mode dikte.</p>
+              <div class="wc-chips"><span>Pra-Menulis</span><span>Huruf</span><span>Dikte</span></div>
+            </div>
+          </div>
+          <div class="wc-footer">
+            <div class="wc-progress"><span id="bar-menulis" style="width: 0%;"></span></div>
+            <span class="wc-cta">Mulai Main ➜</span>
+          </div>
+        </a>
+
+        <!-- 3. Berhitung -->
+        <a class="world-card world-orange" href="modules/nusa-ayo-berhitung/index.html" data-module="berhitung" data-speak="Ayo Berhitung! Kenali angka nol sampai dua puluh dan hitung seru.">
+          <div class="wc-top">
+            <span class="wc-tag">11 Materi</span>
+            <span class="wc-star">⭐ <b id="stars-berhitung">0</b></span>
+          </div>
+          <div class="wc-body">
+            <div class="wc-icon">🔢</div>
+            <div class="wc-info">
+              <h2>Ayo Berhitung</h2>
+              <p>Papan angka 0–20 dan latihan berhitung bertahap Level 1–10.</p>
+              <div class="wc-chips"><span>Angka 0–20</span><span>Hitung</span><span>Level 1–10</span></div>
+            </div>
+          </div>
+          <div class="wc-footer">
+            <div class="wc-progress"><span id="bar-berhitung" style="width: 0%;"></span></div>
+            <span class="wc-cta">Mulai Main ➜</span>
+          </div>
+        </a>
+
+        <!-- 4. Menggambar -->
+        <a class="world-card world-purple" href="modules/nusa-ayo-menggambar/index.html" data-module="menggambar" data-speak="Ayo Menggambar! Belajar menggambar langkah demi langkah.">
+          <div class="wc-top">
+            <span class="wc-tag">11 Materi</span>
+            <span class="wc-star">⭐ <b id="stars-menggambar">0</b></span>
+          </div>
+          <div class="wc-body">
+            <div class="wc-icon">🎨</div>
+            <div class="wc-info">
+              <h2>Ayo Menggambar</h2>
+              <p>Bentuk dasar &amp; panduan menggambar kreatif Level 1–10.</p>
+              <div class="wc-chips"><span>Bentuk Dasar</span><span>Kreatif</span><span>Level 1–10</span></div>
+            </div>
+          </div>
+          <div class="wc-footer">
+            <div class="wc-progress"><span id="bar-menggambar" style="width: 0%;"></span></div>
+            <span class="wc-cta">Mulai Main ➜</span>
+          </div>
+        </a>
+
+        <!-- 5. Mewarnai -->
+        <a class="world-card world-pink" href="modules/nusa-ayo-mewarnai/index.html" data-module="mewarnai" data-speak="Ayo Mewarnai! Warnai gambar seru dengan kuas warna-warni.">
+          <div class="wc-top">
+            <span class="wc-tag">4 Level</span>
+            <span class="wc-star">⭐ <b id="stars-mewarnai">0</b></span>
+          </div>
+          <div class="wc-body">
+            <div class="wc-icon">🖌️</div>
+            <div class="wc-info">
+              <h2>Ayo Mewarnai</h2>
+              <p>Mewarnai template bertahap dengan kuas dan campuran warna.</p>
+              <div class="wc-chips"><span>Kuas</span><span>Campur Warna</span><span>Level 1–4</span></div>
+            </div>
+          </div>
+          <div class="wc-footer">
+            <div class="wc-progress"><span id="bar-mewarnai" style="width: 0%;"></span></div>
+            <span class="wc-cta">Mulai Main ➜</span>
+          </div>
+        </a>
+
+        <!-- 6. Mengaji -->
+        <a class="world-card world-teal" href="modules/nusa-ayo-mengaji/index.html" data-module="mengaji" data-speak="Ayo Mengaji! Belajar huruf hijaiyah dan doa harian.">
+          <div class="wc-top">
+            <span class="wc-tag">11 Materi</span>
+            <span class="wc-star">⭐ <b id="stars-mengaji">0</b></span>
+          </div>
+          <div class="wc-body">
+            <div class="wc-icon">🕌</div>
+            <div class="wc-info">
+              <h2>Ayo Mengaji</h2>
+              <p>Huruf hijaiyah, audio pelafalan, dan doa harian anak.</p>
+              <div class="wc-chips"><span>Hijaiyah</span><span>Doa Harian</span><span>Level 1–10</span></div>
+            </div>
+          </div>
+          <div class="wc-footer">
+            <div class="wc-progress"><span id="bar-mengaji" style="width: 0%;"></span></div>
+            <span class="wc-cta">Mulai Main ➜</span>
+          </div>
+        </a>
+
+        <!-- 7. Belajar 4 Bahasa -->
+        <a class="world-card world-indigo" href="modules/nusa-ayo-belajar-4-bahasa/index.html" data-module="bahasa" data-speak="Ayo Belajar 4 Bahasa! Indonesia, Inggris, Jawa, dan Arab.">
+          <div class="wc-top">
+            <span class="wc-tag">4 Bahasa</span>
+            <span class="wc-star">⭐ <b id="stars-bahasa">0</b></span>
+          </div>
+          <div class="wc-body">
+            <div class="wc-icon">🌍</div>
+            <div class="wc-info">
+              <h2>Belajar 4 Bahasa</h2>
+              <p>Kosakata dasar Indonesia, Inggris, Jawa, dan Arab.</p>
+              <div class="wc-chips"><span>ID &amp; EN</span><span>Jawa</span><span>Arab</span></div>
+            </div>
+          </div>
+          <div class="wc-footer">
+            <div class="wc-progress"><span id="bar-bahasa" style="width: 0%;"></span></div>
+            <span class="wc-cta">Mulai Main ➜</span>
+          </div>
+        </a>
+
+        <!-- 8. Ayo Logika & Puzzle -->
+        <a class="world-card world-cyan" href="modules/nusa-ayo-logika/index.html" data-module="logika" data-speak="Ayo Logika dan Puzzle! Latih fokus, pola, bayangan, dan ingat gambar.">
+          <div class="wc-top">
+            <span class="wc-tag">11 Materi</span>
+            <span class="wc-star">⭐ <b id="stars-logika">0</b></span>
+          </div>
+          <div class="wc-body">
+            <div class="wc-icon">🧩</div>
+            <div class="wc-info">
+              <h2>Ayo Logika &amp; Puzzle</h2>
+              <p>Cari yang beda, bayangan, pola, ingat gambar, hingga sebab-akibat.</p>
+              <div class="wc-chips"><span>Memory Card</span><span>Pola</span><span>Level 1–10</span></div>
+            </div>
+          </div>
+          <div class="wc-footer">
+            <div class="wc-progress"><span id="bar-logika" style="width: 0%;"></span></div>
+            <span class="wc-cta">Mulai Main ➜</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Info Singkat untuk Orang Tua & Guru -->
+    <section id="parentsInfoSection" class="info-strip" aria-label="Keunggulan untuk Orang Tua dan Guru">
+      <div class="info-strip-head">
+        <h3>Untuk Orang Tua &amp; Guru</h3>
+        <p>Dirancang ramah anak usia dini dan praktis dipakai di rumah maupun di kelas.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="info-ico ic-green">🛡️</div>
+          <div>
+            <h4>Aman Tanpa Iklan</h4>
+            <p>Antarmuka bersih dan fokus pada aktivitas belajar tanpa gangguan iklan atau tautan luar.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="info-ico ic-blue">📶</div>
+          <div>
+            <h4>Belajar Bertahap</h4>
+            <p>Materi disusun dari dasar hingga Level 10 agar sesuai ritme belajar masing-masing anak.</p>
+          </div>
+        </article>
+        <article class="info-card">
+          <div class="info-ico ic-purple">📊</div>
+          <div>
+            <h4>Pantau Progres Siswa</h4>
+            <p>Akun Guru dilengkapi dashboard untuk mengelola siswa, izin modul, dan rekap bintang kelas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="hub-footer">
+      <p><strong>NUSA Dunia Belajar PAUD</strong> · Progres tersimpan otomatis di perangkat ini</p>
+      <div class="footer-links">
+        <button id="btnParentGuide" class="link-btn" type="button">ℹ️ Panduan Orang Tua</button>
+        <span class="sep">•</span>
+        <button id="btnReset" class="link-btn link-danger" type="button">↺ Reset Progres</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Dashboard Guru / Admin -->
+  <main id="teacherDashboard" class="hub-container teacher-dash hidden">
+    <section class="td-hero">
+      <div class="td-hero-copy">
+        <span id="tdBadge" class="td-badge">👩‍🏫 Panel Guru</span>
+        <h1 id="tdTitle">Dashboard Kelas NUSA</h1>
+        <p id="tdSubtitle">Kelola akun siswa bimbingan Anda, atur izin akses modul, dan pantau perolehan bintang.</p>
+      </div>
+      <div class="td-hero-actions">
+        <button id="btnPreviewStudent" class="btn-td-secondary" type="button">🧒 Lihat Mode Anak</button>
+        <button id="btnRefreshRekap" class="btn-td-primary" type="button">🔄 Muat Ulang</button>
+      </div>
+    </section>
+
+    <section class="td-stats">
+      <div id="tdStatGuruCard" class="td-stat-card hidden">
+        <span class="td-stat-ico">👩‍🏫</span>
+        <div>
+          <strong id="tdTotalTeachers">0</strong>
+          <small>Total Guru Aktif</small>
+        </div>
+      </div>
+      <div class="td-stat-card">
+        <span class="td-stat-ico">👥</span>
+        <div>
+          <strong id="tdTotalStudents">0</strong>
+          <small id="tdTotalStudentsLabel">Siswa Bimbingan</small>
+        </div>
+      </div>
+      <div class="td-stat-card">
+        <span class="td-stat-ico">⭐</span>
+        <div>
+          <strong id="tdTotalStars">0</strong>
+          <small>Total Bintang</small>
+        </div>
+      </div>
+      <div class="td-stat-card">
+        <span class="td-stat-ico">📈</span>
+        <div>
+          <strong id="tdAvgStars">0</strong>
+          <small>Rata-rata Bintang / Siswa</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel Kelola Akun Admin -->
+    <section id="adminAccountPanel" class="td-panel hidden">
+      <div class="td-panel-head">
+        <h2>🛡️ Kelola Akun Admin</h2>
+        <p>Data admin: Nama, Username, Password, dan Email.</p>
+      </div>
+      <form id="addAdminForm" class="add-admin-grid">
+        <input id="newAdminName" class="form-input" type="text" maxlength="40" placeholder="Nama admin" required autocomplete="off" />
+        <input id="newAdminUsername" class="form-input" type="text" maxlength="24" placeholder="Username (tanpa spasi)" required autocomplete="off" />
+        <input id="newAdminPassword" class="form-input" type="password" minlength="4" maxlength="32" placeholder="Password" required autocomplete="new-password" />
+        <input id="newAdminEmail" class="form-input" type="email" maxlength="60" placeholder="Email admin" required autocomplete="off" />
+        <button type="submit" class="btn-save btn-add-siswa">+ Tambah Admin</button>
+      </form>
+      <div id="adminList" class="rekap-list td-rekap-list" style="margin-top:14px;">
+        <p class="rekap-empty">Memuat data admin...</p>
+      </div>
+    </section>
+
+    <!-- Panel Kelola Guru -->
+    <section id="adminTeacherPanel" class="td-panel hidden">
+      <div class="td-panel-head">
+        <h2>👩‍🏫 Kelola Akun Guru</h2>
+        <p>Data guru: Nama Lengkap, Username, Password, dan Kelas.</p>
+      </div>
+      <form id="addTeacherForm" class="add-teacher-grid">
+        <select id="newTeacherAvatar" class="form-input avatar-select" aria-label="Avatar Guru">
+          <option value="👩‍🏫">👩‍🏫</option>
+          <option value="👨‍🏫">👨‍🏫</option>
+          <option value="🧑‍🏫">🧑‍🏫</option>
+        </select>
+        <input id="newTeacherName" class="form-input" type="text" maxlength="50" placeholder="Nama lengkap guru" required autocomplete="off" />
+        <input id="newTeacherUsername" class="form-input" type="text" maxlength="24" placeholder="Username (tanpa spasi)" required autocomplete="off" />
+        <input id="newTeacherPassword" class="form-input" type="password" minlength="4" maxlength="32" placeholder="Password" required autocomplete="new-password" />
+        <input id="newTeacherKelas" class="form-input" type="text" maxlength="24" placeholder="Kelas (mis. TK A)" required autocomplete="off" />
+        <button type="submit" class="btn-save btn-add-siswa">+ Tambah Guru</button>
+      </form>
+      <div id="teacherList" class="rekap-list td-rekap-list" style="margin-top:14px;">
+        <p class="rekap-empty">Memuat data guru...</p>
+      </div>
+    </section>
+
+    <!-- Panel Tambah Siswa -->
+    <section class="td-panel">
+      <div class="td-panel-head">
+        <h2>➕ Tambah Siswa Baru</h2>
+        <p id="addStudentHint">Centang modul yang boleh diakses siswa. Jika tidak dicentang, modul akan terkunci.</p>
+      </div>
+      <form id="addStudentForm" class="add-student-grid">
+        <select id="newStudentAvatar" class="form-input avatar-select" aria-label="Avatar">
+          <option value="👧">👧</option>
+          <option value="👦">👦</option>
+          <option value="🧒">🧒</option>
+          <option value="🦊">🦊</option>
+          <option value="🐼">🐼</option>
+          <option value="🌟">🌟</option>
+        </select>
+        <input id="newStudentName" class="form-input" type="text" maxlength="50" placeholder="Nama lengkap siswa" required autocomplete="off" />
+        <input id="newStudentUsername" class="form-input" type="text" maxlength="24" placeholder="Username (tanpa spasi)" required autocomplete="off" />
+        <input id="newStudentPassword" class="form-input" type="password" minlength="4" maxlength="32" placeholder="Password" required autocomplete="new-password" />
+        <select id="newStudentGuru" class="form-input hidden" aria-label="Nama Guru">
+          <option value="">Pilih Nama Guru...</option>
+        </select>
+        <div class="akses-box">
+          <div class="akses-title">Izin Akses Modul Siswa (centang yang diperbolehkan)</div>
+          <div id="newAksesCheckboxes" class="akses-grid">
+            <label class="akses-chip"><input type="checkbox" value="membaca" checked /> 📖 Membaca</label>
+            <label class="akses-chip"><input type="checkbox" value="menulis" checked /> ✏️ Menulis</label>
+            <label class="akses-chip"><input type="checkbox" value="berhitung" checked /> 🔢 Berhitung</label>
+            <label class="akses-chip"><input type="checkbox" value="menggambar" checked /> 🎨 Menggambar</label>
+            <label class="akses-chip"><input type="checkbox" value="mewarnai" /> 🖌️ Mewarnai</label>
+            <label class="akses-chip"><input type="checkbox" value="mengaji" /> 🕌 Mengaji</label>
+            <label class="akses-chip"><input type="checkbox" value="bahasa" /> 🌍 4 Bahasa</label>
+            <label class="akses-chip"><input type="checkbox" value="logika" /> 🧩 Logika</label>
+          </div>
+        </div>
+        <button type="submit" class="btn-save btn-add-siswa">+ Tambah</button>
+      </form>
+    </section>
+
+    <!-- Panel Daftar Siswa & Rekap Bintang -->
+    <section class="td-panel">
+      <div class="td-panel-head">
+        <h2>📊 Daftar Siswa &amp; Rekap Bintang</h2>
+        <p id="rekapSubtitle">Rincian perolehan bintang dan izin akses untuk seluruh 8 modul belajar.</p>
+      </div>
+      <div id="studentRekapList" class="rekap-list td-rekap-list">
+        <p class="rekap-empty">Memuat data siswa...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Edit Nama Anak -->
+  <div id="nameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="nameModalTitle">👋 Siapa Namamu?</h3>
+        <button class="modal-close" type="button" data-close="nameModal" aria-label="Tutup">✖</button>
+      </div>
+      <p class="modal-sub">Tulis nama panggilan supaya NUSA bisa menyapa lebih akrab.</p>
+      <form id="nameForm" class="name-form">
+        <input id="nameInput" type="text" maxlength="20" placeholder="Contoh: Syihab atau Elena" autocomplete="off" />
+        <button type="submit" class="btn-save">Simpan Nama</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Koleksi Piala -->
+  <div id="trophyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="trophyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="trophyTitle">🏆 Koleksi Piala</h3>
+        <button class="modal-close" type="button" data-close="trophyModal" aria-label="Tutup">✖</button>
+      </div>
+      <p class="modal-sub">Kumpulkan bintang dari semua modul untuk membuka piala keren!</p>
+      <div id="trophyGrid" class="trophy-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal Panduan Orang Tua -->
+  <div id="guideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="guideTitle">👨‍👩‍👧 Panduan Orang Tua &amp; Guru</h3>
+        <button class="modal-close" type="button" data-close="guideModal" aria-label="Tutup">✖</button>
+      </div>
+      <div class="guide-list">
+        <div class="guide-item">
+          <span>1️⃣</span>
+          <div>
+            <strong>Mulai Santai (10–15 Menit)</strong>
+            <p>Ajak anak memilih modul yang diizinkan terlebih dahulu agar belajar terasa seperti bermain.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span>2️⃣</span>
+          <div>
+            <strong>Aktifkan Suara Pemandu</strong>
+            <p>Tekan tombol <b>Suara</b> di kanan atas untuk mengaktifkan narasi Bahasa Indonesia (TTS perangkat).</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span>3️⃣</span>
+          <div>
+            <strong>Atur Izin Akses Modul</strong>
+            <p>Guru atau Admin dapat mencentang modul mana saja yang boleh dibuka oleh setiap akun siswa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layar Login -->
+  <div id="loginOverlay" class="login-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-card" style="position:relative;">
+      <button id="btnCloseLogin" class="modal-close" type="button" data-close="loginOverlay" aria-label="Tutup" style="position:absolute;top:16px;right:16px;">✖</button>
+      <div class="login-head">
+        <img src="assets/icon_nusa.png" alt="NUSA" class="login-mascot" onerror="this.style.display='none';" />
+        <h2 id="loginTitle">Halo, Adik Pintar! 👋</h2>
+        <p id="loginBackendStatus" class="backend-pill">Mode Lokal (Offline)</p>
+      </div>
+
+      <div class="login-tabs" role="tablist">
+        <button id="tabStudent" class="login-tab active" type="button" role="tab" aria-selected="true">🧒 Masuk Anak</button>
+        <button id="tabTeacher" class="login-tab" type="button" role="tab" aria-selected="false">👩‍🏫 Guru / Admin</button>
+      </div>
+
+      <form id="studentLoginForm" class="login-form">
+        <label class="form-label" for="studentUsername">Username</label>
+        <input id="studentUsername" class="form-input" type="text" maxlength="24" placeholder="Masukkan username siswa" autocapitalize="none" autocorrect="off" spellcheck="false" required autocomplete="username" />
+
+        <label class="form-label" for="studentPassword">Password</label>
+        <input id="studentPassword" class="form-input" type="password" maxlength="32" placeholder="Masukkan password" required autocomplete="current-password" />
+
+        <p id="studentLoginError" class="form-error hidden"></p>
+        <button type="submit" class="btn-login-submit">🚀 Mulai Belajar</button>
+      </form>
+
+      <form id="teacherLoginForm" class="login-form hidden">
+        <label class="form-label" for="teacherUsername">Username / Email</label>
+        <input id="teacherUsername" class="form-input" type="text" maxlength="60" placeholder="Username guru atau admin" autocapitalize="none" autocorrect="off" spellcheck="false" required autocomplete="username" />
+
+        <label class="form-label" for="teacherPassword">Password</label>
+        <input id="teacherPassword" class="form-input" type="password" maxlength="32" placeholder="Masukkan password" required autocomplete="current-password" />
+
+        <p id="teacherLoginError" class="form-error hidden"></p>
+        <button type="submit" class="btn-login-submit btn-teacher-submit">👩‍🏫 Masuk Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit Akun -->
+  <div id="editUserModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editUserModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editUserModalTitle">✏️ Edit Akun</h3>
+        <button class="modal-close" type="button" data-close="editUserModal" aria-label="Tutup">✖</button>
+      </div>
+      <form id="editUserForm" class="login-form" style="margin-top:6px;">
+        <input id="editUserId" type="hidden" />
+        <input id="editUserRole" type="hidden" />
+
+        <div id="editAvatarGroup">
+          <label class="form-label" for="editUserAvatar">Avatar</label>
+          <select id="editUserAvatar" class="form-input"></select>
+        </div>
+
+        <label class="form-label" for="editUserName">Nama Lengkap</label>
+        <input id="editUserName" class="form-input" type="text" maxlength="50" required autocomplete="off" />
+
+        <label class="form-label" for="editUserUsername">Username (tanpa spasi)</label>
+        <input id="editUserUsername" class="form-input" type="text" maxlength="24" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+
+        <label class="form-label" for="editUserPassword">Password Baru <small style="font-weight:600;color:#64748b;">(kosongkan jika tidak diubah)</small></label>
+        <input id="editUserPassword" class="form-input" type="text" maxlength="32" placeholder="Minimal 4 karakter" autocomplete="new-password" />
+
+        <div id="editEmailGroup" class="hidden">
+          <label class="form-label" for="editUserEmail">Email</label>
+          <input id="editUserEmail" class="form-input" type="email" maxlength="60" autocomplete="off" />
+        </div>
+
+        <div id="editKelasGroup" class="hidden">
+          <label class="form-label" for="editUserKelas">Kelas</label>
+          <input id="editUserKelas" class="form-input" type="text" maxlength="24" placeholder="mis. TK A" autocomplete="off" />
+        </div>
+
+        <div id="editGuruGroup" class="hidden">
+          <label class="form-label" for="editUserGuru">Nama Guru Penanggung Jawab</label>
+          <select id="editUserGuru" class="form-input"></select>
+        </div>
+
+        <div id="editAksesGroup" class="hidden">
+          <label class="form-label">Izin Akses Modul</label>
+          <div id="editAksesCheckboxes" class="akses-grid">
+            <label class="akses-chip"><input type="checkbox" value="membaca" /> 📖 Membaca</label>
+            <label class="akses-chip"><input type="checkbox" value="menulis" /> ✏️ Menulis</label>
+            <label class="akses-chip"><input type="checkbox" value="berhitung" /> 🔢 Berhitung</label>
+            <label class="akses-chip"><input type="checkbox" value="menggambar" /> 🎨 Menggambar</label>
+            <label class="akses-chip"><input type="checkbox" value="mewarnai" /> 🖌️ Mewarnai</label>
+            <label class="akses-chip"><input type="checkbox" value="mengaji" /> 🕌 Mengaji</label>
+            <label class="akses-chip"><input type="checkbox" value="bahasa" /> 🌍 4 Bahasa</label>
+            <label class="akses-chip"><input type="checkbox" value="logika" /> 🧩 Logika</label>
+          </div>
+        </div>
+
+        <div class="modal-actions" style="margin-top:8px;">
+          <button type="button" class="btn-cancel" data-close="editUserModal">Batal</button>
+          <button type="submit" class="btn-save">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js?v=19"></script>
+  <script src="hub.js?v=19"></script>
+</body>
+</html>
