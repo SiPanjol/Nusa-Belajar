@@ -1,0 +1,66 @@
+[
+  {
+    "judul": "Bola Merah Budi",
+    "cerita": "Budi punya bola merah. Budi main bola di taman.",
+    "kalimat_pisah": [
+      "Budi punya bola merah.",
+      "Budi main bola di taman."
+    ],
+    "emoji": "⚽",
+    "tanya": "Siapa yang punya bola?",
+    "opsi": [
+      "Budi",
+      "Siti",
+      "Rina"
+    ],
+    "jawab": "Budi"
+  },
+  {
+    "judul": "Kucing Kecil Siti",
+    "cerita": "Siti punya kucing lucu. Kucing itu suka minum susu.",
+    "kalimat_pisah": [
+      "Siti punya kucing lucu.",
+      "Kucing itu suka minum susu."
+    ],
+    "emoji": "🐱",
+    "tanya": "Apa yang suka diminum kucing?",
+    "opsi": [
+      "Susu",
+      "Kopi",
+      "Teh"
+    ],
+    "jawab": "Susu"
+  },
+  {
+    "judul": "Sepeda Baru Dani",
+    "cerita": "Ayah beli sepeda baru untuk Dani. Dani senang naik sepeda di pagi hari.",
+    "kalimat_pisah": [
+      "Ayah beli sepeda baru untuk Dani.",
+      "Dani senang naik sepeda di pagi hari."
+    ],
+    "emoji": "🚲",
+    "tanya": "Kapan Dani naik sepeda?",
+    "opsi": [
+      "Pagi hari",
+      "Malam hari",
+      "Hujan"
+    ],
+    "jawab": "Pagi hari"
+  },
+  {
+    "judul": "Bunga di Kebun Ibu",
+    "cerita": "Ibu menanam bunga di kebun. Setiap pagi ibu menyiram bunga itu.",
+    "kalimat_pisah": [
+      "Ibu menanam bunga di kebun.",
+      "Setiap pagi ibu menyiram bunga itu."
+    ],
+    "emoji": "🌸",
+    "tanya": "Apa yang ditanam ibu?",
+    "opsi": [
+      "Bunga",
+      "Padi",
+      "Batu"
+    ],
+    "jawab": "Bunga"
+  }
+]

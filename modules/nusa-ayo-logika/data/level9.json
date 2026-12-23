@@ -1,0 +1,102 @@
+[
+  {
+    "tanya": "Kalau turun hujan deras, jalanan menjadi...",
+    "ikon": "🌧️",
+    "opsi": [
+      "Basah",
+      "Kering",
+      "Panas"
+    ],
+    "jawaban": "Basah"
+  },
+  {
+    "tanya": "Kalau tangan kotor, kita harus...",
+    "ikon": "🖐️",
+    "opsi": [
+      "Cuci tangan",
+      "Tidur",
+      "Makan langsung"
+    ],
+    "jawaban": "Cuci tangan"
+  },
+  {
+    "tanya": "Kalau es batu dibiarkan di luar, es akan...",
+    "ikon": "🧊",
+    "opsi": [
+      "Mencair",
+      "Terbang",
+      "Menyala"
+    ],
+    "jawaban": "Mencair"
+  },
+  {
+    "tanya": "Kalau kita rajin menyiram tanaman, tanaman akan...",
+    "ikon": "🌱",
+    "opsi": [
+      "Tumbuh subur",
+      "Hilang",
+      "Meledak"
+    ],
+    "jawaban": "Tumbuh subur"
+  },
+  {
+    "tanya": "Kalau lampu dimatikan malam hari, ruangan jadi...",
+    "ikon": "💡",
+    "opsi": [
+      "Gelap",
+      "Silau",
+      "Berair"
+    ],
+    "jawaban": "Gelap"
+  },
+  {
+    "tanya": "Kalau perut terasa lapar, sebaiknya kita...",
+    "ikon": "😋",
+    "opsi": [
+      "Makan",
+      "Mandi",
+      "Menyanyi"
+    ],
+    "jawaban": "Makan"
+  },
+  {
+    "tanya": "Kalau baterai mainan habis, mainan akan...",
+    "ikon": "🔋",
+    "opsi": [
+      "Mati",
+      "Lari cepat",
+      "Membesar"
+    ],
+    "jawaban": "Mati"
+  },
+  {
+    "tanya": "Kalau kita mengantuk, waktunya kita...",
+    "ikon": "🥱",
+    "opsi": [
+      "Tidur",
+      "Berlari",
+      "Melompat"
+    ],
+    "jawaban": "Tidur"
+  },
+  {
+    "tanya": "Kalau langit mendung hitam, biasanya akan...",
+    "ikon": "⛈️",
+    "opsi": [
+      "Hujan",
+      "Salju",
+      "Panas terik"
+    ],
+    "jawaban": "Hujan"
+  },
+  {
+    "tanya": "Kalau matahari terbit di pagi hari, suasana jadi...",
+    "ikon": "🌅",
+    "opsi": [
+      "Terang",
+      "Gelap gulita",
+      "Beku"
+    ],
+    "jawaban": "Terang"
+  }
+]

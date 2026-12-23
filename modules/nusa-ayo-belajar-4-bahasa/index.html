@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NUSA Belajar 4 Bahasa</title>
+  <meta name="description" content="Aplikasi belajar 4 bahasa interaktif untuk anak TK: Bahasa Indonesia, Inggris, Jawa sehari-hari, dan Arab dasar (44 level).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://belajarbahasa.tkceria.biz.id/">
+  <meta property="og:title" content="NUSA Belajar 4 Bahasa di TK Ceria">
+  <meta property="og:description" content="Belajar Bahasa Indonesia, Inggris, Jawa sehari-hari, dan Arab dasar secara seru untuk anak TK — dilengkapi suara pemandu, musik beranda, dan 44 level!">
+  <meta property="og:image" content="https://belajarbahasa.tkceria.biz.id/og_nusa_tk_ceria.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NUSA Belajar 4 Bahasa di TK Ceria">
+  <meta name="twitter:description" content="Belajar 4 bahasa interaktif untuk anak TK — 44 level seru!">
+  <meta name="twitter:image" content="https://belajarbahasa.tkceria.biz.id/og_nusa_tk_ceria.jpg">
+  <link rel="icon" type="image/png" href="../../assets/icon_nusa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=22">
+  <script src="../../config.js?v=20"></script>
+  <script src="../../shared/progress_sync.js?v=20"></script>
+  <script>window.checkNusaAccess('bahasa', '../../index.html');</script>
+  <style>
+    #loginScreen, #btnMasukTop, #btnKeluarTop { display: none !important; }
+  </style>
+</head>
+<body>
+<audio id="bgMusic" src="../../assets/musik_beranda.mp3" loop preload="auto"></audio>
+
+<div id="syncToast" class="sync-toast">☁️ Menyinkronkan data dengan server...</div>
+
+<div class="tablet-shell">
+  <div class="tablet-screen">
+
+    <!-- ==================== 1. DASHBOARD GURU & ADMIN (TIDAK DIPAKAI - DIALIHKAN KE HUB) ==================== -->
+    <div id="staffDashboard" class="dashboard-layout" style="display:none;">
+      <aside class="sidebar">
+        <div>
+          <div class="sidebar-brand">
+            <div class="brand-avatar">🤖</div>
+            <div>
+              <div class="brand-text-title">Panel Guru</div>
+              <div class="brand-text-sub">4 Bahasa</div>
+            </div>
+          </div>
+          <nav class="nav-list">
+            <button class="nav-item active" id="navHome" onclick="bukaMenuStaff('home', this)"><span>🏠</span> Beranda</button>
+            <button class="nav-item" id="navClass" onclick="bukaMenuStaff('class', this)"><span>👥</span> Data Siswa</button>
+            <button class="nav-item" id="navHistory" onclick="bukaMenuStaff('history', this)"><span>📜</span> Riwayat</button>
+            <button class="nav-item" id="navReports" onclick="bukaMenuStaff('reports', this)"><span>📊</span> Rekap Nilai</button>
+            <button class="nav-item" id="navLessons" onclick="masukModePratinjau()"><span>🎮</span> Uji Soal</button>
+            <button class="nav-item" id="navGuru" onclick="bukaMenuStaff('guru', this)" style="display:none;"><span>👩‍🏫</span> Data Guru</button>
+          </nav>
+        </div>
+        <div class="sidebar-bottom">
+          <button class="nav-item" onclick="sinkronkanDariServer(true)"><span>🔄</span> Segarkan</button>
+          <button class="nav-item" id="navSettings" onclick="bukaMenuStaff('settings', this)"><span>⚙️</span> Pengaturan</button>
+          <button class="nav-item" onclick="logout()" style="color:#c95d5b;"><span>🚪</span> Keluar</button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <div id="viewStaffHome"><div id="overviewCardsGrid"></div><div id="smartActionsList"></div></div>
+        <div id="viewStaffClass" style="display:none;"><tbody id="tabelSiswaBody"></tbody></div>
+        <div id="viewStaffHistory" style="display:none;"><select id="filterLogSiswa"></select><select id="filterLogBahasa"></select><tbody id="tabelRiwayatBody"></tbody></div>
+        <div id="viewStaffReports" style="display:none;"><select id="filterBahasaRekap"></select><tbody id="tabelRekapBody"></tbody></div>
+        <div id="viewStaffGuru" style="display:none;"><tbody id="tabelGuruBody"></tbody></div>
+        <div id="viewStaffSettings" style="display:none;"><input type="text" id="inputGasApiUrl"></div>
+      </main>
+    </div>
+
+    <!-- ==================== 2. DASHBOARD ANAK (TERHUBUNG KE HUB NUSA) ==================== -->
+    <div id="studentApp" class="kid-world" style="display:flex;">
+      <header class="nusa-topbar">
+        <div class="nusa-brand" onclick="bukaBerandaAnak()">
+          <div class="nusa-logo-badge"><img src="../../assets/logo_nusa.png" alt="Logo NUSA" class="nusa-img-icon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><svg class="nusa-svg-fb" width="28" height="28" viewBox="0 0 64 64" style="display:none;"><circle cx="32" cy="34" r="22" fill="#06d6a0"/><circle cx="24" cy="29" r="4" fill="#fff"/><circle cx="40" cy="29" r="4" fill="#fff"/><circle cx="25" cy="29" r="2" fill="#1e293b"/><circle cx="41" cy="29" r="2" fill="#1e293b"/><path d="M24 41 Q32 48 40 41" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="32,6 26,16 38,16" fill="#ffd166"/></svg></div>
+          <div>
+            <div class="nusa-brand-title">NUSA Belajar</div>
+            <div class="nusa-brand-sub" id="studentHeaderSub">Petualangan 4 Bahasa</div>
+          </div>
+        </div>
+
+        <div class="nusa-topbar-actions">
+          <button id="btnBackDashboard" class="tb-pill tb-indigo" onclick="kembaliKeDashboardStaff()" style="display:none;">← Guru</button>
+          <button id="btnModeBebas" class="tb-pill tb-amber" onclick="toggleModeBebas()" style="display:none;">🔓 Bebas</button>
+          <button id="btnMasukTop" class="tb-pill tb-masuk" onclick="bukaModalLogin()" style="display:none;">🔐 Masuk</button>
+          <button id="btnKeluarTop" class="tb-pill tb-keluar" onclick="logout()" style="display:none;">🚪 Keluar</button>
+          <button id="btnMusikBeranda" class="tb-pill tb-musik" onclick="toggleMusikBeranda()">🎵 Musik</button>
+          <button class="tb-pill tb-suara" onclick="sapaMaskotNusa()">🔊 Suara</button>
+          <div class="tb-pill tb-star" id="kidTotalStarsTop">⭐ 0</div>
+          <a href="../../index.html" class="tb-pill tb-beranda" aria-label="Kembali ke Hub NUSA" title="Menu Utama" style="text-decoration:none;">🏠 Hub</a>
+        </div>
+      </header>
+
+      <div class="kid-scroll-area">
+        <!-- HOME HUB 4 BAHASA -->
+        <div id="kidHomeView">
+          <section class="nusa-hero-card">
+            <div class="hero-left">
+              <div class="hero-status-pill">
+                <span class="hero-dot"></span> 4 Bahasa Terpadu • 44 Materi Interaktif
+              </div>
+              <h1 class="hero-greeting">
+                Halo, <span class="hero-name-pill" id="heroStudentName">Adik</span> 👋!
+              </h1>
+              <div class="hero-question">Mau main &amp; belajar bahasa apa hari ini?</div>
+              <p class="hero-desc">
+                Pilih satu bahasa di bawah ini. Semua dilengkapi suara pemandu Bahasa Indonesia, aktivitas seru, dan hadiah bintang.
+              </p>
+
+              <div class="hero-stats-row">
+                <div class="hero-stat-card">
+                  <div class="hero-stat-icon">⭐</div>
+                  <div>
+                    <div class="hero-stat-val" id="heroTotalStars">0</div>
+                    <div class="hero-stat-lbl">Total Bintang</div>
+                  </div>
+                </div>
+                <div class="hero-stat-card">
+                  <div class="hero-stat-icon">🏆</div>
+                  <div>
+                    <div class="hero-stat-val" id="heroTrophyCount">0 / 4</div>
+                    <div class="hero-stat-lbl">Piala Terbuka</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-progress-wrap">
+                <div class="hero-progress-top">
+                  <span>Target Bintang Berikutnya</span>
+                  <span id="heroProgressLabel">0 / 20</span>
+                </div>
+                <div class="hero-progress-track">
+                  <div class="hero-progress-fill" id="heroProgressBar" style="width:0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <div class="hero-mascot-ring">
+                <div class="hero-mascot-circle" onclick="sapaMaskotNusa()"><img src="../../assets/icon_nusa.png" alt="NUSA" class="nusa-img-hero" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><svg class="nusa-svg-fb" width="78" height="78" viewBox="0 0 64 64" style="display:none;"><circle cx="32" cy="34" r="24" fill="#06d6a0"/><circle cx="24" cy="29" r="4.5" fill="#fff"/><circle cx="40" cy="29" r="4.5" fill="#fff"/><circle cx="25" cy="29" r="2.2" fill="#1e293b"/><circle cx="41" cy="29" r="2.2" fill="#1e293b"/><path d="M23 41 Q32 49 41 41" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linecap="round"/><polygon points="32,4 25,16 39,16" fill="#ffd166"/><circle cx="13" cy="22" r="5" fill="#05b384"/><circle cx="51" cy="22" r="5" fill="#05b384"/></svg></div>
+                <span class="float-chip chip-1">🇮🇩 ID</span>
+                <span class="float-chip chip-2">🇬🇧 EN</span>
+                <span class="float-chip chip-3">🏛️ Jawa</span>
+                <span class="float-chip chip-4">🌙 Arab</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="nusa-modules-grid">
+            <!-- Kartu 1: Bahasa Indonesia (Biru) -->
+            <div class="nusa-mod-card theme-blue" onclick="bukaModulBahasa('indo')">
+              <div class="mod-top-row">
+                <span class="mod-badge-count">11 Materi</span>
+                <span class="mod-star-pill" id="homeStarIndo">⭐ 0</span>
+              </div>
+              <div class="mod-body-row">
+                <div class="mod-icon-box">🇮🇩</div>
+                <div class="mod-text">
+                  <div class="mod-title">Bahasa Indonesia</div>
+                  <div class="mod-desc">Kenal gambar, huruf awal, suku kata, kosakata, hingga cerita pendek Level 10.</div>
+                  <div class="mod-tags">
+                    <span class="mod-tag">Dasar</span>
+                    <span class="mod-tag">Suku Kata</span>
+                    <span class="mod-tag">Level 1–10</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mod-footer-row">
+                <span class="mod-prog-mini" id="homeProgIndo">0 / 11 Selesai</span>
+                <span class="mod-cta-btn">Mulai Main →</span>
+              </div>
+            </div>
+
+            <!-- Kartu 2: Bahasa Inggris (Hijau) -->
+            <div class="nusa-mod-card theme-green" onclick="bukaModulBahasa('inggris')">
+              <div class="mod-top-row">
+                <span class="mod-badge-count">11 Materi</span>
+                <span class="mod-star-pill" id="homeStarInggris">⭐ 0</span>
+              </div>
+              <div class="mod-body-row">
+                <div class="mod-icon-box">🇬🇧</div>
+                <div class="mod-text">
+                  <div class="mod-title">Bahasa Inggris</div>
+                  <div class="mod-desc">Warna, angka, hewan, sapaan, benda sehari-hari, hingga kalimat sederhana.</div>
+                  <div class="mod-tags">
+                    <span class="mod-tag">Vocabulary</span>
+                    <span class="mod-tag">Greetings</span>
+                    <span class="mod-tag">Level 1–10</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mod-footer-row">
+                <span class="mod-prog-mini" id="homeProgInggris">0 / 11 Selesai</span>
+                <span class="mod-cta-btn">Mulai Main →</span>
+              </div>
+            </div>
+
+            <!-- Kartu 3: Bahasa Jawa (Oranye) -->
+            <div class="nusa-mod-card theme-orange" onclick="bukaModulBahasa('jawa')">
+              <div class="mod-top-row">
+                <span class="mod-badge-count">11 Materi</span>
+                <span class="mod-star-pill" id="homeStarJawa">⭐ 0</span>
+              </div>
+              <div class="mod-body-row">
+                <div class="mod-icon-box">🏛️</div>
+                <div class="mod-text">
+                  <div class="mod-title">Bahasa Jawa</div>
+                  <div class="mod-desc">Angka krama, salam halus, anggota tubuh, unggah-ungguh, dan percakapan sopan.</div>
+                  <div class="mod-tags">
+                    <span class="mod-tag">Krama</span>
+                    <span class="mod-tag">Sopan Santun</span>
+                    <span class="mod-tag">Level 1–10</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mod-footer-row">
+                <span class="mod-prog-mini" id="homeProgJawa">0 / 11 Selesai</span>
+                <span class="mod-cta-btn">Mulai Main →</span>
+              </div>
+            </div>
+
+            <!-- Kartu 4: Bahasa Arab (Ungu) -->
+            <div class="nusa-mod-card theme-purple" onclick="bukaModulBahasa('arab')">
+              <div class="mod-top-row">
+                <span class="mod-badge-count">11 Materi</span>
+                <span class="mod-star-pill" id="homeStarArab">⭐ 0</span>
+              </div>
+              <div class="mod-body-row">
+                <div class="mod-icon-box">🌙</div>
+                <div class="mod-text">
+                  <div class="mod-title">Bahasa Arab</div>
+                  <div class="mod-desc">Angka, warna, anggota tubuh, keluarga, hewan, dan sapaan Islami dasar.</div>
+                  <div class="mod-tags">
+                    <span class="mod-tag">Kosakata</span>
+                    <span class="mod-tag">Sapaan</span>
+                    <span class="mod-tag">Level 1–10</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mod-footer-row">
+                <span class="mod-prog-mini" id="homeProgArab">0 / 11 Selesai</span>
+                <span class="mod-cta-btn">Mulai Main →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nusa-trophy-strip" onclick="bukaTabAnak('trophy')">
+            <div class="nts-left">
+              <div class="nts-icon">🏆</div>
+              <div>
+                <div class="nts-title">Lemari Piala &amp; Bintang</div>
+                <div class="nts-sub">Buka piala juara dari keempat bahasa</div>
+              </div>
+            </div>
+            <div class="nts-right">
+              <span class="mod-star-pill" id="homeTrophyBadge">🏆 0/4</span>
+              <span class="nts-btn">Lihat Piala →</span>
+            </div>
+          </div>
+
+          <div class="nusa-footer-note">
+            NUSA Belajar 4 Bahasa • Terhubung dengan Akun Utama Hub NUSA
+          </div>
+        </div>
+
+        <!-- VIEW DAFTAR LEVEL PER BAHASA -->
+        <div id="kidMapView" style="display:none;">
+          <div class="view-nav-bar" style="margin-bottom:12px;">
+            <button class="btn-back-home" onclick="bukaBerandaAnak()">← Beranda</button>
+            <div class="view-lang-title" id="mapLangTitle">🇮🇩 Bahasa Indonesia</div>
+          </div>
+
+          <section class="nusa-level-banner theme-blue" id="levelBanner">
+            <div class="nlb-avatar"><img src="../../assets/icon_nusa.png" alt="NUSA" class="nusa-img-banner" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><svg class="nusa-svg-fb" width="28" height="28" viewBox="0 0 64 64" style="display:none;"><circle cx="32" cy="34" r="22" fill="#06d6a0"/><circle cx="24" cy="29" r="4" fill="#fff"/><circle cx="40" cy="29" r="4" fill="#fff"/><circle cx="25" cy="29" r="2" fill="#1e293b"/><circle cx="41" cy="29" r="2" fill="#1e293b"/><path d="M24 41 Q32 48 40 41" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/><polygon points="32,6 26,16 38,16" fill="#ffd166"/></svg></div>
+            <div class="nlb-content">
+              <div class="nlb-title" id="nlbTitle">Pilih Level Bahasa Indonesia</div>
+              <div class="nlb-sub">Kumpulkan bintang untuk membuka semua piala keren!</div>
+              <div class="nlb-progress-row">
+                <div class="nlb-track">
+                  <div class="nlb-fill" id="nlbFill" style="width:0%;"></div>
+                </div>
+                <div class="nlb-count" id="nlbCount">0 / 11 ★</div>
+              </div>
+            </div>
+          </section>
+
+          <div class="lang-cards-row" style="display:none;">
+            <div class="lang-portal indo active" id="portalIndo" onclick="pilihKategori('indo')"><div class="portal-prog" id="progIndo">0 / 11</div></div>
+            <div class="lang-portal inggris" id="portalInggris" onclick="pilihKategori('inggris')"><div class="portal-prog" id="progInggris">0 / 11</div></div>
+            <div class="lang-portal jawa" id="portalJawa" onclick="pilihKategori('jawa')"><div class="portal-prog" id="progJawa">0 / 11</div></div>
+            <div class="lang-portal arab" id="portalArab" onclick="pilihKategori('arab')"><div class="portal-prog" id="progArab">0 / 11</div></div>
+          </div>
+
+          <div class="nusa-level-grid" id="petaJalan"></div>
+        </div>
+
+        <!-- VIEW PIALA -->
+        <div id="kidTrophyView" style="display:none;">
+          <div class="view-nav-bar">
+            <button class="btn-back-home" onclick="bukaBerandaAnak()">← Beranda</button>
+            <div class="view-lang-title">🏆 Lemari Piala &amp; Bintang</div>
+          </div>
+          <div class="nusa-banner" style="cursor:default;">
+            <div class="nusa-mascot" style="font-size:2rem;">🏆</div>
+            <div class="nusa-speech">
+              <div class="nusa-speech-title">Koleksi Piala Juara</div>
+              <div class="nusa-speech-text">Selesaikan Dasar s.d. Level 10 pada setiap bahasa untuk membuka piala emas!</div>
+            </div>
+          </div>
+          <div class="trophy-grid" id="kidTrophyGrid"></div>
+        </div>
+
+        <!-- AREA KUIS -->
+        <div id="quizBox" class="quiz-box">
+          <div class="quiz-top">
+            <span id="namaModulQuiz">Modul 1</span>
+            <span id="progressText">Soal 1 / 10</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+
+          <div class="audio-controls-row">
+            <button class="btn-suara" onclick="ulangiBacakanSoalDanOpsi()">🔊 Ulangi Soal</button>
+            <button class="mic-status-pill" id="micStatusPill" onclick="aktifkanMikrofonManual()">
+              <span id="micIcon">🎙️</span>
+              <span id="micLabel">Menyiapkan suara...</span>
+            </button>
+          </div>
+          <div class="heard-text" id="heardText"></div>
+
+          <div class="tipe-pill" id="tipePill">TEBAK GAMBAR</div>
+          <div class="soal-gambar" id="soalGambar">🍎</div>
+          <div class="soal-teks" id="soalTeks">Pertanyaan muncul di sini</div>
+          <div id="areaJawaban"></div>
+          <div class="feedback-banner" id="feedbackBanner"></div>
+          <button class="btn-kembali" onclick="tutupKuis()">⬅ Kembali ke Daftar Level</button>
+        </div>
+      </div>
+
+      <div id="kidBottomNav" style="display:none;"></div>
+      <div id="nusaGreetingTitle" style="display:none;"></div>
+      <div id="studentHeaderName" style="display:none;"></div>
+      <div id="kidAvatarTop" style="display:none;"></div>
+    </div>
+
+    <!-- Modal Selesai Modul -->
+    <div class="modal-overlay" id="modalSelesai">
+      <div class="modal-card">
+        <h2 id="modalJudul" style="font-family:var(--font-display); margin:0; color:#1e293b;">Hebat!</h2>
+        <div class="modal-bintang" id="modalBintang">⭐⭐⭐</div>
+        <p id="modalPesan" style="font-size:1rem; font-weight:700; color:#64748b;">Skor kamu 10 dari 10</p>
+        <div id="modalPialaTamat" style="display:none; background:#fff3b0; padding:10px; border-radius:14px; font-weight:800; color:#c2410c; margin-top:10px;">
+          🏆 SELAMAT! Kamu Menamatkan Seluruh Level (Dasar–Level 10) Bahasa Ini!
+        </div>
+        <button class="modal-btn" onclick="tutupModalDanKembali()">Lanjut Petualangan 🚀</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Memuat Bank Soal Modular (dasar + level1–level10) per bahasa -->
+<script>window.BANK_INDO = []; window.BANK_INGGRIS = []; window.BANK_JAWA = []; window.BANK_ARAB = [];</script>
+<script src="./modul/indonesia/data/dasar.js"></script>
+<script src="./modul/indonesia/data/level1.js"></script>
+<script src="./modul/indonesia/data/level2.js"></script>
+<script src="./modul/indonesia/data/level3.js"></script>
+<script src="./modul/indonesia/data/level4.js"></script>
+<script src="./modul/indonesia/data/level5.js"></script>
+<script src="./modul/indonesia/data/level6.js"></script>
+<script src="./modul/indonesia/data/level7.js"></script>
+<script src="./modul/indonesia/data/level8.js"></script>
+<script src="./modul/indonesia/data/level9.js"></script>
+<script src="./modul/indonesia/data/level10.js"></script>
+<script src="./modul/inggris/data/dasar.js"></script>
+<script src="./modul/inggris/data/level1.js"></script>
+<script src="./modul/inggris/data/level2.js"></script>
+<script src="./modul/inggris/data/level3.js"></script>
+<script src="./modul/inggris/data/level4.js"></script>
+<script src="./modul/inggris/data/level5.js"></script>
+<script src="./modul/inggris/data/level6.js"></script>
+<script src="./modul/inggris/data/level7.js"></script>
+<script src="./modul/inggris/data/level8.js"></script>
+<script src="./modul/inggris/data/level9.js"></script>
+<script src="./modul/inggris/data/level10.js"></script>
+<script src="./modul/jawa/data/dasar.js"></script>
+<script src="./modul/jawa/data/level1.js"></script>
+<script src="./modul/jawa/data/level2.js"></script>
+<script src="./modul/jawa/data/level3.js"></script>
+<script src="./modul/jawa/data/level4.js"></script>
+<script src="./modul/jawa/data/level5.js"></script>
+<script src="./modul/jawa/data/level6.js"></script>
+<script src="./modul/jawa/data/level7.js"></script>
+<script src="./modul/jawa/data/level8.js"></script>
+<script src="./modul/jawa/data/level9.js"></script>
+<script src="./modul/jawa/data/level10.js"></script>
+<script src="./modul/arab/data/dasar.js"></script>
+<script src="./modul/arab/data/level1.js"></script>
+<script src="./modul/arab/data/level2.js"></script>
+<script src="./modul/arab/data/level3.js"></script>
+<script src="./modul/arab/data/level4.js"></script>
+<script src="./modul/arab/data/level5.js"></script>
+<script src="./modul/arab/data/level6.js"></script>
+<script src="./modul/arab/data/level7.js"></script>
+<script src="./modul/arab/data/level8.js"></script>
+<script src="./modul/arab/data/level9.js"></script>
+<script src="./modul/arab/data/level10.js"></script>
+
+<script>
+  // Event touchmove dibiarkan natural agar halaman bisa di-scroll lancar di HP
+
+  /* ================= KONFIGURASI URL API AUDIO / DATA 4 BAHASA ================= */
+  const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbw_Hm_W8ADdGmoxNTpemyXb2aLbcr_fzJRHwjYDPzJRt1FNMapnnuAMPuQPPi7UZ-2Lww/exec";
+
+  function getGasApiUrl() {
+    return DEFAULT_GAS_API_URL || localStorage.getItem('gas_api_url_3bahasa') || '';
+  }
+
+  let DB_CACHE = {
+    siswa: [],
+    guru: [],
+    bintang: {},
+    logs: []
+  };
+
+  function tampilkanToast(pesan) {
+    const el = document.getElementById('syncToast');
+    if (!el) return;
+    el.innerText = pesan;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 2200);
+  }
+
+  async function kirimKeServerGAS(action, payload) {
+    const apiUrl = getGasApiUrl();
+    if (!apiUrl || !apiUrl.startsWith('http')) return null;
+    try {
+      const resp = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload })
+      });
+      return await resp.json();
+    } catch (err) {
+      return null;
+    }
+  }
+
+  async function sinkronkanDariServer(tampilNotif = false, callback = null) {
+    const lokal = localStorage.getItem('cache_3bahasa_server');
+    if (lokal) {
+      try { DB_CACHE = JSON.parse(lokal); } catch (e) {}
+    }
+
+    const apiUrl = getGasApiUrl();
+    if (!apiUrl || !apiUrl.startsWith('http')) {
+      if (callback) callback();
+      return;
+    }
+
+    if (tampilNotif) tampilkanToast("☁️ Menyegarkan data dari server...");
+    try {
+      const resp = await fetch(`${apiUrl}?action=getData`);
+      const json = await resp.json();
+      if (json && json.ok && json.data) {
+        DB_CACHE = json.data;
+        localStorage.setItem('cache_3bahasa_server', JSON.stringify(DB_CACHE));
+        if (currentUser) {
+          if (kidTabAktif === 'map') renderPetaModul();
+          else updateRingkasanPortalAnak();
+        }
+        if (tampilNotif) tampilkanToast("✅ Data terbaru berhasil dimuat!");
+      }
+    } catch (e) {
+      if (tampilNotif) tampilkanToast("⚠️ Mode lokal aktif");
+    }
+    if (callback) callback();
+  }
+
+  /* ================= STATE APLIKASI ================= */
+  let currentUser = null;
+  let kategoriAktif = 'indo';
+  let zonaAktif = 0;
+  let modeBebas = true;
+  let modulAktif = null;
+  let indexSoal = 0;
+  let skor = 0;
+  let jawabanPuzzleUser = [];
+  let soalSudahTerjawab = false;
+  let sesiPembacaanId = 0;
+  let kidTabAktif = 'home';
+  let isRestoringState = false;
+  const STATE_KEY = 'state_3bahasa_v3';
+
+  function simpanStateAktivitas(extra = {}) {
+    if (isRestoringState || !currentUser) return;
+    let lama = {};
+    try { lama = JSON.parse(sessionStorage.getItem(STATE_KEY) || '{}'); } catch (e) {}
+    const baru = {
+      ...lama,
+      kategoriAktif,
+      zonaAktif,
+      kidTabAktif,
+      ...extra
+    };
+    sessionStorage.setItem(STATE_KEY, JSON.stringify(baru));
+  }
+
+  function bacaStateAktivitas() {
+    try { return JSON.parse(sessionStorage.getItem(STATE_KEY) || '{}'); } catch (e) { return {}; }
+  }
+
+  function hapusStateKuis() {
+    const s = bacaStateAktivitas();
+    delete s.inQuiz;
+    delete s.modulIdx;
+    delete s.modulId;
+    delete s.indexSoal;
+    delete s.skor;
+    sessionStorage.setItem(STATE_KEY, JSON.stringify(s));
+  }
+
+  function hapusSemuaState() {
+    sessionStorage.removeItem(STATE_KEY);
+  }
+
+  /* ================= MESIN SUARA + PREFETCH PARALEL ================= */
+  const AUDIO_CACHE = {};
+  let activeAudioPlayer = new Audio();
+  let suaraToken = 0;
+  let suaraIndoBrowser = null;
+
+  function muatSuaraBrowser() {
+    if (!('speechSynthesis' in window)) return;
+    const voices = window.speechSynthesis.getVoices();
+    suaraIndoBrowser = voices.find(v => v.lang.includes('id') && v.name.toLowerCase().includes('google'))
+      || voices.find(v => v.lang.includes('id') && v.name.toLowerCase().includes('gadis'))
+      || voices.find(v => v.lang.toLowerCase().startsWith('id'))
+      || null;
+  }
+  if ('speechSynthesis' in window) {
+    muatSuaraBrowser();
+    window.speechSynthesis.onvoiceschanged = muatSuaraBrowser;
+  }
+
+  function bersihkanTeksUntukSuara(teks) {
+    return String(teks || '')
+      .replace(/\.{2,}/g, ', ')
+      .replace(/\bB\.\s*Indonesia\b/gi, 'Bahasa Indonesia')
+      .replace(/\bB\.\s*Inggris\b/gi, 'Bahasa Inggris')
+      .replace(/\bB\.\s*Jawa\b/gi, 'Bahasa Jawa')
+      .trim();
+  }
+
+  async function prefetchAudio(teks) {
+    const bersih = bersihkanTeksUntukSuara(teks);
+    const apiUrl = getGasApiUrl();
+    if (!bersih || AUDIO_CACHE[bersih] || !apiUrl || !apiUrl.startsWith('http')) return;
+    try {
+      const resp = await fetch(`${apiUrl}?action=getAudio&teks=${encodeURIComponent(bersih)}`);
+      const json = await resp.json();
+      if (json && json.audio) AUDIO_CACHE[bersih] = json.audio;
+    } catch (e) {}
+  }
+
+  function hentikanSemuaSuara() {
+    suaraToken++;
+    try {
+      activeAudioPlayer.pause();
+      activeAudioPlayer.currentTime = 0;
+      activeAudioPlayer.onended = null;
+      activeAudioPlayer.onerror = null;
+    } catch (e) {}
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  function ucapkanFallbackBrowser(teks, token, onSelesai) {
+    if (token !== suaraToken) return;
+    if (!('speechSynthesis' in window)) {
+      if (onSelesai) onSelesai();
+      return;
+    }
+    if (!suaraIndoBrowser) muatSuaraBrowser();
+    const msg = new SpeechSynthesisUtterance(teks);
+    if (suaraIndoBrowser) msg.voice = suaraIndoBrowser;
+    msg.lang = 'id-ID';
+    msg.rate = 0.96;
+    msg.pitch = 1.06;
+    msg.onend = () => { if (token === suaraToken && onSelesai) onSelesai(); };
+    msg.onerror = () => { if (token === suaraToken && onSelesai) onSelesai(); };
+    window.speechSynthesis.speak(msg);
+  }
+
+  async function ucapkanTeks(teks, onSelesai) {
+    hentikanSemuaSuara();
+    const token = suaraToken;
+    const teksLuwes = bersihkanTeksUntukSuara(teks);
+    if (!teksLuwes) {
+      if (onSelesai) onSelesai();
+      return;
+    }
+
+    if (AUDIO_CACHE[teksLuwes]) {
+      activeAudioPlayer.src = AUDIO_CACHE[teksLuwes];
+      activeAudioPlayer.onended = () => { if (token === suaraToken && onSelesai) onSelesai(); };
+      activeAudioPlayer.onerror = () => ucapkanFallbackBrowser(teksLuwes, token, onSelesai);
+      activeAudioPlayer.play().catch(() => ucapkanFallbackBrowser(teksLuwes, token, onSelesai));
+      return;
+    }
+
+    const apiUrl = getGasApiUrl();
+    if (apiUrl && apiUrl.startsWith('http')) {
+      try {
+        const resp = await fetch(`${apiUrl}?action=getAudio&teks=${encodeURIComponent(teksLuwes)}`);
+        const json = await resp.json();
+        if (token !== suaraToken) return;
+        if (json && json.audio) {
+          AUDIO_CACHE[teksLuwes] = json.audio;
+          activeAudioPlayer.src = json.audio;
+          activeAudioPlayer.onended = () => { if (token === suaraToken && onSelesai) onSelesai(); };
+          activeAudioPlayer.onerror = () => ucapkanFallbackBrowser(teksLuwes, token, onSelesai);
+          activeAudioPlayer.play().catch(() => ucapkanFallbackBrowser(teksLuwes, token, onSelesai));
+          return;
+        }
+      } catch (e) {}
+    }
+
+    ucapkanFallbackBrowser(teksLuwes, token, onSelesai);
+  }
+
+  /* ================= PENGENAL SUARA (STT / MICROPHONE OTOMATIS) ================= */
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = null;
+  let isListening = false;
+
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = 'id-ID';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 3;
+
+    recognition.onstart = () => {
+      isListening = true;
+      updateTampilanMic('listening', '🎙️ Mendengarkan jawabanmu...');
+    };
+
+    recognition.onresult = (event) => {
+      if (soalSudahTerjawab) return;
+      const hasilUcapan = [];
+      for (let i = 0; i < event.results[0].length; i++) {
+        hasilUcapan.push(event.results[0][i].transcript.trim());
+      }
+      document.getElementById('heardText').innerText = `🗣️ Terdengar: "${hasilUcapan[0] || ''}"`;
+      prosesJawabanSuara(hasilUcapan);
+    };
+
+    recognition.onerror = () => {
+      isListening = false;
+      if (!soalSudahTerjawab) updateTampilanMic('idle', '🎙️ Ketuk mic atau pilih tombol');
+    };
+
+    recognition.onend = () => {
+      isListening = false;
+      if (!soalSudahTerjawab) updateTampilanMic('idle', '🎙️ Ketuk mic untuk bicara lagi');
+    };
+  }
+
+  function updateTampilanMic(status, label) {
+    const pill = document.getElementById('micStatusPill');
+    const lbl = document.getElementById('micLabel');
+    if (!pill || !lbl) return;
+    pill.classList.toggle('listening', status === 'listening');
+    lbl.innerText = label;
+  }
+
+  function mulaiDengarkanMic() {
+    if (!recognition || soalSudahTerjawab) return;
+    try {
+      if (isListening) recognition.stop();
+      setTimeout(() => { if (!soalSudahTerjawab) recognition.start(); }, 150);
+    } catch (e) {}
+  }
+
+  function hentikanMic() {
+    if (!recognition) return;
+    try { recognition.abort(); isListening = false; } catch (e) {}
+  }
+
+  function aktifkanMikrofonManual() {
+    if (soalSudahTerjawab) return;
+    hentikanSemuaSuara();
+    sesiPembacaanId++;
+    mulaiDengarkanMic();
+  }
+
+  function sapaMaskotNusa() {
+    const nama = currentUser ? currentUser.nama : "Teman";
+    const mapLabel = { indo: "Bahasa Indonesia", inggris: "Bahasa Inggris", jawa: "Bahasa Jawa", arab: "Bahasa Arab" };
+    ucapkanTeks(`Halo ${nama}! Ayo kita lanjutkan petualangan ${mapLabel[kategoriAktif]}! Ketuk pos modul yang menyala ya!`);
+  }
+
+  function bacakanSoalDanPilihan(s) {
+    hentikanMic();
+    sesiPembacaanId++;
+    const tokenSekarang = sesiPembacaanId;
+
+    updateTampilanMic('idle', '⏳ Menyiapkan suara...');
+    document.getElementById('heardText').innerText = '';
+
+    const daftarOpsi = s.pilihanAcak || s.pilihan || [];
+    const urutanLabel = ["Pilihan pertama", "Pilihan kedua", "Pilihan ketiga", "Pilihan keempat"];
+    if (daftarOpsi.length > 0) {
+      daftarOpsi.forEach((pil, i) => prefetchAudio(`${urutanLabel[i] || 'Pilihan'}: ${pil}`));
+    }
+
+    setTimeout(() => {
+      if (tokenSekarang === sesiPembacaanId && !soalSudahTerjawab) {
+        updateTampilanMic('idle', '🔊 Membacakan soal...');
+      }
+    }, 350);
+
+    ucapkanTeks(s.tanya, () => {
+      if (tokenSekarang !== sesiPembacaanId || soalSudahTerjawab) return;
+
+      if (s.tipe === 'PUZZLE') {
+        ucapkanTeks("Susun huruf-huruf di bawah ini, atau ucapkan kata jawabannya!", () => {
+          if (tokenSekarang === sesiPembacaanId && !soalSudahTerjawab) mulaiDengarkanMic();
+        });
+      } else if (daftarOpsi.length > 0) {
+        let idx = 0;
+        function bacaOpsiBerikutnya() {
+          if (tokenSekarang !== sesiPembacaanId || soalSudahTerjawab) return;
+          const semuaBtn = document.querySelectorAll('.pilihan-btn');
+          semuaBtn.forEach((b, i) => b.classList.toggle('sedang-dibaca', i === idx));
+
+          if (idx < daftarOpsi.length) {
+            const kalimatOpsi = `${urutanLabel[idx] || 'Pilihan'}: ${daftarOpsi[idx]}`;
+            idx++;
+            ucapkanTeks(kalimatOpsi, () => setTimeout(bacaOpsiBerikutnya, 160));
+          } else {
+            semuaBtn.forEach(b => b.classList.remove('sedang-dibaca'));
+            mulaiDengarkanMic();
+          }
+        }
+        bacaOpsiBerikutnya();
+      } else {
+        mulaiDengarkanMic();
+      }
+    });
+  }
+
+  function ulangiBacakanSoalDanOpsi() {
+    if (!modulAktif || soalSudahTerjawab) return;
+    bacakanSoalDanPilihan(modulAktif.soal[indexSoal]);
+  }
+
+  function prosesJawabanSuara(daftarTranskrip) {
+    if (soalSudahTerjawab) return;
+    const s = modulAktif.soal[indexSoal];
+    const normalisasi = (str) => String(str || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+
+    if (s.tipe === 'PUZZLE') {
+      const target = normalisasi(s.jawaban);
+      const cocok = daftarTranskrip.some(t => normalisasi(t).includes(target));
+      if (cocok) {
+        selesaikanPuzzleOtomatisDariSuara(s);
+      } else {
+        document.getElementById('heardText').innerText = `🗣️ Terdengar: "${daftarTranskrip[0]}" — Coba sebutkan lagi atau susun hurufnya!`;
+        setTimeout(() => { if (!soalSudahTerjawab) mulaiDengarkanMic(); }, 600);
+      }
+      return;
+    }
+
+    const daftarOpsi = s.pilihanAcak || s.pilihan || [];
+    const tombolPilihan = Array.from(document.querySelectorAll('.pilihan-btn'));
+    let indeksCocok = -1;
+
+    for (const transkrip of daftarTranskrip) {
+      const ucap = normalisasi(transkrip);
+      if (ucap.includes('pertama') || ucap === 'satu' || ucap === '1') indeksCocok = 0;
+      else if (ucap.includes('kedua') || ucap === 'dua' || ucap === '2') indeksCocok = 1;
+      else if (ucap.includes('ketiga') || ucap === 'tiga' || ucap === '3') indeksCocok = 2;
+
+      if (indeksCocok === -1) {
+        indeksCocok = daftarOpsi.findIndex(pil => {
+          const pNorm = normalisasi(pil);
+          return ucap === pNorm || ucap.includes(pNorm) || pNorm.includes(ucap);
+        });
+      }
+      if (indeksCocok !== -1 && indeksCocok < tombolPilihan.length) break;
+    }
+
+    if (indeksCocok !== -1 && tombolPilihan[indeksCocok]) {
+      prosesJawabanPilihan(tombolPilihan[indeksCocok], daftarOpsi[indeksCocok], s.jawaban);
+    } else {
+      document.getElementById('heardText').innerText = `🗣️ Terdengar: "${daftarTranskrip[0]}" — Ucapkan pilihan yang tersedia ya!`;
+      setTimeout(() => { if (!soalSudahTerjawab) mulaiDengarkanMic(); }, 600);
+    }
+  }
+
+  function selesaikanPuzzleOtomatisDariSuara(s) {
+    soalSudahTerjawab = true;
+    hentikanMic();
+    sesiPembacaanId++;
+
+    const targetKata = s.jawaban.toUpperCase();
+    const slots = document.querySelectorAll('#puzzleSlots .puzzle-slot');
+    for (let i = 0; i < targetKata.length; i++) {
+      if (slots[i]) slots[i].innerText = targetKata[i];
+    }
+    document.querySelectorAll('.huruf-btn').forEach(b => b.disabled = true);
+
+    skor++;
+    const namaPanggilan = currentUser ? currentUser.nama : 'Hebat';
+    const fb = document.getElementById('feedbackBanner');
+    fb.style.color = '#059669';
+    fb.innerText = `🎉 Luar biasa, ${namaPanggilan}! Jawabanmu: ${targetKata}`;
+
+    ucapkanTeks(`Luar biasa, ${namaPanggilan}! Jawabanmu benar, ${targetKata}!`, () => {
+      setTimeout(lanjutSoalBerikutnya, 350);
+    });
+  }
+
+  /* ================= DIALIHKAN KE LOGIN HUB UTAMA ================= */
+  function bukaModalLogin() {
+    window.location.replace('../../index.html?needLogin=1');
+  }
+
+  function tutupModalLogin() {
+    window.location.replace('../../index.html');
+  }
+
+  function pastikanSudahLogin() {
+    if (currentUser) return true;
+    window.location.replace('../../index.html?needLogin=1');
+    return false;
+  }
+
+  function aktifkanSesi(sesi) {
+    currentUser = sesi;
+    document.getElementById('staffDashboard').style.display = 'none';
+    document.getElementById('studentApp').style.display = 'flex';
+    document.getElementById('kidAvatarTop').innerText = sesi.avatar || '🧒';
+    document.getElementById('studentHeaderName').innerText = `Halo, ${sesi.nama}!`;
+    document.getElementById('nusaGreetingTitle').innerText = `Ayo Berpetualang, ${sesi.nama}! 🔊`;
+    document.getElementById('btnBackDashboard').style.display = 'none';
+    modeBebas = true;
+
+    const st = bacaStateAktivitas();
+    isRestoringState = true;
+    if (st.kategoriAktif && ['indo', 'inggris', 'jawa', 'arab'].includes(st.kategoriAktif)) {
+      kategoriAktif = st.kategoriAktif;
+      document.getElementById('portalIndo').classList.toggle('active', kategoriAktif === 'indo');
+      document.getElementById('portalInggris').classList.toggle('active', kategoriAktif === 'inggris');
+      document.getElementById('portalJawa').classList.toggle('active', kategoriAktif === 'jawa');
+      const pA = document.getElementById('portalArab'); if (pA) pA.classList.toggle('active', kategoriAktif === 'arab');
+    }
+    const tabRestore = ['home', 'map', 'trophy'].includes(st.kidTabAktif) ? st.kidTabAktif : 'home';
+    bukaTabAnak(tabRestore);
+    renderPetaModul();
+    if (st.inQuiz && st.modulId) {
+      const bank = getBankSoal();
+      const foundIdx = bank.findIndex(m => m.id === st.modulId);
+      if (foundIdx !== -1) {
+        modulAktif = bank[foundIdx];
+        indexSoal = Math.min(Math.max(0, parseInt(st.indexSoal || 0, 10)), modulAktif.soal.length - 1);
+        skor = parseInt(st.skor || 0, 10);
+        document.getElementById('kidHomeView').style.display = 'none';
+        document.getElementById('kidMapView').style.display = 'none';
+        document.getElementById('kidTrophyView').style.display = 'none';
+        document.getElementById('kidBottomNav').style.display = 'none';
+        document.getElementById('quizBox').style.display = 'block';
+        document.getElementById('namaModulQuiz').innerText = modulAktif.judul;
+        jedaMusikUntukKuis();
+        tampilkanSoal();
+      } else {
+        hapusStateKuis();
+      }
+    }
+    isRestoringState = false;
+  }
+
+  function logout() {
+    hentikanMic();
+    sesiPembacaanId++;
+    hentikanSemuaSuara();
+    sessionStorage.removeItem('sesi_3bahasa_v3');
+    hapusSemuaState();
+    currentUser = null;
+    window.location.replace('../../index.html');
+  }
+
+  function kembaliKeDashboardStaff() {
+    window.location.href = '../../index.html';
+  }
+
+  /* ================= PETA & KUIS ANAK ================= */
+  function bukaBerandaAnak() {
+    bukaTabAnak('home');
+  }
+
+  function bukaModulBahasa(kat) {
+    if (!pastikanSudahLogin()) return;
+    kategoriAktif = kat;
+    document.getElementById('portalIndo').classList.toggle('active', kat === 'indo');
+    document.getElementById('portalInggris').classList.toggle('active', kat === 'inggris');
+    document.getElementById('portalJawa').classList.toggle('active', kat === 'jawa');
+    const pA = document.getElementById('portalArab'); if (pA) pA.classList.toggle('active', kat === 'arab');
+    const titleMap = {
+      indo: '🇮🇩 Bahasa Indonesia',
+      inggris: '🇬🇧 Bahasa Inggris',
+      jawa: '🏛️ Bahasa Jawa',
+      arab: '🌙 Bahasa Arab'
+    };
+    const tEl = document.getElementById('mapLangTitle');
+    if (tEl) tEl.innerText = titleMap[kat] || 'Daftar Level';
+    simpanStateAktivitas({ kategoriAktif: kat });
+    bukaTabAnak('map');
+  }
+
+  function bukaTabAnak(tab) {
+    if ((tab === 'map' || tab === 'trophy') && !pastikanSudahLogin()) return;
+    hentikanMic();
+    sesiPembacaanId++;
+    hentikanSemuaSuara();
+    document.getElementById('quizBox').style.display = 'none';
+    const homeEl = document.getElementById('kidHomeView');
+    const mapEl = document.getElementById('kidMapView');
+    const trophyEl = document.getElementById('kidTrophyView');
+
+    kidTabAktif = tab;
+    hapusStateKuis();
+    simpanStateAktivitas({ kidTabAktif: tab });
+
+    if (homeEl) homeEl.style.display = tab === 'home' ? 'block' : 'none';
+    if (mapEl) mapEl.style.display = tab === 'map' ? 'block' : 'none';
+    if (trophyEl) trophyEl.style.display = tab === 'trophy' ? 'block' : 'none';
+
+    if (tab === 'home') {
+      updateRingkasanPortalAnak();
+    } else if (tab === 'map') {
+      const titleMap = {
+        indo: '🇮🇩 Bahasa Indonesia',
+        inggris: '🇬🇧 Bahasa Inggris',
+        jawa: '🏛️ Bahasa Jawa',
+        arab: '🌙 Bahasa Arab'
+      };
+      const tEl = document.getElementById('mapLangTitle');
+      if (tEl) tEl.innerText = titleMap[kategoriAktif] || 'Daftar Level';
+      renderPetaModul();
+    } else if (tab === 'trophy') {
+      renderKoleksiPiala();
+    }
+    lanjutkanMusikBeranda();
+  }
+
+  function toggleModeBebas() {
+    modeBebas = !modeBebas;
+    const btn = document.getElementById('btnModeBebas');
+    if (btn) btn.innerText = modeBebas ? '🔓 Bebas' : '🔒 Urut';
+    renderPetaModul();
+  }
+
+  function pilihKategori(kat) {
+    kategoriAktif = kat;
+    document.getElementById('portalIndo').classList.toggle('active', kat === 'indo');
+    document.getElementById('portalInggris').classList.toggle('active', kat === 'inggris');
+    document.getElementById('portalJawa').classList.toggle('active', kat === 'jawa');
+    const pA = document.getElementById('portalArab'); if (pA) pA.classList.toggle('active', kat === 'arab');
+    const titleMap = {
+      indo: '🇮🇩 Bahasa Indonesia',
+      inggris: '🇬🇧 Bahasa Inggris',
+      jawa: '🏛️ Bahasa Jawa',
+      arab: '🌙 Bahasa Arab'
+    };
+    const tEl = document.getElementById('mapLangTitle');
+    if (tEl) tEl.innerText = titleMap[kat] || 'Daftar Level';
+    simpanStateAktivitas({ kategoriAktif: kat });
+    renderPetaModul();
+  }
+
+  function getBankSoal() {
+    if (kategoriAktif === 'indo') return BANK_INDO;
+    if (kategoriAktif === 'inggris') return BANK_INGGRIS;
+    if (kategoriAktif === 'jawa') return BANK_JAWA;
+    if (kategoriAktif === 'arab') return BANK_ARAB;
+    return [];
+  }
+
+  function getBintangAktif(idModul) {
+    const uid = currentUser ? currentUser.id : 'guest';
+    return parseInt(DB_CACHE.bintang[`${uid}_${idModul}`] || '0', 10);
+  }
+
+  async function simpanHasilKeServer(modul, skorBenar, totalSoal, bintang) {
+    if (!currentUser) return;
+
+    const keyBintang = `${currentUser.id}_${modul.id}`;
+    const lama = parseInt(DB_CACHE.bintang[keyBintang] || '0', 10);
+    if (bintang > lama) DB_CACHE.bintang[keyBintang] = bintang;
+
+    const labelBahasa = { indo: '🇮🇩 B. Indonesia', inggris: '🇬🇧 B. Inggris', jawa: '🏛️ B. Jawa', arab: '🌙 B. Arab' };
+    const sekarang = new Date();
+    const waktuFormat = sekarang.toLocaleDateString('id-ID', {
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+
+    const payload = {
+      waktu: waktuFormat,
+      siswaId: currentUser.id,
+      namaSiswa: currentUser.nama,
+      bahasa: labelBahasa[kategoriAktif] || kategoriAktif,
+      kodeBahasa: kategoriAktif,
+      modulId: modul.id,
+      judulModul: modul.judul,
+      skor: `${skorBenar} / ${totalSoal}`,
+      bintang: bintang
+    };
+
+    DB_CACHE.logs.unshift({ idLog: 'log_' + Date.now(), ...payload });
+    localStorage.setItem('cache_3bahasa_server', JSON.stringify(DB_CACHE));
+
+    // Sinkronkan total bintang modul 4 Bahasa ke Hub NUSA
+    if (window.syncNusaStar) {
+      const semua = [...BANK_INDO, ...BANK_INGGRIS, ...BANK_JAWA, ...BANK_ARAB];
+      const totalBintangBahasa = semua.reduce((sum, m) => sum + getBintangAktif(m.id), 0);
+      window.syncNusaStar('bahasa', totalBintangBahasa);
+    }
+
+    tampilkanToast("☁️ Menyimpan nilai & riwayat...");
+    const res = await kirimKeServerGAS('simpanHasil', payload);
+    if (res && res.ok && res.data) {
+      DB_CACHE.bintang = res.data.bintang;
+      DB_CACHE.logs = res.data.logs;
+      localStorage.setItem('cache_3bahasa_server', JSON.stringify(DB_CACHE));
+      tampilkanToast("✅ Nilai & riwayat tersimpan!");
+    }
+  }
+
+  function updateRingkasanPortalAnak() {
+    const hitung = (arr) => {
+      let done = 0, stars = 0;
+      arr.forEach(m => {
+        const b = getBintangAktif(m.id);
+        if (b > 0) done++;
+        stars += b;
+      });
+      return { done, stars, total: arr.length };
+    };
+    const pIndo = hitung(BANK_INDO);
+    const pIng = hitung(BANK_INGGRIS);
+    const pJawa = hitung(BANK_JAWA);
+    const pArab = hitung(BANK_ARAB);
+
+    document.getElementById('progIndo').innerText = `${pIndo.done} / ${pIndo.total} ⭐`;
+    document.getElementById('progInggris').innerText = `${pIng.done} / ${pIng.total} ⭐`;
+    document.getElementById('progJawa').innerText = `${pJawa.done} / ${pJawa.total} ⭐`;
+    const paEl = document.getElementById('progArab'); if (paEl) paEl.innerText = `${pArab.done} / ${pArab.total} ⭐`;
+
+    const totalBintangSemua = pIndo.stars + pIng.stars + pJawa.stars + pArab.stars;
+    document.getElementById('kidTotalStarsTop').innerText = `⭐ ${totalBintangSemua}`;
+
+    const nama = currentUser ? currentUser.nama : 'Adik';
+    const heroName = document.getElementById('heroStudentName');
+    if (heroName) heroName.innerText = nama;
+
+    const heroStars = document.getElementById('heroTotalStars');
+    if (heroStars) heroStars.innerText = totalBintangSemua;
+
+    const pialaTerbuka = [pIndo, pIng, pJawa, pArab].filter(p => p.total > 0 && p.done === p.total).length;
+    const heroTrophy = document.getElementById('heroTrophyCount');
+    if (heroTrophy) heroTrophy.innerText = `${pialaTerbuka} / 4`;
+    const homeTrophyBadge = document.getElementById('homeTrophyBadge');
+    if (homeTrophyBadge) homeTrophyBadge.innerText = `🏆 ${pialaTerbuka}/4`;
+
+    const target = Math.max(20, Math.ceil((totalBintangSemua + 1) / 20) * 20);
+    const pct = Math.min(100, Math.round((totalBintangSemua / target) * 100));
+    const hLbl = document.getElementById('heroProgressLabel');
+    if (hLbl) hLbl.innerText = `${totalBintangSemua} / ${target}`;
+    const hBar = document.getElementById('heroProgressBar');
+    if (hBar) hBar.style.width = `${pct}%`;
+
+    const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+    setEl('homeStarIndo', `⭐ ${pIndo.stars}`);
+    setEl('homeStarInggris', `⭐ ${pIng.stars}`);
+    setEl('homeStarJawa', `⭐ ${pJawa.stars}`);
+    setEl('homeProgIndo', `${pIndo.done} / ${pIndo.total} Selesai`);
+    setEl('homeProgInggris', `${pIng.done} / ${pIng.total} Selesai`);
+    setEl('homeProgJawa', `${pJawa.done} / ${pJawa.total} Selesai`);
+    setEl('homeStarArab', `⭐ ${pArab.stars}`);
+    setEl('homeProgArab', `${pArab.done} / ${pArab.total} Selesai`);
+  }
+
+  function renderPetaModul() {
+    updateRingkasanPortalAnak();
+    const wadah = document.getElementById('petaJalan');
+    const semuaModul = getBankSoal();
+    wadah.innerHTML = '';
+
+    const banner = document.getElementById('levelBanner');
+    const nlbTitle = document.getElementById('nlbTitle');
+    const nlbFill = document.getElementById('nlbFill');
+    const nlbCount = document.getElementById('nlbCount');
+
+    const metaMap = {
+      indo: { cls: 'theme-blue', title: 'Pilih Level Bahasa Indonesia' },
+      inggris: { cls: 'theme-green', title: 'Pilih Level Bahasa Inggris' },
+      jawa: { cls: 'theme-orange', title: 'Pilih Level Bahasa Jawa' },
+      arab: { cls: 'theme-purple', title: 'Pilih Level Bahasa Arab' }
+    };
+    const meta = metaMap[kategoriAktif] || metaMap.indo;
+    if (banner) banner.className = `nusa-level-banner ${meta.cls}`;
+    if (nlbTitle) nlbTitle.innerText = meta.title;
+
+    const doneCount = semuaModul.filter(m => getBintangAktif(m.id) > 0).length;
+    const pct = semuaModul.length > 0 ? Math.round((doneCount / semuaModul.length) * 100) : 0;
+    if (nlbFill) nlbFill.style.width = `${pct}%`;
+    if (nlbCount) nlbCount.innerText = `${doneCount} / ${semuaModul.length} ★`;
+
+    const cardColors = [
+      'lc-amber', 'lc-orange', 'lc-blue', 'lc-green',
+      'lc-purple', 'lc-pink', 'lc-teal', 'lc-indigo',
+      'lc-magenta', 'lc-sky', 'lc-amber'
+    ];
+
+    for (let i = 0; i < semuaModul.length; i++) {
+      const mod = semuaModul[i];
+      const bintang = getBintangAktif(mod.id);
+      const badgeText = i === 0 ? 'Dasar' : `Level ${i}`;
+      const colorCls = cardColors[i % cardColors.length];
+
+      const cleanTitle = String(mod.judul || '')
+        .replace(/^Dasar\s*:\s*/i, '')
+        .replace(/^Level\s*\d+\s*:\s*/i, '')
+        .trim();
+
+      const jmlSoal = Array.isArray(mod.soal) ? mod.soal.length : 0;
+      const tipeSet = new Set((mod.soal || []).map(s => s.tipe));
+      let subDesc = `${jmlSoal} soal pilihan & suara`;
+      if (tipeSet.has('PUZZLE') && tipeSet.has('KALIMAT')) {
+        subDesc = `${jmlSoal} soal pilihan, kalimat & puzzle`;
+      } else if (tipeSet.has('PUZZLE')) {
+        subDesc = `${jmlSoal} soal pilihan & susun huruf`;
+      }
+
+      const rightBadge = bintang > 0
+        ? `<span class="nlc-star-done">${'⭐'.repeat(bintang)}</span>`
+        : `<span class="nlc-arrow">→</span>`;
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `nusa-level-card ${colorCls}`;
+      card.onclick = () => klikModul(i, false);
+      card.innerHTML = `
+        <div class="nlc-top">
+          <span class="nlc-pill">${badgeText}</span>
+          ${rightBadge}
+        </div>
+        <div class="nlc-body">
+          <div class="nlc-icon">${mod.ikon || '📘'}</div>
+          <div class="nlc-text">
+            <div class="nlc-title">${cleanTitle}</div>
+            <div class="nlc-sub">${subDesc}</div>
+          </div>
+        </div>
+      `;
+      wadah.appendChild(card);
+    }
+  }
+
+  function renderKoleksiPiala() {
+    const grid = document.getElementById('kidTrophyGrid');
+    const daftar = [
+      { judul: "Juara B. Indonesia", ikon: "🇮🇩", data: BANK_INDO },
+      { judul: "Juara B. Inggris", ikon: "🇬🇧", data: BANK_INGGRIS },
+      { judul: "Juara B. Jawa", ikon: "🏛️", data: BANK_JAWA },
+      { judul: "Juara B. Arab", ikon: "🌙", data: BANK_ARAB }
+    ];
+    grid.innerHTML = '';
+    daftar.forEach(item => {
+      const done = item.data.filter(m => getBintangAktif(m.id) > 0).length;
+      const tamat = done === item.data.length;
+      const card = document.createElement('div');
+      card.className = `trophy-card ${tamat ? '' : 'locked'}`;
+      card.innerHTML = `
+        <div style="font-size:2.8rem; margin-bottom:6px;">${tamat ? '🏆' : item.ikon}</div>
+        <div style="font-weight:800; font-size:0.88rem;">${item.judul}</div>
+        <div style="font-size:0.76rem; color:#6c757d; margin-top:4px;">${done} / ${item.data.length} Modul</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function klikModul(idxModul, terkunci) {
+    if (!pastikanSudahLogin()) return;
+    if (terkunci) {
+      ucapkanTeks(`Selesaikan modul sebelumnya dulu ya, ${currentUser.nama}!`);
+      return;
+    }
+    const semuaModul = getBankSoal();
+    modulAktif = semuaModul[idxModul];
+    indexSoal = 0;
+    skor = 0;
+
+    document.getElementById('kidMapView').style.display = 'none';
+    document.getElementById('kidBottomNav').style.display = 'none';
+    document.getElementById('quizBox').style.display = 'block';
+    document.getElementById('namaModulQuiz').innerText = modulAktif.judul;
+    simpanStateAktivitas({ inQuiz: true, modulId: modulAktif.id, indexSoal: 0, skor: 0 });
+    jedaMusikUntukKuis();
+
+    tampilkanSoal();
+  }
+
+  function tampilkanSoal() {
+    soalSudahTerjawab = false;
+    const s = modulAktif.soal[indexSoal];
+    const total = modulAktif.soal.length;
+    document.getElementById('progressText').innerText = `Soal ${indexSoal + 1} / ${total}`;
+    document.getElementById('progressBar').style.width = `${((indexSoal + 1) / total) * 100}%`;
+    document.getElementById('soalGambar').innerText = s.gambar || '❓';
+    document.getElementById('soalTeks').innerText = s.tanya;
+    document.getElementById('feedbackBanner').innerText = '';
+
+    const labelTipe = {
+      PILIHAN: "🖼️ TEBAK GAMBAR",
+      AUDIO: "🎧 DENGAR & PILIH",
+      PUZZLE: "🧩 SUSUN HURUF",
+      KALIMAT: "💬 LENGKAPI KALIMAT"
+    };
+    document.getElementById('tipePill').innerText = labelTipe[s.tipe] || "🎯 TANTANGAN";
+
+    if (s.pilihan && s.pilihan.length > 0) {
+      s.pilihanAcak = [...s.pilihan];
+      for (let i = s.pilihanAcak.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [s.pilihanAcak[i], s.pilihanAcak[j]] = [s.pilihanAcak[j], s.pilihanAcak[i]];
+      }
+    }
+
+    const area = document.getElementById('areaJawaban');
+    area.innerHTML = '';
+
+    if (s.tipe === 'PUZZLE') renderPuzzle(s, area);
+    else renderPilihanGanda(s, area);
+
+    bacakanSoalDanPilihan(s);
+  }
+
+  function renderPilihanGanda(s, area) {
+    const grid = document.createElement('div');
+    grid.className = 'pilihan-grid';
+    const daftarOpsi = s.pilihanAcak || s.pilihan || [];
+    daftarOpsi.forEach(pil => {
+      const btn = document.createElement('button');
+      btn.className = 'pilihan-btn';
+      btn.innerText = pil;
+      btn.onclick = () => prosesJawabanPilihan(btn, pil, s.jawaban);
+      grid.appendChild(btn);
+    });
+    area.appendChild(grid);
+  }
+
+  function prosesJawabanPilihan(btnDipilih, nilai, kunci) {
+    if (soalSudahTerjawab) return;
+    soalSudahTerjawab = true;
+    hentikanMic();
+    sesiPembacaanId++;
+
+    document.querySelectorAll('.pilihan-btn').forEach(b => {
+      b.disabled = true;
+      b.classList.remove('sedang-dibaca');
+    });
+
+    const fb = document.getElementById('feedbackBanner');
+    const namaPanggilan = currentUser ? currentUser.nama : 'Hebat';
+
+    if (nilai === kunci) {
+      btnDipilih.classList.add('benar');
+      skor++;
+      fb.style.color = '#059669';
+      fb.innerText = `🎉 Hebat sekali, ${namaPanggilan}! Jawabanmu benar!`;
+      ucapkanTeks(`Hebat sekali, ${namaPanggilan}! Jawabanmu benar!`, () => setTimeout(lanjutSoalBerikutnya, 350));
+    } else {
+      btnDipilih.classList.add('salah');
+      document.querySelectorAll('.pilihan-btn').forEach(b => {
+        if (b.innerText === kunci) b.classList.add('benar');
+      });
+      fb.style.color = '#e11d48';
+      fb.innerText = `💡 Tetap semangat, ${namaPanggilan}! Jawaban tepat: ${kunci}`;
+      ucapkanTeks(`Tetap semangat, ${namaPanggilan}! Jawaban yang tepat adalah ${kunci}`, () => setTimeout(lanjutSoalBerikutnya, 350));
+    }
+  }
+
+  function renderPuzzle(s, area) {
+    const targetKata = s.jawaban.toUpperCase();
+    jawabanPuzzleUser = [];
+
+    const slotWrap = document.createElement('div');
+    slotWrap.className = 'puzzle-slot-wrap';
+    slotWrap.id = 'puzzleSlots';
+    for (let i = 0; i < targetKata.length; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'puzzle-slot';
+      slot.innerText = targetKata[i] === ' ' ? ' ' : '';
+      if (targetKata[i] === ' ') slot.style.border = 'none';
+      slotWrap.appendChild(slot);
+    }
+
+    const hurufArray = targetKata.replace(/\s+/g, '').split('');
+    for (let i = hurufArray.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [hurufArray[i], hurufArray[j]] = [hurufArray[j], hurufArray[i]];
+    }
+
+    const hurufWrap = document.createElement('div');
+    hurufWrap.className = 'puzzle-huruf-wrap';
+
+    hurufArray.forEach((h) => {
+      const btn = document.createElement('button');
+      btn.className = 'huruf-btn';
+      btn.innerText = h;
+      btn.onclick = () => {
+        if (soalSudahTerjawab) return;
+        btn.disabled = true;
+        jawabanPuzzleUser.push(h);
+        updateSlotPuzzle(targetKata, hurufWrap);
+      };
+      hurufWrap.appendChild(btn);
+    });
+
+    const resetBtn = document.createElement('button');
+    resetBtn.className = 'btn-reset-puzzle';
+    resetBtn.innerText = '🔄 Ulangi Susunan';
+    resetBtn.onclick = () => { if (!soalSudahTerjawab) renderPuzzle(s, area); };
+
+    area.innerHTML = '';
+    area.appendChild(slotWrap);
+    area.appendChild(hurufWrap);
+    area.appendChild(resetBtn);
+  }
+
+  function updateSlotPuzzle(targetKata, hurufWrap) {
+    const targetTanpaSpasi = targetKata.replace(/\s+/g, '');
+    const slots = document.querySelectorAll('#puzzleSlots .puzzle-slot');
+    let ptr = 0;
+
+    for (let i = 0; i < targetKata.length; i++) {
+      if (targetKata[i] === ' ') continue;
+      slots[i].innerText = jawabanPuzzleUser[ptr] || '';
+      ptr++;
+    }
+
+    if (jawabanPuzzleUser.length === targetTanpaSpasi.length) {
+      soalSudahTerjawab = true;
+      hentikanMic();
+      sesiPembacaanId++;
+
+      hurufWrap.querySelectorAll('button').forEach(b => b.disabled = true);
+      const susunan = jawabanPuzzleUser.join('');
+      const fb = document.getElementById('feedbackBanner');
+      const namaPanggilan = currentUser ? currentUser.nama : 'Keren';
+
+      if (susunan === targetTanpaSpasi) {
+        skor++;
+        fb.style.color = '#059669';
+        fb.innerText = `🎉 Keren sekali, ${namaPanggilan}! Tersusun: ${targetKata}`;
+        ucapkanTeks(`Keren sekali, ${namaPanggilan}! Susunanmu benar, ${targetKata}!`, () => setTimeout(lanjutSoalBerikutnya, 350));
+      } else {
+        fb.style.color = '#e11d48';
+        fb.innerText = `💡 Tetap semangat, ${namaPanggilan}! Susunan benar: ${targetKata}`;
+        ucapkanTeks(`Tetap semangat, ${namaPanggilan}! Susunan yang benar adalah ${targetKata}`, () => setTimeout(lanjutSoalBerikutnya, 350));
+      }
+    }
+  }
+
+  function lanjutSoalBerikutnya() {
+    indexSoal++;
+    if (indexSoal < modulAktif.soal.length) {
+      simpanStateAktivitas({ inQuiz: true, modulId: modulAktif.id, indexSoal, skor });
+      tampilkanSoal();
+    } else {
+      hapusStateKuis();
+      tampilkanModalHasil();
+    }
+  }
+
+  function tampilkanModalHasil() {
+    hentikanMic();
+    const total = modulAktif.soal.length;
+    const persen = (skor / total) * 100;
+    let bintang = 1;
+    if (persen === 100) bintang = 3;
+    else if (persen >= 60) bintang = 2;
+
+    simpanHasilKeServer(modulAktif, skor, total, bintang);
+
+    const semuaModul = getBankSoal();
+    const tamatSemua = semuaModul.every(m => getBintangAktif(m.id) > 0);
+    const namaPanggilan = currentUser ? currentUser.nama : '';
+
+    document.getElementById('modalJudul').innerText = bintang === 3 ? `Sempurna, ${namaPanggilan}! 🎉` : `Modul Selesai, ${namaPanggilan}! 👏`;
+    document.getElementById('modalBintang').innerText = '⭐'.repeat(bintang);
+    document.getElementById('modalPesan').innerText = `Kamu menjawab benar ${skor} dari ${total} soal!`;
+    document.getElementById('modalPialaTamat').style.display = tamatSemua ? 'block' : 'none';
+    document.getElementById('modalSelesai').style.display = 'flex';
+
+    ucapkanTeks(`Selamat ${namaPanggilan}! Kamu hebat sekali, modul selesai dan kamu mendapatkan ${bintang} bintang!`);
+  }
+
+  function tutupModalDanKembali() {
+    document.getElementById('modalSelesai').style.display = 'none';
+    tutupKuis();
+  }
+
+  function tutupKuis() {
+    hentikanMic();
+    sesiPembacaanId++;
+    hentikanSemuaSuara();
+    hapusStateKuis();
+    document.getElementById('quizBox').style.display = 'none';
+    document.getElementById('kidMapView').style.display = 'block';
+    document.getElementById('kidBottomNav').style.display = 'flex';
+    renderPetaModul();
+    lanjutkanMusikBeranda();
+  }
+
+  /* ================= MUSIK BERANDA (AUTO ON / OFF SAAT KUIS) ================= */
+  let musikAktif = localStorage.getItem('nusa_musik_aktif') !== '0';
+
+  function sedangDiKuis() {
+    const qb = document.getElementById('quizBox');
+    return Boolean(qb && qb.style.display === 'block');
+  }
+
+  function updateTombolMusik() {
+    const btn = document.getElementById('btnMusikBeranda');
+    if (!btn) return;
+    btn.classList.toggle('is-playing', musikAktif);
+    btn.innerText = musikAktif ? '🎵 Musik ON' : '🎵 Musik OFF';
+  }
+
+  function jedaMusikUntukKuis() {
+    const bg = document.getElementById('bgMusic');
+    if (bg) bg.pause();
+  }
+
+  function lanjutkanMusikBeranda() {
+    const bg = document.getElementById('bgMusic');
+    updateTombolMusik();
+    if (!bg || !musikAktif || sedangDiKuis()) return;
+    bg.volume = 0.25;
+    bg.play().catch(() => {});
+  }
+
+  function toggleMusikBeranda() {
+    const bg = document.getElementById('bgMusic');
+    if (!bg) return;
+    musikAktif = !musikAktif;
+    localStorage.setItem('nusa_musik_aktif', musikAktif ? '1' : '0');
+    updateTombolMusik();
+    if (musikAktif && !sedangDiKuis()) {
+      bg.volume = 0.25;
+      bg.play().catch(() => {
+        tampilkanToast('⚠️ File musik_beranda.mp3 belum tersedia atau diblokir browser');
+      });
+    } else {
+      bg.pause();
+    }
+  }
+
+  function cobaPutarMusikJikaAktif() {
+    lanjutkanMusikBeranda();
+  }
+
+  function aktifkanMusikSaatInteraksiPertama(e) {
+    if (e && e.target && e.target.closest && e.target.closest('#btnMusikBeranda')) return;
+    if (!musikAktif || sedangDiKuis()) return;
+    const bg = document.getElementById('bgMusic');
+    if (bg && bg.paused) {
+      bg.volume = 0.25;
+      bg.play().catch(() => {});
+    }
+  }
+  document.addEventListener('pointerdown', aktifkanMusikSaatInteraksiPertama, { passive: true });
+  document.addEventListener('keydown', aktifkanMusikSaatInteraksiPertama, { passive: true });
+
+  /* ================= INISIALISASI DARI SESI HUB UTAMA ================= */
+  window.onload = () => {
+    try {
+      const lokal = localStorage.getItem('cache_3bahasa_server');
+      if (lokal) DB_CACHE = JSON.parse(lokal);
+    } catch (e) {}
+
+    let hubSess = null;
+    try {
+      hubSess = JSON.parse(localStorage.getItem('nusa_session_v1') || 'null');
+    } catch (e) {}
+
+    if (!hubSess || !hubSess.id) {
+      window.location.replace('../../index.html?needLogin=1');
+      return;
+    }
+
+    if (window.hasNusaAccess && !window.hasNusaAccess('bahasa')) {
+      window.location.replace('../../index.html?noAccess=bahasa');
+      return;
+    }
+
+    const sesiDariHub = {
+      role: 'siswa',
+      id: hubSess.id,
+      nama: hubSess.nama || hubSess.username || 'Teman Kecil',
+      avatar: hubSess.avatar || '🧒'
+    };
+
+    sessionStorage.setItem('sesi_3bahasa_v3', JSON.stringify(sesiDariHub));
+    aktifkanSesi(sesiDariHub);
+
+    if (hubSess.role === 'guru' || hubSess.role === 'admin') {
+      const btnModeBebas = document.getElementById('btnModeBebas');
+      if (btnModeBebas) btnModeBebas.style.display = 'inline-flex';
+      modeBebas = true;
+    }
+
+    sinkronkanDariServer(false);
+    cobaPutarMusikJikaAktif();
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+[
+  {
+    "tanya": "Di mana posisi 🐱 terhadap kotak?",
+    "visual": "top",
+    "obj": "🐱",
+    "opsi": [
+      "Di atas",
+      "Di bawah",
+      "Di samping"
+    ],
+    "jawaban": "Di atas"
+  },
+  {
+    "tanya": "Di mana posisi ⚽ terhadap kotak?",
+    "visual": "bottom",
+    "obj": "⚽",
+    "opsi": [
+      "Di atas",
+      "Di bawah",
+      "Di dalam"
+    ],
+    "jawaban": "Di bawah"
+  },
+  {
+    "tanya": "Di mana posisi 🍎 terhadap kotak?",
+    "visual": "left",
+    "obj": "🍎",
+    "opsi": [
+      "Di kiri",
+      "Di kanan",
+      "Di atas"
+    ],
+    "jawaban": "Di kiri"
+  },
+  {
+    "tanya": "Di mana posisi ⭐ terhadap kotak?",
+    "visual": "right",
+    "obj": "⭐",
+    "opsi": [
+      "Di kiri",
+      "Di kanan",
+      "Di bawah"
+    ],
+    "jawaban": "Di kanan"
+  },
+  {
+    "tanya": "Di mana posisi 🧸 terhadap kotak?",
+    "visual": "inside",
+    "obj": "🧸",
+    "opsi": [
+      "Di dalam",
+      "Di atas",
+      "Di bawah"
+    ],
+    "jawaban": "Di dalam"
+  },
+  {
+    "tanya": "Benda mana yang ada di langit (ATAS)?",
+    "opsi": [
+      "☀️",
+      "🚗",
+      "🐟"
+    ],
+    "jawaban": "☀️"
+  },
+  {
+    "tanya": "Bagian tubuh mana yang paling BAWAH?",
+    "opsi": [
+      "👀",
+      "👃",
+      "🦶"
+    ],
+    "jawaban": "🦶"
+  },
+  {
+    "tanya": "Hewan mana yang berada di antara 🍎 dan 🍌?",
+    "visual": "between",
+    "left": "🍎",
+    "mid": "🐱",
+    "right": "🍌",
+    "opsi": [
+      "🐱",
+      "🍎",
+      "🍌"
+    ],
+    "jawaban": "🐱"
+  },
+  {
+    "tanya": "Mana yang berada di PALING KIRI?",
+    "visual": "between",
+    "left": "🚗",
+    "mid": "🚌",
+    "right": "🚲",
+    "opsi": [
+      "🚗",
+      "🚌",
+      "🚲"
+    ],
+    "jawaban": "🚗"
+  },
+  {
+    "tanya": "Mana yang berada di PALING KANAN?",
+    "visual": "between",
+    "left": "🌸",
+    "mid": "🌼",
+    "right": "🌳",
+    "opsi": [
+      "🌸",
+      "🌼",
+      "🌳"
+    ],
+    "jawaban": "🌳"
+  }
+]

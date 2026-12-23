@@ -1,0 +1,112 @@
+[
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🪥 (sikat gigi)?",
+    "ikon": "🪥",
+    "opsi": [
+      "🧴",
+      "😁",
+      "🍽️"
+    ],
+    "jawaban": "😁",
+    "ket": "Sikat gigi dipakai untuk gigi."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🌧️ (hujan)?",
+    "ikon": "🌧️",
+    "opsi": [
+      "☂️",
+      "🕶️",
+      "🍦"
+    ],
+    "jawaban": "☂️",
+    "ket": "Saat hujan kita pakai payung."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk ✏️ (pensil)?",
+    "ikon": "✏️",
+    "opsi": [
+      "🥣",
+      "📓",
+      "🛏️"
+    ],
+    "jawaban": "📓",
+    "ket": "Pensil untuk menulis di buku."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🧦 (kaus kaki)?",
+    "ikon": "🧦",
+    "opsi": [
+      "🧢",
+      "👟",
+      "🧤"
+    ],
+    "jawaban": "👟",
+    "ket": "Kaus kaki dipakai bersama sepatu."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🔑 (kunci)?",
+    "ikon": "🔑",
+    "opsi": [
+      "🚪",
+      "📺",
+      "🌳"
+    ],
+    "jawaban": "🚪",
+    "ket": "Kunci untuk membuka pintu."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🐟 (ikan)?",
+    "ikon": "🐟",
+    "opsi": [
+      "🌳",
+      "💧",
+      "🔥"
+    ],
+    "jawaban": "💧",
+    "ket": "Ikan hidup di air."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🐝 (lebah)?",
+    "ikon": "🐝",
+    "opsi": [
+      "🍯",
+      "🚗",
+      "⚽"
+    ],
+    "jawaban": "🍯",
+    "ket": "Lebah menghasilkan madu."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🌙 (bulan)?",
+    "ikon": "🌙",
+    "opsi": [
+      "⭐",
+      "☂️",
+      "🏖️"
+    ],
+    "jawaban": "⭐",
+    "ket": "Bulan bersinar bersama bintang."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🐰 (kelinci)?",
+    "ikon": "🐰",
+    "opsi": [
+      "🥕",
+      "🐟",
+      "⛽"
+    ],
+    "jawaban": "🥕",
+    "ket": "Kelinci suka makan wortel."
+  },
+  {
+    "tanya": "Apa pasangan yang cocok untuk 🍳 (wajan)?",
+    "ikon": "🍳",
+    "opsi": [
+      "🔥",
+      "🚿",
+      "🛏️"
+    ],
+    "jawaban": "🔥",
+    "ket": "Wajan dipakai di atas kompor."
+  }
+]

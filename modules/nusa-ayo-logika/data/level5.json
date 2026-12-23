@@ -1,0 +1,92 @@
+[
+  {
+    "tanya": "Manakah yang termasuk BUAH?",
+    "opsi": [
+      "🥕",
+      "🍎",
+      "🪑"
+    ],
+    "jawaban": "🍎"
+  },
+  {
+    "tanya": "Manakah yang termasuk HEWAN?",
+    "opsi": [
+      "🐱",
+      "⚽",
+      "📘"
+    ],
+    "jawaban": "🐱"
+  },
+  {
+    "tanya": "Manakah yang termasuk KENDARAAN?",
+    "opsi": [
+      "🌳",
+      "🚗",
+      "🍞"
+    ],
+    "jawaban": "🚗"
+  },
+  {
+    "tanya": "Manakah yang termasuk ALAT SEKOLAH?",
+    "opsi": [
+      "✏️",
+      "🍌",
+      "👕"
+    ],
+    "jawaban": "✏️"
+  },
+  {
+    "tanya": "Manakah yang termasuk SAYURAN?",
+    "opsi": [
+      "🍩",
+      "🥦",
+      "🚲"
+    ],
+    "jawaban": "🥦"
+  },
+  {
+    "tanya": "Manakah yang termasuk PAKAIAN?",
+    "opsi": [
+      "👕",
+      "🐟",
+      "🌙"
+    ],
+    "jawaban": "👕"
+  },
+  {
+    "tanya": "Manakah yang termasuk MAKANAN?",
+    "opsi": [
+      "👟",
+      "🍚",
+      "🔑"
+    ],
+    "jawaban": "🍚"
+  },
+  {
+    "tanya": "Manakah yang termasuk BENDA LANGIT?",
+    "opsi": [
+      "⭐",
+      "🪑",
+      "🧴"
+    ],
+    "jawaban": "⭐"
+  },
+  {
+    "tanya": "Manakah yang hidup di AIR?",
+    "opsi": [
+      "🦅",
+      "🐟",
+      "🐪"
+    ],
+    "jawaban": "🐟"
+  },
+  {
+    "tanya": "Manakah yang bisa TERBANG?",
+    "opsi": [
+      "🐢",
+      "🐦",
+      "🐄"
+    ],
+    "jawaban": "🐦"
+  }
+]

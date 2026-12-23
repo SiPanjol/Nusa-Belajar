@@ -1,0 +1,276 @@
+:root {
+  --bg-grad: linear-gradient(180deg, #eaf6ff 0%, #f7fbff 55%, #f0faf4 100%);
+  --line: #e2ecf5;
+  --text: #1e293b;
+  --muted: #64748b;
+  --shadow-card: 0 8px 22px rgba(30, 64, 110, 0.08), 0 2px 6px rgba(30, 64, 110, 0.04);
+  --font-display: 'Fredoka', 'Comic Sans MS', sans-serif;
+  --font-body: 'Nunito', 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y; }
+
+html, body {
+  margin: 0; padding: 0; width: 100%; max-width: 100%; min-height: 100dvh;
+  overflow-x: clip; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: auto;
+  font-family: var(--font-body); color: var(--text); background: var(--bg-grad);
+}
+
+button, a, input, select, .nusa-mod-card, .nusa-level-card, .nusa-trophy-strip, .pilihan-btn, .huruf-btn {
+  touch-action: manipulation;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+
+.tablet-shell, .tablet-screen { width: 100%; min-height: 100dvh; display: flex; flex-direction: column; }
+
+.sync-toast {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+  background: #1e293b; color: #fff; padding: 9px 18px; border-radius: 999px;
+  font-size: 0.84rem; font-weight: 800; z-index: 200; display: none;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25); white-space: nowrap;
+}
+
+.kid-world {
+  flex: 1; min-height: 100dvh; display: flex; flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.12), transparent 32%),
+    #f4f9ff;
+}
+
+.nusa-topbar {
+  position: sticky; top: 0; z-index: 40; width: 100%; padding: 10px 18px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--line); box-shadow: 0 4px 14px rgba(30, 64, 110, 0.05);
+}
+
+.nusa-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.nusa-logo-badge { width: 40px; height: 40px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nusa-img-icon { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+.nusa-brand-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: #0f172a; line-height: 1.1; }
+.nusa-brand-sub { font-size: 0.72rem; font-weight: 800; color: var(--muted); }
+
+.nusa-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.tb-pill {
+  border: 1.5px solid #e2e8f0; background: #ffffff; color: #334155; padding: 7px 14px; border-radius: 999px;
+  font-family: var(--font-body); font-size: 0.82rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.tb-pill:active { transform: translateY(1px); }
+.tb-suara { border-color: #a7f3d0; color: #059669; background: #ecfdf5; }
+.tb-star { border-color: #fde68a; color: #b45309; background: #fffbeb; cursor: default; }
+.tb-amber { border-color: #fde68a; color: #b45309; background: #fef3c7; }
+.tb-musik { border-color: #c7d2fe; color: #4f46e5; background: #eef2ff; }
+.tb-musik.is-playing { background: #4f46e5; color: #ffffff; border-color: #4338ca; }
+.tb-beranda { border-color: #bae6fd; color: #0369a1; background: #f0f9ff; }
+
+.kid-scroll-area { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 20px 18px 40px; }
+
+.nusa-hero-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 62%, #ecfdf5 100%);
+  border-radius: 26px; padding: 24px 26px; border: 1.5px solid #dceaf7;
+  box-shadow: 0 12px 28px rgba(30, 64, 110, 0.08);
+  display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-bottom: 22px;
+}
+.hero-left { flex: 1; min-width: 0; }
+.hero-status-pill { display: inline-flex; align-items: center; gap: 7px; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; margin-bottom: 12px; }
+.hero-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+.hero-greeting { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: #0f172a; margin: 0 0 4px; line-height: 1.2; }
+.hero-name-pill { background: #d1fae5; color: #059669; padding: 1px 12px; border-radius: 12px; display: inline-block; }
+.hero-question { font-family: var(--font-display); font-size: 1.28rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
+.hero-desc { margin: 0 0 16px; font-size: 0.9rem; font-weight: 700; color: var(--muted); line-height: 1.45; max-width: 520px; }
+
+.hero-stats-row { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.hero-stat-card { background: #ffffff; border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 16px; display: flex; align-items: center; gap: 10px; min-width: 148px; box-shadow: 0 4px 10px rgba(30, 64, 110, 0.04); }
+.hero-stat-icon { font-size: 1.45rem; }
+.hero-stat-val { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: #0f172a; line-height: 1.1; }
+.hero-stat-lbl { font-size: 0.74rem; font-weight: 800; color: var(--muted); }
+
+.hero-progress-wrap { background: #ffffff; border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; max-width: 440px; }
+.hero-progress-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: #334155; margin-bottom: 6px; }
+.hero-progress-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.hero-progress-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9); border-radius: 999px; transition: width 0.35s ease; }
+
+.hero-right { flex-shrink: 0; }
+.hero-mascot-ring { position: relative; width: 184px; height: 184px; border-radius: 50%; background: radial-gradient(circle, #fef3c7 0%, #e0f2fe 70%, transparent 72%); display: flex; align-items: center; justify-content: center; }
+.hero-mascot-circle { width: 120px; height: 120px; border-radius: 50%; background: #ffffff; border: 4px solid #ffffff; box-shadow: 0 12px 26px rgba(14, 165, 233, 0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.nusa-img-hero { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.float-chip { position: absolute; background: #ffffff; border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 11px; font-size: 0.76rem; font-weight: 800; box-shadow: 0 5px 12px rgba(30, 64, 110, 0.1); }
+.chip-1 { top: 8px; left: -6px; color: #0284c7; }
+.chip-2 { top: 18px; right: -10px; color: #059669; }
+.chip-3 { bottom: 12px; left: 6px; color: #d97706; }
+.chip-4 { bottom: 12px; right: 2px; color: #7c3aed; }
+
+.nusa-modules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.nusa-mod-card { background: #ffffff; border-radius: 24px; padding: 18px 20px; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
+.nusa-mod-card:hover { transform: translateY(-2px); }
+.nusa-mod-card:active { transform: translateY(2px); }
+
+.nusa-mod-card.theme-blue { border-color: #bfdbfe; box-shadow: 0 6px 0 #93c5fd, 0 12px 24px rgba(37, 99, 235, 0.08); }
+.nusa-mod-card.theme-green { border-color: #a7f3d0; box-shadow: 0 6px 0 #6ee7b7, 0 12px 24px rgba(16, 185, 129, 0.08); }
+.nusa-mod-card.theme-orange { border-color: #fde68a; box-shadow: 0 6px 0 #fcd34d, 0 12px 24px rgba(245, 158, 11, 0.09); }
+.nusa-mod-card.theme-purple { border-color: #ddd6fe; box-shadow: 0 6px 0 #c4b5fd, 0 12px 24px rgba(124, 58, 237, 0.08); }
+
+.mod-top-row { display: flex; justify-content: space-between; align-items: center; }
+.mod-badge-count { font-size: 0.76rem; font-weight: 800; padding: 4px 11px; border-radius: 999px; }
+.theme-blue .mod-badge-count { background: #eff6ff; color: #1d4ed8; }
+.theme-green .mod-badge-count { background: #ecfdf5; color: #047857; }
+.theme-orange .mod-badge-count { background: #fffbeb; color: #b45309; }
+.theme-purple .mod-badge-count { background: #f5f3ff; color: #6d28d9; }
+
+.mod-star-pill { background: #fffbeb; border: 1px solid #fde68a; color: #b45309; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+.mod-body-row { display: flex; align-items: flex-start; gap: 14px; }
+.mod-icon-box { width: 62px; height: 62px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2.15rem; flex-shrink: 0; }
+.theme-blue .mod-icon-box { background: #eff6ff; border: 1.5px solid #bfdbfe; }
+.theme-green .mod-icon-box { background: #ecfdf5; border: 1.5px solid #a7f3d0; }
+.theme-orange .mod-icon-box { background: #fffbeb; border: 1.5px solid #fde68a; }
+.theme-purple .mod-icon-box { background: #f5f3ff; border: 1.5px solid #ddd6fe; }
+
+.mod-text { flex: 1; min-width: 0; text-align: left; }
+.mod-title { font-family: var(--font-display); font-size: 1.24rem; font-weight: 700; margin-bottom: 4px; }
+.theme-blue .mod-title { color: #1d4ed8; }
+.theme-green .mod-title { color: #059669; }
+.theme-orange .mod-title { color: #d97706; }
+.theme-purple .mod-title { color: #6d28d9; }
+
+.mod-desc { font-size: 0.85rem; font-weight: 700; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
+.mod-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-tag { font-size: 0.72rem; font-weight: 800; background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 3px 9px; border-radius: 999px; }
+
+.mod-footer-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px; }
+.mod-prog-mini { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+.mod-cta-btn { padding: 9px 18px; border-radius: 999px; color: #ffffff; font-size: 0.85rem; font-weight: 800; }
+.theme-blue .mod-cta-btn { background: #2563eb; box-shadow: 0 3px 0 #1d4ed8; }
+.theme-green .mod-cta-btn { background: #10b981; box-shadow: 0 3px 0 #059669; }
+.theme-orange .mod-cta-btn { background: #f59e0b; box-shadow: 0 3px 0 #d97706; }
+.theme-purple .mod-cta-btn { background: #7c3aed; box-shadow: 0 3px 0 #6d28d9; }
+
+.nusa-trophy-strip {
+  margin-top: 16px; background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+  border: 2px solid #fde68a; border-radius: 20px; padding: 14px 18px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
+  box-shadow: 0 5px 0 #fcd34d, 0 8px 18px rgba(245, 158, 11, 0.08);
+}
+.nusa-trophy-strip:hover { transform: translateY(-2px); }
+.nts-left { display: flex; align-items: center; gap: 12px; text-align: left; }
+.nts-icon { width: 46px; height: 46px; border-radius: 14px; background: #fef3c7; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
+.nts-title { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: #b45309; }
+.nts-sub { font-size: 0.78rem; font-weight: 700; color: #78716c; }
+.nts-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.nts-btn { background: #f59e0b; color: #ffffff; font-size: 0.82rem; font-weight: 800; padding: 8px 14px; border-radius: 999px; box-shadow: 0 3px 0 #d97706; white-space: nowrap; }
+.nusa-footer-note { text-align: center; font-size: 0.78rem; font-weight: 700; color: #94a3b8; margin-top: 22px; }
+
+.view-nav-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.btn-back-home { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 999px; padding: 8px 16px; font-size: 0.86rem; font-weight: 800; color: #334155; cursor: pointer; box-shadow: 0 3px 0 #cbd5e1; }
+.view-lang-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: #0f172a; }
+
+.nusa-level-banner { border-radius: 22px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; margin-bottom: 18px; color: #ffffff; }
+.nusa-level-banner.theme-blue { background: linear-gradient(135deg, #0ea5e9, #2563eb); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22); }
+.nusa-level-banner.theme-green { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 10px 24px rgba(16, 185, 129, 0.22); }
+.nusa-level-banner.theme-orange { background: linear-gradient(135deg, #f59e0b, #ea580c); box-shadow: 0 10px 24px rgba(234, 88, 12, 0.22); }
+.nusa-level-banner.theme-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 10px 24px rgba(109, 40, 217, 0.22); }
+
+.nlb-avatar { width: 66px; height: 66px; border-radius: 18px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14); }
+.nusa-img-banner { width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
+.nlb-content { flex: 1; min-width: 0; text-align: left; }
+.nlb-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.2; margin-bottom: 3px; }
+.nlb-sub { font-size: 0.88rem; font-weight: 700; opacity: 0.94; margin-bottom: 10px; }
+.nlb-progress-row { display: flex; align-items: center; gap: 12px; }
+.nlb-track { flex: 1; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+.nlb-fill { height: 100%; border-radius: 999px; background: #fde047; transition: width 0.35s ease; }
+.nlb-count { font-size: 0.84rem; font-weight: 900; white-space: nowrap; }
+
+.nusa-level-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.nusa-level-card { width: 100%; background: #ffffff; border: 1.5px solid var(--line); border-bottom-width: 4px; border-radius: 20px; padding: 14px 16px 16px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 6px 16px rgba(30, 64, 110, 0.06); }
+.nusa-level-card:hover { transform: translateY(-2px); }
+.nlc-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.nlc-pill { font-size: 0.72rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+.nlc-arrow { width: 26px; height: 26px; border-radius: 50%; background: #f1f5f9; color: #475569; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 900; }
+.nlc-star-done { font-size: 0.85rem; letter-spacing: 1px; }
+.nlc-body { display: flex; align-items: center; gap: 12px; }
+.nlc-icon { width: 48px; height: 48px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; flex-shrink: 0; }
+.nlc-text { flex: 1; min-width: 0; }
+.nlc-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #0f172a; line-height: 1.25; margin-bottom: 2px; }
+.nlc-sub { font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.3; }
+
+.lc-amber   { border-bottom-color: #f59e0b; } .lc-amber .nlc-pill   { background: #fef3c7; color: #b45309; }
+.lc-orange  { border-bottom-color: #f97316; } .lc-orange .nlc-pill  { background: #ffedd5; color: #c2410c; }
+.lc-blue    { border-bottom-color: #3b82f6; } .lc-blue .nlc-pill    { background: #dbeafe; color: #1d4ed8; }
+.lc-green   { border-bottom-color: #10b981; } .lc-green .nlc-pill   { background: #d1fae5; color: #047857; }
+.lc-purple  { border-bottom-color: #8b5cf6; } .lc-purple .nlc-pill  { background: #ede9fe; color: #6d28d9; }
+.lc-pink    { border-bottom-color: #f43f5e; } .lc-pink .nlc-pill    { background: #ffe4e6; color: #be123c; }
+.lc-teal    { border-bottom-color: #14b8a6; } .lc-teal .nlc-pill    { background: #ccfbf1; color: #0f766e; }
+.lc-indigo  { border-bottom-color: #6366f1; } .lc-indigo .nlc-pill  { background: #e0e7ff; color: #4338ca; }
+.lc-magenta { border-bottom-color: #d946ef; } .lc-magenta .nlc-pill { background: #fae8ff; color: #a21caf; }
+.lc-sky     { border-bottom-color: #0ea5e9; } .lc-sky .nlc-pill     { background: #e0f2fe; color: #0369a1; }
+
+.nusa-banner { background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border-radius: 24px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; border: 2px solid #dbeafe; box-shadow: 0 6px 0 #bfdbfe, var(--shadow-card); margin-bottom: 18px; }
+.nusa-mascot { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, #10b981, #06b6d4); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nusa-speech { flex: 1; text-align: left; }
+.nusa-speech-title { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; color: #0f172a; margin-bottom: 2px; }
+.nusa-speech-text { font-size: 0.86rem; font-weight: 700; color: #475569; line-height: 1.38; }
+
+.trophy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
+.trophy-card { background: #fffbeb; border-radius: 20px; padding: 18px 12px; text-align: center; border: 2.5px solid #fde047; box-shadow: 0 5px 0 #eab308; }
+.trophy-card.locked { background: #f8fafc; border-color: #e2e8f0; box-shadow: 0 4px 0 #cbd5e1; opacity: 0.78; }
+
+.quiz-box { background: #ffffff; border-radius: 26px; padding: 22px 18px; text-align: center; border: 2px solid #dbeafe; box-shadow: 0 8px 0 #bfdbfe, var(--shadow-card); display: none; }
+.quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.9rem; font-weight: 800; color: #475569; gap: 8px; }
+.progress-bar-bg { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #0ea5e9); width: 10%; border-radius: 999px; transition: width 0.3s; }
+
+.audio-controls-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.btn-suara { background: #0ea5e9; color: #fff; border: none; border-radius: 999px; padding: 9px 16px; font-size: 0.86rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #0284c7; }
+.mic-status-pill { display: inline-flex; align-items: center; gap: 8px; background: #f8fafc; border: 2px solid #cbd5e1; padding: 8px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; color: #1e293b; cursor: pointer; box-shadow: 0 4px 0 #cbd5e1; }
+.mic-status-pill.listening { background: #fff1f2; border-color: #f43f5e; color: #be123c; box-shadow: 0 4px 0 #e11d48; }
+
+.heard-text { font-size: 0.82rem; color: #0284c7; font-weight: 800; min-height: 20px; margin-bottom: 6px; }
+.tipe-pill { display: inline-block; background: #f0f9ff; color: #0369a1; border: 1.5px solid #bae6fd; font-size: 0.78rem; font-weight: 800; padding: 5px 14px; border-radius: 999px; margin-bottom: 10px; }
+.soal-gambar { font-size: 4.2rem; margin: 6px 0; }
+.soal-teks { font-size: 1.2rem; font-weight: 800; margin-bottom: 18px; line-height: 1.4; color: #0f172a; }
+
+.pilihan-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.pilihan-btn { min-height: 58px; padding: 14px 16px; font-size: 1.12rem; font-weight: 800; border: 2.5px solid #bae6fd; background: #f8fbff; border-radius: 18px; cursor: pointer; color: #0f172a; box-shadow: 0 5px 0 #7dd3fc; }
+.pilihan-btn.sedang-dibaca { background: #fffbeb; border-color: #f59e0b; box-shadow: 0 5px 0 #d97706; }
+.pilihan-btn.benar { background: #10b981 !important; border-color: #059669 !important; color: #fff !important; box-shadow: 0 5px 0 #047857 !important; }
+.pilihan-btn.salah { background: #f43f5e !important; border-color: #e11d48 !important; color: #fff !important; box-shadow: 0 5px 0 #be123c !important; }
+
+.puzzle-slot-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; min-height: 54px; }
+.puzzle-slot { width: 46px; height: 50px; border: 3px dashed #8b5cf6; border-radius: 14px; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; display: flex; align-items: center; justify-content: center; background: #f5f3ff; color: #5b21b6; }
+.puzzle-huruf-wrap { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.huruf-btn { width: 52px; height: 54px; background: #fef3c7; border: 2.5px solid #fbbf24; border-radius: 16px; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; cursor: pointer; box-shadow: 0 5px 0 #d97706; color: #451a03; }
+.huruf-btn:disabled { opacity: 0.35; box-shadow: none; }
+
+.btn-reset-puzzle { background: #e2e8f0; color: #334155; border: none; padding: 9px 16px; border-radius: 12px; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+.feedback-banner { margin-top: 14px; font-size: 1.08rem; font-weight: 800; min-height: 28px; }
+.btn-kembali { margin-top: 16px; padding: 11px 20px; background: #f43f5e; color: #fff; border: none; border-radius: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #be123c; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 100; padding: 16px; }
+.modal-card { background: #ffffff; border-radius: 28px; padding: 26px 22px; max-width: 390px; width: 100%; text-align: center; border: 3px solid #fde047; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24); }
+.modal-bintang { font-size: 3rem; margin: 10px 0; }
+.modal-btn { margin-top: 14px; padding: 12px 24px; background: #10b981; color: #fff; border: none; border-radius: 16px; font-size: 1.02rem; font-weight: 800; cursor: pointer; box-shadow: 0 5px 0 #059669; }
+
+@media (max-width: 720px) {
+  .nusa-hero-card { flex-direction: column; text-align: left; padding: 18px 16px; gap: 14px; }
+  .hero-greeting { font-size: 1.48rem; }
+  .hero-question { font-size: 1.1rem; }
+  .hero-right { display: none; }
+  .nusa-modules-grid { grid-template-columns: 1fr; gap: 14px; }
+  .nusa-topbar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+  .nusa-brand-sub { display: none; }
+  .nusa-topbar-actions { width: 100%; gap: 5px; }
+  .tb-pill { padding: 5px 9px; font-size: 0.74rem; }
+}
+
+@media (max-width: 600px) {
+  .nusa-level-banner { padding: 14px; gap: 12px; }
+  .nlb-avatar { width: 54px; height: 54px; border-radius: 14px; }
+  .nlb-title { font-size: 1.15rem; }
+  .nlb-sub { font-size: 0.78rem; margin-bottom: 8px; }
+  .nusa-level-grid { grid-template-columns: 1fr; gap: 12px; }
+  .nusa-trophy-strip { flex-direction: column; align-items: flex-start; }
+  .nts-right { width: 100%; justify-content: space-between; }
+}

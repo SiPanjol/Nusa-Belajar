@@ -1,0 +1,112 @@
+[
+  {
+    "tanya": "Urutan pola: 🍎 🍌 🍎 🍌 — selanjutnya apa?",
+    "pola": [
+      "🍎",
+      "🍌",
+      "🍎",
+      "🍌",
+      "?"
+    ],
+    "opsi": [
+      "🍎",
+      "🍌",
+      "🍊"
+    ],
+    "jawaban": "🍎"
+  },
+  {
+    "tanya": "Mana yang BUKAN buah?",
+    "items": [
+      "🍎",
+      "🍇",
+      "🚌",
+      "🍓"
+    ],
+    "jawaban": "🚌"
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🦆",
+    "opsi": [
+      "🦆",
+      "🐢",
+      "🐱"
+    ]
+  },
+  {
+    "tanya": "Kalau haus, kita sebaiknya...",
+    "ikon": "🥵",
+    "opsi": [
+      "Minum air",
+      "Tidur",
+      "Mencuci baju"
+    ],
+    "jawaban": "Minum air"
+  },
+  {
+    "tanya": "Mana yang PALING BESAR?",
+    "opsi": [
+      "🐭",
+      "🐕",
+      "🐳"
+    ],
+    "jawaban": "🐳"
+  },
+  {
+    "tanya": "Apa pasangan 🌧️?",
+    "ikon": "🌧️",
+    "opsi": [
+      "☂️",
+      "✏️",
+      "🍕"
+    ],
+    "jawaban": "☂️"
+  },
+  {
+    "tanya": "Di mana posisi 🐦?",
+    "visual": "top",
+    "obj": "🐦",
+    "opsi": [
+      "Di atas",
+      "Di bawah",
+      "Di dalam"
+    ],
+    "jawaban": "Di atas"
+  },
+  {
+    "tanya": "Mana yang BERBEDA?",
+    "items": [
+      "🚗",
+      "🚌",
+      "🚂",
+      "🍎"
+    ],
+    "jawaban": "🍎"
+  },
+  {
+    "tanya": "Pola: ⭐ 🌙 ⭐ 🌙 — selanjutnya?",
+    "pola": [
+      "⭐",
+      "🌙",
+      "⭐",
+      "🌙",
+      "?"
+    ],
+    "opsi": [
+      "⭐",
+      "🌙",
+      "☀️"
+    ],
+    "jawaban": "⭐"
+  },
+  {
+    "tanya": "Mana hewan yang hidup di laut?",
+    "opsi": [
+      "🐳",
+      "🦁",
+      "🦅"
+    ],
+    "jawaban": "🐳"
+  }
+]

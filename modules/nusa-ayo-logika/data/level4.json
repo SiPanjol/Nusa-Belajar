@@ -1,0 +1,102 @@
+[
+  {
+    "tanya": "Mana hewan yang PALING BESAR?",
+    "opsi": [
+      "🐜",
+      "🐱",
+      "🐘"
+    ],
+    "jawaban": "🐘",
+    "ket": "Gajah paling besar."
+  },
+  {
+    "tanya": "Mana hewan yang PALING KECIL?",
+    "opsi": [
+      "🐘",
+      "🐄",
+      "🐜"
+    ],
+    "jawaban": "🐜",
+    "ket": "Semut paling kecil."
+  },
+  {
+    "tanya": "Mana kendaraan yang PALING PANJANG?",
+    "opsi": [
+      "🚲",
+      "🚗",
+      "🚂"
+    ],
+    "jawaban": "🚂",
+    "ket": "Kereta api paling panjang."
+  },
+  {
+    "tanya": "Mana buah yang PALING BESAR?",
+    "opsi": [
+      "🍒",
+      "🍎",
+      "🍉"
+    ],
+    "jawaban": "🍉",
+    "ket": "Semangka paling besar."
+  },
+  {
+    "tanya": "Mana buah yang PALING KECIL?",
+    "opsi": [
+      "🍉",
+      "🍊",
+      "🫐"
+    ],
+    "jawaban": "🫐",
+    "ket": "Bluberi paling kecil."
+  },
+  {
+    "tanya": "Mana hewan yang PALING TINGGI?",
+    "opsi": [
+      "🦒",
+      "🐰",
+      "🐥"
+    ],
+    "jawaban": "🦒",
+    "ket": "Jerapah berleher panjang."
+  },
+  {
+    "tanya": "Mana benda yang PALING RINGAN?",
+    "opsi": [
+      "🪨",
+      "🪶",
+      "🚗"
+    ],
+    "jawaban": "🪶",
+    "ket": "Bulu sangat ringan."
+  },
+  {
+    "tanya": "Mana benda yang PALING BERAT?",
+    "opsi": [
+      "🎈",
+      "🪶",
+      "🐘"
+    ],
+    "jawaban": "🐘",
+    "ket": "Gajah paling berat."
+  },
+  {
+    "tanya": "Mana tanaman yang PALING TINGGI?",
+    "opsi": [
+      "🌱",
+      "🌷",
+      "🌳"
+    ],
+    "jawaban": "🌳",
+    "ket": "Pohon paling tinggi."
+  },
+  {
+    "tanya": "Mana benda yang PALING PANJANG?",
+    "opsi": [
+      "📏",
+      "🔑",
+      "🪙"
+    ],
+    "jawaban": "📏",
+    "ket": "Penggaris paling panjang."
+  }
+]

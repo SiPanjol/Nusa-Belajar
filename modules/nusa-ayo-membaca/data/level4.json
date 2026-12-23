@@ -1,0 +1,74 @@
+[
+  {
+    "kata": "IBU",
+    "suku": [
+      "I",
+      "BU"
+    ],
+    "emoji": "👩"
+  },
+  {
+    "kata": "ABI",
+    "suku": [
+      "A",
+      "BI"
+    ],
+    "emoji": "👨"
+  },
+  {
+    "kata": "INI",
+    "suku": [
+      "I",
+      "NI"
+    ],
+    "emoji": "👇"
+  },
+  {
+    "kata": "ITU",
+    "suku": [
+      "I",
+      "TU"
+    ],
+    "emoji": "👉"
+  },
+  {
+    "kata": "BAJU",
+    "suku": [
+      "BA",
+      "JU"
+    ],
+    "emoji": "👕"
+  },
+  {
+    "kata": "TOPI",
+    "suku": [
+      "TO",
+      "PI"
+    ],
+    "emoji": "🧢"
+  },
+  {
+    "kata": "ROTI",
+    "suku": [
+      "RO",
+      "TI"
+    ],
+    "emoji": "🍞"
+  },
+  {
+    "kata": "NASI",
+    "suku": [
+      "NA",
+      "SI"
+    ],
+    "emoji": "🍚"
+  },
+  {
+    "kata": "KUDA",
+    "suku": [
+      "KU",
+      "DA"
+    ],
+    "emoji": "🐴"
+  }
+]

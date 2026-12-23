@@ -1,0 +1,166 @@
+[
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "🔴",
+      "🔵",
+      "🔴",
+      "🔵",
+      "?"
+    ],
+    "opsi": [
+      "🔴",
+      "🔵",
+      "🟢"
+    ],
+    "jawaban": "🔴"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "🍎",
+      "🍌",
+      "🍎",
+      "🍌",
+      "?"
+    ],
+    "opsi": [
+      "🍊",
+      "🍎",
+      "🍌"
+    ],
+    "jawaban": "🍎"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "⭐",
+      "⭐",
+      "🌙",
+      "⭐",
+      "⭐",
+      "?"
+    ],
+    "opsi": [
+      "🌙",
+      "☀️",
+      "⭐"
+    ],
+    "jawaban": "🌙"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "🐱",
+      "🐶",
+      "🐱",
+      "🐶",
+      "?"
+    ],
+    "opsi": [
+      "🐱",
+      "🐰",
+      "🐶"
+    ],
+    "jawaban": "🐱"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "🟢",
+      "🟡",
+      "🔴",
+      "🟢",
+      "🟡",
+      "?"
+    ],
+    "opsi": [
+      "🔴",
+      "🟢",
+      "🟡"
+    ],
+    "jawaban": "🔴"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "🚗",
+      "🚗",
+      "🚲",
+      "🚗",
+      "🚗",
+      "?"
+    ],
+    "opsi": [
+      "🚌",
+      "🚲",
+      "🚗"
+    ],
+    "jawaban": "🚲"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "▲",
+      "●",
+      "▲",
+      "●",
+      "?"
+    ],
+    "opsi": [
+      "▲",
+      "■",
+      "●"
+    ],
+    "jawaban": "▲"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "🌸",
+      "🌼",
+      "🌸",
+      "🌼",
+      "?"
+    ],
+    "opsi": [
+      "🌷",
+      "🌸",
+      "🌼"
+    ],
+    "jawaban": "🌸"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "1️⃣",
+      "2️⃣",
+      "1️⃣",
+      "2️⃣",
+      "?"
+    ],
+    "opsi": [
+      "3️⃣",
+      "1️⃣",
+      "2️⃣"
+    ],
+    "jawaban": "1️⃣"
+  },
+  {
+    "tanya": "Apa gambar selanjutnya?",
+    "pola": [
+      "🍦",
+      "🍩",
+      "🍪",
+      "🍦",
+      "🍩",
+      "?"
+    ],
+    "opsi": [
+      "🍪",
+      "🍦",
+      "🍩"
+    ],
+    "jawaban": "🍪"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "🍎",
+      "🍎",
+      "🚗",
+      "🍎"
+    ],
+    "jawaban": "🚗",
+    "ket": "Mobil bukan buah."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "🐱",
+      "🐶",
+      "🍌",
+      "🐰"
+    ],
+    "jawaban": "🍌",
+    "ket": "Pisang bukan hewan."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "🚗",
+      "🚌",
+      "🚲",
+      "🌸"
+    ],
+    "jawaban": "🌸",
+    "ket": "Bunga bukan kendaraan."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "⭐",
+      "🌙",
+      "☀️",
+      "👟"
+    ],
+    "jawaban": "👟",
+    "ket": "Sepatu tidak ada di langit."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "🐟",
+      "🐳",
+      "🐢",
+      "🦅"
+    ],
+    "jawaban": "🦅",
+    "ket": "Elang terbang di udara."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "👕",
+      "👖",
+      "👗",
+      "🍕"
+    ],
+    "jawaban": "🍕",
+    "ket": "Piza adalah makanan."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "🔴",
+      "🔵",
+      "🟢",
+      "🔺"
+    ],
+    "jawaban": "🔺",
+    "ket": "Segitiga bukan lingkaran."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "✏️",
+      "📚",
+      "✂️",
+      "🍉"
+    ],
+    "jawaban": "🍉",
+    "ket": "Semangka bukan alat sekolah."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "🍓",
+      "🍇",
+      "🍊",
+      "🪑"
+    ],
+    "jawaban": "🪑",
+    "ket": "Kursi bukan buah."
+  },
+  {
+    "tanya": "Mana yang BERBEDA dari yang lain?",
+    "items": [
+      "🏠",
+      "🏫",
+      "🏥",
+      "🦋"
+    ],
+    "jawaban": "🦋",
+    "ket": "Kupu-kupu bukan bangunan."
+  }
+]

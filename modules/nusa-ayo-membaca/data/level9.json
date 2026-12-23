@@ -1,0 +1,47 @@
+[
+  {
+    "kalimat": "INI BOLA BUDI",
+    "kata_pisah": [
+      "INI",
+      "BOLA",
+      "BUDI"
+    ],
+    "emoji": "⚽"
+  },
+  {
+    "kalimat": "SAYA SUKA SUSU",
+    "kata_pisah": [
+      "SAYA",
+      "SUKA",
+      "SUSU"
+    ],
+    "emoji": "🥛"
+  },
+  {
+    "kalimat": "MAMA BELI ROTI",
+    "kata_pisah": [
+      "MAMA",
+      "BELI",
+      "ROTI"
+    ],
+    "emoji": "🍞"
+  },
+  {
+    "kalimat": "IBU MASAK NASI",
+    "kata_pisah": [
+      "IBU",
+      "MASAK",
+      "NASI"
+    ],
+    "emoji": "🍚"
+  },
+  {
+    "kalimat": "AYAH NAIK SEPEDA",
+    "kata_pisah": [
+      "AYAH",
+      "NAIK",
+      "SEPEDA"
+    ],
+    "emoji": "🚲"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🐱",
+    "opsi": [
+      "🐱",
+      "🐶",
+      "🐰"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🚗",
+    "opsi": [
+      "🚲",
+      "🚗",
+      "✈️"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🍎",
+    "opsi": [
+      "🍌",
+      "🍇",
+      "🍎"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🐘",
+    "opsi": [
+      "🐘",
+      "🦒",
+      "🐒"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "☂️",
+    "opsi": [
+      "🧢",
+      "☂️",
+      "🎈"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🦋",
+    "opsi": [
+      "🐟",
+      "🐢",
+      "🦋"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🚀",
+    "opsi": [
+      "🚀",
+      "⛵",
+      "🚂"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🏠",
+    "opsi": [
+      "🌳",
+      "🏠",
+      "⭐"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🐟",
+    "opsi": [
+      "🐦",
+      "🐟",
+      "🐱"
+    ]
+  },
+  {
+    "tanya": "Bayangan siapakah ini?",
+    "target": "🌸",
+    "opsi": [
+      "🌸",
+      "🍦",
+      "🎁"
+    ]
+  }
+]

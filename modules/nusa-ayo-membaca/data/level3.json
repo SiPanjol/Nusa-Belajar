@@ -1,0 +1,66 @@
+[
+  {
+    "kata": "MAMA",
+    "suku": [
+      "MA",
+      "MA"
+    ],
+    "emoji": "👩"
+  },
+  {
+    "kata": "PAPA",
+    "suku": [
+      "PA",
+      "PA"
+    ],
+    "emoji": "👨"
+  },
+  {
+    "kata": "BOLA",
+    "suku": [
+      "BO",
+      "LA"
+    ],
+    "emoji": "⚽"
+  },
+  {
+    "kata": "BUKU",
+    "suku": [
+      "BU",
+      "KU"
+    ],
+    "emoji": "📘"
+  },
+  {
+    "kata": "SAPI",
+    "suku": [
+      "SA",
+      "PI"
+    ],
+    "emoji": "🐄"
+  },
+  {
+    "kata": "SUSU",
+    "suku": [
+      "SU",
+      "SU"
+    ],
+    "emoji": "🥛"
+  },
+  {
+    "kata": "MATA",
+    "suku": [
+      "MA",
+      "TA"
+    ],
+    "emoji": "👀"
+  },
+  {
+    "kata": "KAKI",
+    "suku": [
+      "KA",
+      "KI"
+    ],
+    "emoji": "🦶"
+  }
+]

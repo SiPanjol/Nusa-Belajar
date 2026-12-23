@@ -1,0 +1,210 @@
+[
+  {
+    "besar": "A",
+    "kecil": "a",
+    "vokal": true,
+    "kata": "Apel",
+    "emoji": "🍎",
+    "bunyi": "A untuk Apel"
+  },
+  {
+    "besar": "B",
+    "kecil": "b",
+    "vokal": false,
+    "kata": "Bola",
+    "emoji": "⚽",
+    "bunyi": "B untuk Bola"
+  },
+  {
+    "besar": "C",
+    "kecil": "c",
+    "vokal": false,
+    "kata": "Cabai",
+    "emoji": "🌶️",
+    "bunyi": "C untuk Cabai"
+  },
+  {
+    "besar": "D",
+    "kecil": "d",
+    "vokal": false,
+    "kata": "Daun",
+    "emoji": "🍃",
+    "bunyi": "D untuk Daun"
+  },
+  {
+    "besar": "E",
+    "kecil": "e",
+    "vokal": true,
+    "kata": "Ember",
+    "emoji": "🪣",
+    "bunyi": "E untuk Ember"
+  },
+  {
+    "besar": "F",
+    "kecil": "f",
+    "vokal": false,
+    "kata": "Foto",
+    "emoji": "📷",
+    "bunyi": "F untuk Foto"
+  },
+  {
+    "besar": "G",
+    "kecil": "g",
+    "vokal": false,
+    "kata": "Gajah",
+    "emoji": "🐘",
+    "bunyi": "G untuk Gajah"
+  },
+  {
+    "besar": "H",
+    "kecil": "h",
+    "vokal": false,
+    "kata": "Hujan",
+    "emoji": "🌧️",
+    "bunyi": "H untuk Hujan"
+  },
+  {
+    "besar": "I",
+    "kecil": "i",
+    "vokal": true,
+    "kata": "Ikan",
+    "emoji": "🐟",
+    "bunyi": "I untuk Ikan"
+  },
+  {
+    "besar": "J",
+    "kecil": "j",
+    "vokal": false,
+    "kata": "Jeruk",
+    "emoji": "🍊",
+    "bunyi": "J untuk Jeruk"
+  },
+  {
+    "besar": "K",
+    "kecil": "k",
+    "vokal": false,
+    "kata": "Kuda",
+    "emoji": "🐴",
+    "bunyi": "K untuk Kuda"
+  },
+  {
+    "besar": "L",
+    "kecil": "l",
+    "vokal": false,
+    "kata": "Lampu",
+    "emoji": "💡",
+    "bunyi": "L untuk Lampu"
+  },
+  {
+    "besar": "M",
+    "kecil": "m",
+    "vokal": false,
+    "kata": "Mata",
+    "emoji": "👀",
+    "bunyi": "M untuk Mata"
+  },
+  {
+    "besar": "N",
+    "kecil": "n",
+    "vokal": false,
+    "kata": "Nasi",
+    "emoji": "🍚",
+    "bunyi": "N untuk Nasi"
+  },
+  {
+    "besar": "O",
+    "kecil": "o",
+    "vokal": true,
+    "kata": "Obat",
+    "emoji": "💊",
+    "bunyi": "O untuk Obat"
+  },
+  {
+    "besar": "P",
+    "kecil": "p",
+    "vokal": false,
+    "kata": "Pisang",
+    "emoji": "🍌",
+    "bunyi": "P untuk Pisang"
+  },
+  {
+    "besar": "Q",
+    "kecil": "q",
+    "vokal": false,
+    "kata": "Quran",
+    "emoji": "📖",
+    "bunyi": "Q untuk Quran"
+  },
+  {
+    "besar": "R",
+    "kecil": "r",
+    "vokal": false,
+    "kata": "Roti",
+    "emoji": "🍞",
+    "bunyi": "R untuk Roti"
+  },
+  {
+    "besar": "S",
+    "kecil": "s",
+    "vokal": false,
+    "kata": "Sapi",
+    "emoji": "🐄",
+    "bunyi": "S untuk Sapi"
+  },
+  {
+    "besar": "T",
+    "kecil": "t",
+    "vokal": false,
+    "kata": "Topi",
+    "emoji": "🧢",
+    "bunyi": "T untuk Topi"
+  },
+  {
+    "besar": "U",
+    "kecil": "u",
+    "vokal": true,
+    "kata": "Ular",
+    "emoji": "🐍",
+    "bunyi": "U untuk Ular"
+  },
+  {
+    "besar": "V",
+    "kecil": "v",
+    "vokal": false,
+    "kata": "Vas",
+    "emoji": "🏺",
+    "bunyi": "V untuk Vas"
+  },
+  {
+    "besar": "W",
+    "kecil": "w",
+    "vokal": false,
+    "kata": "Wortel",
+    "emoji": "🥕",
+    "bunyi": "W untuk Wortel"
+  },
+  {
+    "besar": "X",
+    "kecil": "x",
+    "vokal": false,
+    "kata": "Xilofon",
+    "emoji": "🎹",
+    "bunyi": "X untuk Xilofon"
+  },
+  {
+    "besar": "Y",
+    "kecil": "y",
+    "vokal": false,
+    "kata": "Yoyo",
+    "emoji": "🪀",
+    "bunyi": "Y untuk Yoyo"
+  },
+  {
+    "besar": "Z",
+    "kecil": "z",
+    "vokal": false,
+    "kata": "Zebra",
+    "emoji": "🦓",
+    "bunyi": "Z untuk Zebra"
+  }
+]
