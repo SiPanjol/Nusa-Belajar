@@ -1288,3 +1288,8 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
 }
+.tts-speaking {
+  transform: scale(1.06) !important;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.55) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
