@@ -412,6 +412,16 @@ function campurPigmen(r1, g1, b1, r2, g2, b2, w) {
   ];
 }
 
+/* Tekstur kertas halus (dibuat sekali agar cat air tidak rata seperti spidol) */
+const paperGrain = new Float32Array(CANVAS_W * CANVAS_H);
+for (let i = 0; i < paperGrain.length; i++) {
+  const x = i % CANVAS_W;
+  const y = (i / CANVAS_W) | 0;
+  // Pola serat kertas organik yang ringan
+  const n = Math.sin(x * 0.17 + y * 0.11) * Math.cos(y * 0.19 - x * 0.07);
+  paperGrain[i] = 0.88 + (n * 0.5 + 0.5) * 0.24; // rentang 0.88 - 1.12
+}
+
 function terapkanCampuranTarikan(ctx, hex) {
   if (!strokeBaseImage) return;
   const { r: nr, g: ng, b: nb } = hexToRgb(hex);
@@ -420,48 +430,52 @@ function terapkanCampuranTarikan(ctx, hex) {
   const out = new ImageData(new Uint8ClampedArray(base), CANVAS_W, CANVAS_H);
   const d = out.data;
 
-  // Sensitivitas lebih lembut (0.38) agar gradasi terasa halus & warna lama tidak langsung tertimpa
-  const maxMix = 0.38;
+  // Cat air lebih transparan & lembut saat bercampur (wet-on-wet)
+  const maxMix = 0.30;
 
-  for (let i = 0; i < sData.length; i += 4) {
-    const sa = sData[i + 3] / 255;
-    if (sa <= 0.004) continue;
+  for (let p = 0, i = 0; i < sData.length; p++, i += 4) {
+    const rawSa = sData[i + 3] / 255;
+    if (rawSa <= 0.008) continue;
+
+    // Efek "water edge" (pigmen sedikit mengumpul di pinggir sapuan) + serat kertas
+    const edgeRing = rawSa > 0.12 && rawSa < 0.52 ? 1.16 : 1.0;
+    const sa = Math.min(1, rawSa * edgeRing * paperGrain[p]);
 
     const da = d[i + 3] / 255;
-    const w = Math.min(1, sa) * maxMix;
+    const w = sa * maxMix;
 
-    if (da < 0.05) {
-      // Area masih kosong -> isi warna cat air lembut
+    if (da < 0.04) {
+      // Area kosong -> sapuan cat air bening (maks ~52% per lapisan)
       d[i] = nr;
       d[i + 1] = ng;
       d[i + 2] = nb;
-      d[i + 3] = Math.round(Math.min(1, sa * 0.85) * 255);
+      d[i + 3] = Math.round(Math.min(0.56, sa * 0.52) * 255);
     } else {
-      // Area sudah ada warna -> campur pigmen cat air alami
+      // Area sudah ada warna -> campur pigmen + efek glazing (makin pekat bertahap)
       const [mr, mg, mb] = campurPigmen(d[i], d[i + 1], d[i + 2], nr, ng, nb, w);
       d[i] = mr;
       d[i + 1] = mg;
       d[i + 2] = mb;
-      d[i + 3] = Math.round(Math.min(1, da + sa * 0.38) * 255);
+      d[i + 3] = Math.round(Math.min(0.92, da + sa * 0.24) * 255);
     }
   }
   ctx.putImageData(out, 0, 0);
 }
 
-/* Profil bulu kuas (dibuat sekali saat mulai tarikan agar serat kuas konsisten sepanjang goresan) */
+/* Profil tetesan cat air organik (bukan bulu spidol kaku) */
 let brushBristles = [];
 let strokeDistAcc = 0;
 
 function buatProfilBuluKuas(rad) {
   brushBristles = [];
-  const jumlahBulu = Math.max(10, Math.min(24, Math.round(rad * 0.45)));
-  for (let i = 0; i < jumlahBulu; i++) {
-    const ratio = (i / (jumlahBulu - 1)) * 2 - 1; // -1 s.d. +1 melintang lebar kuas
+  const jumlahBlob = 7;
+  for (let i = 0; i < jumlahBlob; i++) {
+    const angle = (Math.PI * 2 * i) / jumlahBlob + (Math.random() - 0.5) * 0.5;
     brushBristles.push({
-      offset: ratio * rad * 0.88 + (Math.random() - 0.5) * (rad * 0.14),
-      width: Math.max(2, rad * (0.14 + Math.random() * 0.18)),
-      alpha: 0.35 + Math.random() * 0.55,
-      edgeFade: 1 - Math.abs(ratio) * 0.32
+      ox: Math.cos(angle) * rad * (0.15 + Math.random() * 0.35),
+      oy: Math.sin(angle) * rad * (0.15 + Math.random() * 0.35),
+      scale: 0.55 + Math.random() * 0.45,
+      alpha: 0.08 + Math.random() * 0.09
     });
   }
 }
@@ -471,25 +485,28 @@ function gambarCapKuas(x, y, angle, rad, pressure) {
   strokeCtx.translate(x, y);
   strokeCtx.rotate(angle);
 
-  // Inti lembut agar goresan tetap menyatu namun tidak seperti lingkaran semprot
-  const coreGrad = strokeCtx.createRadialGradient(0, 0, rad * 0.08, 0, 0, rad * pressure);
-  coreGrad.addColorStop(0, 'rgba(0, 0, 0, 0.28)');
-  coreGrad.addColorStop(0.7, 'rgba(0, 0, 0, 0.12)');
-  coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  strokeCtx.fillStyle = coreGrad;
+  // Lapisan air utama sangat lembut & merembes di tepi
+  const washR = rad * 1.15 * pressure;
+  const washGrad = strokeCtx.createRadialGradient(0, 0, washR * 0.1, 0, 0, washR);
+  washGrad.addColorStop(0, 'rgba(0, 0, 0, 0.11)');
+  washGrad.addColorStop(0.65, 'rgba(0, 0, 0, 0.09)');
+  washGrad.addColorStop(0.88, 'rgba(0, 0, 0, 0.13)'); // pinggiran sedikit mengumpul
+  washGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  strokeCtx.fillStyle = washGrad;
   strokeCtx.beginPath();
-  strokeCtx.ellipse(0, 0, rad * 0.55 * pressure, rad * 0.92 * pressure, 0, 0, Math.PI * 2);
+  strokeCtx.arc(0, 0, washR, 0, Math.PI * 2);
   strokeCtx.fill();
 
-  // Serat-serat bulu kuas (mengikuti arah gesekan)
+  // Gumpalan air organik agar tepi kuas tidak kaku seperti spidol
   for (let i = 0; i < brushBristles.length; i++) {
     const b = brushBristles[i];
-    const oy = b.offset * pressure;
-    const bw = Math.max(1.8, b.width * pressure);
-    const bl = Math.max(4, rad * 0.42 * pressure);
-    strokeCtx.fillStyle = `rgba(0, 0, 0, ${(b.alpha * b.edgeFade * 0.72).toFixed(3)})`;
+    const br = rad * b.scale * pressure;
+    const g = strokeCtx.createRadialGradient(b.ox, b.oy, 0, b.ox, b.oy, br);
+    g.addColorStop(0, `rgba(0, 0, 0, ${b.alpha.toFixed(3)})`);
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    strokeCtx.fillStyle = g;
     strokeCtx.beginPath();
-    strokeCtx.ellipse(0, oy, bl, bw * 0.5, 0, 0, Math.PI * 2);
+    strokeCtx.arc(b.ox, b.oy, br, 0, Math.PI * 2);
     strokeCtx.fill();
   }
   strokeCtx.restore();
