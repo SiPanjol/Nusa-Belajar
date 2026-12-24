@@ -1,30 +1,53 @@
 /* ================= NUSA AYO MEWARNAI v11 — PENCAMPURAN PIGMEN CAT AIR ALAMI ================= */
 
-const PALET_WARNA = [
+const PALETTE = [
+  // Merah & Pink
+  { nama: 'Merah Tua', hex: '#991b1b' },
   { nama: 'Merah', hex: '#ef4444' },
-  { nama: 'Merah Tua', hex: '#b91c1c' },
+  { nama: 'Merah Muda', hex: '#f87171' },
   { nama: 'Koral', hex: '#fb7185' },
+  { nama: 'Pink Tua', hex: '#db2777' },
+  { nama: 'Pink', hex: '#f472b6' },
+  { nama: 'Pink Pastel', hex: '#fbcfe8' },
+
+  // Oranye & Kuning
+  { nama: 'Oranye Tua', hex: '#ea580c' },
   { nama: 'Oranye', hex: '#f97316' },
   { nama: 'Persik', hex: '#fdba74' },
+  { nama: 'Kuning Emas', hex: '#eab308' },
   { nama: 'Kuning', hex: '#facc15' },
   { nama: 'Kuning Muda', hex: '#fef08a' },
+  { nama: 'Krem', hex: '#fef3c7' },
+
+  // Hijau
   { nama: 'Hijau Limau', hex: '#84cc16' },
+  { nama: 'Hijau Muda', hex: '#4ade80' },
   { nama: 'Hijau', hex: '#22c55e' },
   { nama: 'Hijau Tua', hex: '#15803d' },
+  { nama: 'Hijau Lumut', hex: '#166534' },
   { nama: 'Tosca', hex: '#14b8a6' },
+  { nama: 'Mint', hex: '#5eead4' },
+
+  // Biru
   { nama: 'Biru Langit', hex: '#38bdf8' },
   { nama: 'Biru Muda', hex: '#06b6d4' },
   { nama: 'Biru', hex: '#3b82f6' },
   { nama: 'Biru Tua', hex: '#1d4ed8' },
+  { nama: 'Biru Dongker', hex: '#1e3a8a' },
+
+  // Ungu
   { nama: 'Indigo', hex: '#6366f1' },
+  { nama: 'Ungu Tua', hex: '#7e22ce' },
   { nama: 'Ungu', hex: '#a855f7' },
   { nama: 'Lavender', hex: '#c084fc' },
-  { nama: 'Pink', hex: '#f472b6' },
+
+  // Kulit, Cokelat & Netral
   { nama: 'Krem Kulit', hex: '#fed7aa' },
   { nama: 'Cokelat Muda', hex: '#b45309' },
   { nama: 'Cokelat', hex: '#78350f' },
   { nama: 'Abu-abu', hex: '#94a3b8' },
-  { nama: 'Hitam', hex: '#0f172a' }
+  { nama: 'Hitam', hex: '#0f172a' },
+  { nama: 'Putih', hex: '#ffffff' }
 ];
 
 const CANVAS_W = 1152;
