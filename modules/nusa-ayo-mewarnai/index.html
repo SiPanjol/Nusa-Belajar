@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=21">
+  <link rel="stylesheet" href="./style.css?v=22">
   <script>
     (function () {
       try {
@@ -185,8 +185,20 @@
           <!-- TOOLBAR BAWAH HORIZONTAL -->
           <aside class="tool-rail tool-rail-bottom">
             <button type="button" class="rail-btn active" id="toolBrush" onclick="pilihAlat('brush')">
-              <span class="rail-ico">🖌️</span>
-              <span class="rail-lbl">Kuas</span>
+              <span class="rail-ico">💧</span>
+              <span class="rail-lbl">Cat Air</span>
+            </button>
+            <button type="button" class="rail-btn" id="toolCrayon" onclick="pilihAlat('crayon')">
+              <span class="rail-ico">🖍️</span>
+              <span class="rail-lbl">Krayon</span>
+            </button>
+            <button type="button" class="rail-btn" id="toolMarker" onclick="pilihAlat('marker')">
+              <span class="rail-ico">🖊️</span>
+              <span class="rail-lbl">Spidol</span>
+            </button>
+            <button type="button" class="rail-btn" id="toolBucket" onclick="pilihAlat('bucket')">
+              <span class="rail-ico">🪣</span>
+              <span class="rail-lbl">Ember</span>
             </button>
             <button type="button" class="rail-btn" id="toolEraser" onclick="pilihAlat('eraser')">
               <span class="rail-ico">🧽</span>
@@ -241,6 +253,6 @@
   <div id="toast" class="toast"></div>
 
   <script src="./templates.js?v=11"></script>
-  <script src="./app.js?v=11"></script>
+  <script src="./app.js?v=15"></script>
 </body>
 </html>
