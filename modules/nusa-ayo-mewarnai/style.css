@@ -238,3 +238,9 @@ html, body {
     linear-gradient(180deg, #e8f8ff 0%, #f6fff7 52%, #fff8ed 100%) !important;
   background-attachment: fixed;
 }
+.color-swatch[style*="#ffffff"],
+.color-swatch[style*="rgb(255, 255, 255)"],
+.color-swatch[style*="#fef3c7"],
+.color-swatch[style*="rgb(254, 243, 199)"] {
+  border: 2px solid #cbd5e1;
+}
