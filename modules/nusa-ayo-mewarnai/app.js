@@ -440,9 +440,8 @@ const paperGrain = new Float32Array(CANVAS_W * CANVAS_H);
 for (let i = 0; i < paperGrain.length; i++) {
   const x = i % CANVAS_W;
   const y = (i / CANVAS_W) | 0;
-  // Pola serat kertas organik yang ringan
   const n = Math.sin(x * 0.17 + y * 0.11) * Math.cos(y * 0.19 - x * 0.07);
-  paperGrain[i] = 0.88 + (n * 0.5 + 0.5) * 0.24; // rentang 0.88 - 1.12
+  paperGrain[i] = 0.88 + (n * 0.5 + 0.5) * 0.24;
 }
 
 function terapkanCampuranTarikan(ctx, hex) {
@@ -508,19 +507,17 @@ function gambarCapKuas(x, y, angle, rad, pressure) {
   strokeCtx.translate(x, y);
   strokeCtx.rotate(angle);
 
-  // Lapisan air utama sangat lembut & merembes di tepi
   const washR = rad * 1.15 * pressure;
   const washGrad = strokeCtx.createRadialGradient(0, 0, washR * 0.1, 0, 0, washR);
   washGrad.addColorStop(0, 'rgba(0, 0, 0, 0.11)');
   washGrad.addColorStop(0.65, 'rgba(0, 0, 0, 0.09)');
-  washGrad.addColorStop(0.88, 'rgba(0, 0, 0, 0.13)'); // pinggiran sedikit mengumpul
+  washGrad.addColorStop(0.88, 'rgba(0, 0, 0, 0.13)');
   washGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   strokeCtx.fillStyle = washGrad;
   strokeCtx.beginPath();
   strokeCtx.arc(0, 0, washR, 0, Math.PI * 2);
   strokeCtx.fill();
 
-  // Gumpalan air organik agar tepi kuas tidak kaku seperti spidol
   for (let i = 0; i < brushBristles.length; i++) {
     const b = brushBristles[i];
     const br = rad * b.scale * pressure;
@@ -548,6 +545,113 @@ function eraseSoft(ctx, x, y) {
   ctx.globalCompositeOperation = 'source-over';
 }
 
+/* === KRAYON, SPIDOL & EMBER CAT (FLOOD FILL) === */
+function drawCrayonDot(ctx, x, y, rad, hex) {
+  const { r, g, b } = hexToRgb(hex);
+  ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.72)`;
+  const grains = Math.max(18, Math.round(rad * 1.4));
+  for (let i = 0; i < grains; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const dist = Math.sqrt(Math.random()) * rad;
+    const gx = x + Math.cos(a) * dist;
+    const gy = y + Math.sin(a) * dist;
+    const size = 1.4 + Math.random() * 2.4;
+    ctx.fillRect(gx, gy, size, size);
+  }
+}
+
+function drawMarkerLine(ctx, x0, y0, x1, y1, rad, hex) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = hex;
+  ctx.lineWidth = rad * 1.65;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x1, y1);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function isiWarnaEmber(ctx, startX, startY, hex) {
+  const sx = Math.floor(startX);
+  const sy = Math.floor(startY);
+  if (sx < 0 || sx >= CANVAS_W || sy < 0 || sy >= CANVAS_H) return;
+
+  const outlineImg = document.getElementById('outlineOverlay');
+  let wallData = null;
+  if (outlineImg && outlineImg.complete && outlineImg.naturalWidth > 0) {
+    const mc = document.createElement('canvas');
+    mc.width = CANVAS_W;
+    mc.height = CANVAS_H;
+    const mctx = mc.getContext('2d', { willReadFrequently: true });
+    mctx.fillStyle = '#ffffff';
+    mctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+    mctx.drawImage(outlineImg, 0, 0, CANVAS_W, CANVAS_H);
+    wallData = mctx.getImageData(0, 0, CANVAS_W, CANVAS_H).data;
+  }
+
+  const isWall = (idx) => {
+    if (!wallData) return false;
+    const lum = wallData[idx] * 0.299 + wallData[idx + 1] * 0.587 + wallData[idx + 2] * 0.114;
+    return lum < 145;
+  };
+
+  const startIdx = (sy * CANVAS_W + sx) * 4;
+  if (isWall(startIdx)) return;
+
+  const imgData = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+  const d = imgData.data;
+  const { r: nr, g: ng, b: nb } = hexToRgb(hex);
+
+  const sr = d[startIdx], sg = d[startIdx + 1], sb = d[startIdx + 2], sa = d[startIdx + 3];
+  if (sa > 240 && Math.abs(sr - nr) < 8 && Math.abs(sg - ng) < 8 && Math.abs(sb - nb) < 8) return;
+
+  const tol = 36;
+  const matchStart = (idx) => {
+    if (isWall(idx)) return false;
+    const a = d[idx + 3];
+    if (sa < 25) return a < 45;
+    return Math.abs(d[idx] - sr) <= tol &&
+           Math.abs(d[idx + 1] - sg) <= tol &&
+           Math.abs(d[idx + 2] - sb) <= tol &&
+           Math.abs(a - sa) <= 60;
+  };
+
+  const visited = new Uint8Array(CANVAS_W * CANVAS_H);
+  const stack = new Int32Array(CANVAS_W * CANVAS_H);
+  let top = 0;
+  stack[top++] = sy * CANVAS_W + sx;
+  visited[sy * CANVAS_W + sx] = 1;
+
+  while (top > 0) {
+    const pos = stack[--top];
+    const x = pos % CANVAS_W;
+    const y = (pos / CANVAS_W) | 0;
+    const idx = pos * 4;
+
+    d[idx] = nr;
+    d[idx + 1] = ng;
+    d[idx + 2] = nb;
+    d[idx + 3] = 255;
+
+    if (x > 0 && !visited[pos - 1] && matchStart((pos - 1) * 4)) {
+      visited[pos - 1] = 1; stack[top++] = pos - 1;
+    }
+    if (x < CANVAS_W - 1 && !visited[pos + 1] && matchStart((pos + 1) * 4)) {
+      visited[pos + 1] = 1; stack[top++] = pos + 1;
+    }
+    if (y > 0 && !visited[pos - CANVAS_W] && matchStart((pos - CANVAS_W) * 4)) {
+      visited[pos - CANVAS_W] = 1; stack[top++] = pos - CANVAS_W;
+    }
+    if (y < CANVAS_H - 1 && !visited[pos + CANVAS_W] && matchStart((pos + CANVAS_W) * 4)) {
+      visited[pos + CANVAS_W] = 1; stack[top++] = pos + CANVAS_W;
+    }
+  }
+
+  ctx.putImageData(imgData, 0, 0);
+}
+
 function paintLine(ctx, x0, y0, x1, y1) {
   const dx = x1 - x0;
   const dy = y1 - y0;
@@ -559,6 +663,20 @@ function paintLine(ctx, x0, y0, x1, y1) {
     for (let i = 0; i <= steps; i++) {
       const t = i / steps;
       eraseSoft(ctx, x0 + dx * t, y0 + dy * t);
+    }
+    return;
+  }
+
+  if (selectedTool === 'marker') {
+    drawMarkerLine(ctx, x0, y0, x1, y1, brushRadius, selectedColor);
+    return;
+  }
+
+  if (selectedTool === 'crayon') {
+    const crayonSteps = Math.max(1, Math.ceil(dist / 5));
+    for (let i = 0; i <= crayonSteps; i++) {
+      const t = i / crayonSteps;
+      drawCrayonDot(ctx, x0 + dx * t, y0 + dy * t, brushRadius * 0.85, selectedColor);
     }
     return;
   }
@@ -598,9 +716,16 @@ function setupCanvasEvents() {
     e.preventDefault();
     canvas.setPointerCapture?.(e.pointerId);
     const pos = getCanvasPos(canvas, e);
+    simpanSnapshot();
+
+    if (selectedTool === 'bucket') {
+      isiWarnaEmber(ctx, pos.x, pos.y, selectedColor);
+      simpanDrafKanvas(activeTemplate.id);
+      return;
+    }
+
     isDrawing = true;
     lastX = pos.x; lastY = pos.y;
-    simpanSnapshot();
     if (selectedTool === 'brush') mulaiTarikanKuas(ctx);
     paintLine(ctx, lastX, lastY, lastX, lastY);
   });
@@ -650,8 +775,11 @@ function renderPalette() {
 
 function pilihAlat(tool) {
   selectedTool = tool;
-  document.getElementById('toolBrush').classList.toggle('active', tool === 'brush');
-  document.getElementById('toolEraser').classList.toggle('active', tool === 'eraser');
+  document.getElementById('toolBrush')?.classList.toggle('active', tool === 'brush');
+  document.getElementById('toolCrayon')?.classList.toggle('active', tool === 'crayon');
+  document.getElementById('toolMarker')?.classList.toggle('active', tool === 'marker');
+  document.getElementById('toolBucket')?.classList.toggle('active', tool === 'bucket');
+  document.getElementById('toolEraser')?.classList.toggle('active', tool === 'eraser');
   updateBrushPreview();
 }
 
