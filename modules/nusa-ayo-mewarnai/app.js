@@ -1,6 +1,6 @@
 /* ================= NUSA AYO MEWARNAI v11 — PENCAMPURAN PIGMEN CAT AIR ALAMI ================= */
 
-const PALETTE = [
+const PALET_WARNA = [
   // Merah & Pink
   { nama: 'Merah Tua', hex: '#991b1b' },
   { nama: 'Merah', hex: '#ef4444' },
