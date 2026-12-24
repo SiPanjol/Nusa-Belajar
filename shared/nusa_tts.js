@@ -1,68 +1,83 @@
-/* === NUSA Smart TTS — Otomatis Sesuai Jenis Soal === */
+/* === NUSA Smart TTS — Bacakan Pertanyaan & Semua Pilihan Jawaban === */
 (function () {
-  // Modul yang jawabannya tidak boleh dibocorkan oleh suara
-  const MODUL_TEBAK_SIMBOL = ['membaca', 'mengaji', 'bahasa'];
-
   function bersihkanTeks(teks) {
-    // Hapus emoji agar TTS tidak membacakan nama emoji
     return String(teks || '')
       .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
 
-  function apakahPilihanSimbol(pilihan) {
-    if (!Array.isArray(pilihan) || pilihan.length === 0) return true;
-    // Jika mayoritas pilihan hanya angka, 1-2 huruf, atau kosong setelah hapus emoji
-    return pilihan.every((p) => {
-      const clean = bersihkanTeks(typeof p === 'object' ? (p.label || p.text || '') : p);
-      return clean.length <= 2 || /^\d+$/.test(clean);
-    });
+  function buatUtterance(teks) {
+    const u = new SpeechSynthesisUtterance(teks);
+    u.lang = 'id-ID';
+    u.rate = 0.92; // Sedikit pelan agar jelas untuk anak TK
+    u.pitch = 1.1;
+    return u;
   }
 
   /**
-   * Baca soal otomatis sesuai jenisnya
+   * Bacakan pertanyaan + semua pilihan jawaban secara berurutan
    * @param {string} pertanyaan - Teks pertanyaan
-   * @param {Array} pilihan - Array pilihan jawaban (opsional)
-   * @param {Object} opts - { modul: 'logika', mode: 'auto'|'question'|'full', aktif: true }
+   * @param {Array} pilihan - Array string atau objek { label, text, el }
+   * @param {Object} opts - { aktif: true, tombolElements: NodeList/Array (opsional) }
    */
   window.bacaSoalNusa = function (pertanyaan, pilihan = [], opts = {}) {
     if (opts.aktif === false || !('speechSynthesis' in window)) return;
 
-    const modul = (opts.modul || '').toLowerCase();
-    const mode = opts.mode || 'auto';
-
-    let bacaPilihan = false;
-    if (mode === 'full') {
-      bacaPilihan = true;
-    } else if (mode === 'question') {
-      bacaPilihan = false;
-    } else {
-      // Mode 'auto'
-      bacaPilihan = !MODUL_TEBAK_SIMBOL.includes(modul) && !apakahPilihanSimbol(pilihan);
-    }
-
-    const qText = bersihkanTeks(pertanyaan);
-    if (!qText) return;
-
-    let teksFinal = qText;
-    if (bacaPilihan && Array.isArray(pilihan) && pilihan.length > 0) {
-      const daftar = pilihan
-        .map((p) => bersihkanTeks(typeof p === 'object' ? (p.label || p.text || '') : p))
-        .filter(Boolean);
-
-      if (daftar.length > 0) {
-        teksFinal += '. Pilihannya adalah: ' + daftar.join(', atau ') + '.';
-      }
-    }
-
     try {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(teksFinal);
-      u.lang = 'id-ID';
-      u.rate = 0.94;
-      u.pitch = 1.1;
-      window.speechSynthesis.speak(u);
     } catch (e) {}
+
+    const antrean = [];
+    const qText = bersihkanTeks(pertanyaan);
+    if (qText) antrean.push({ teks: qText, el: null });
+
+    const tombolEls = opts.tombolElements ? Array.from(opts.tombolElements) : [];
+
+    if (Array.isArray(pilihan) && pilihan.length > 0) {
+      pilihan.forEach((p, idx) => {
+        const raw = typeof p === 'object' ? (p.label || p.text || p.nama || '') : p;
+        const clean = bersihkanTeks(raw);
+        if (clean) {
+          antrean.push({
+            teks: clean,
+            el: (typeof p === 'object' && p.el) ? p.el : (tombolEls[idx] || null)
+          });
+        }
+      });
+    }
+
+    let i = 0;
+    function bacaBerikutnya() {
+      // Hapus sorotan sebelumnya
+      document.querySelectorAll('.tts-speaking').forEach(el => el.classList.remove('tts-speaking'));
+      if (i >= antrean.length) return;
+
+      const item = antrean[i++];
+      const u = buatUtterance(item.teks);
+
+      u.onstart = () => {
+        if (item.el) item.el.classList.add('tts-speaking');
+      };
+      u.onend = () => {
+        if (item.el) item.el.classList.remove('tts-speaking');
+        setTimeout(bacaBerikutnya, 220); // Jeda singkat antar pilihan
+      };
+      u.onerror = () => {
+        if (item.el) item.el.classList.remove('tts-speaking');
+      };
+
+      window.speechSynthesis.speak(u);
+    }
+
+    bacaBerikutnya();
+  };
+
+  // Hentikan suara saat anak langsung menjawab sebelum selesai dibacakan
+  window.hentikanSuaraNusa = function () {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    document.querySelectorAll('.tts-speaking').forEach(el => el.classList.remove('tts-speaking'));
   };
 })();
